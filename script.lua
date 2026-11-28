@@ -291,7 +291,7 @@ local function checkKeyOnServer(key)
     local ok, result = pcall(function()
         return HttpService:RequestAsync({
             Method = "Get",
-            Url = API_BASE .. "/api/verify?key=" .. HttpService:URLEncode(key),
+            Url = API_BASE .. "/api/verify?key=" .. key,
             Headers = {
                 ["ngrok-skip-browser-warning"] = "1",
             },
