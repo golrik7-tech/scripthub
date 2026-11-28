@@ -285,28 +285,16 @@ end
 -- Использует публичный endpoint /api/verify: он проверяет ОДИН ключ и
 -- отвечает только valid/reason — никогда не выдаёт список ключей.
 local function checkKeyOnServer(key)
-    -- Заголовок ngrok-skip-browser-warning: если ngrok подставляет
-    -- страницу блокировки ERR_NGROK_6024 (для браузеров), этот заголовок
-    -- заставляет ngrok пропустить её и отдать реальный ответ API.
-    local ok, result = pcall(function()
-        return HttpService:RequestAsync({
-            Method = "Get",
-            Url = API_BASE .. "/api/verify?key=" .. key,
-            Headers = {
-                ["ngrok-skip-browser-warning"] = "1",
-            },
-        })
+    -- Используем game:HttpGet: в вашем контексте он доступен (скрипт так же
+    -- загружается через game:HttpGet), а HttpService:RequestAsync может быть
+    -- заблокирован ("blocked function").
+    local ok, body = pcall(function()
+        return game:HttpGet(API_BASE .. "/api/verify?key=" .. key)
     end)
     if not ok then
-        return false, "Не удалось связаться с сервером ключей: " .. tostring(result)
+        return false, "Не удалось связаться с сервером ключей: " .. tostring(body)
     end
-    if not result then
-        return false, "Не удалось связаться с сервером ключей"
-    end
-    if result.StatusCode ~= 200 then
-        return false, "Сервер ключей вернул ошибку (" .. tostring(result.StatusCode) .. ")"
-    end
-    local okDecode, data = pcall(JSON.decode, result.Body)
+    local okDecode, data = pcall(JSON.decode, body)
     if not okDecode or type(data) ~= "table" then
         return false, "Некорректный ответ сервера ключей"
     end
