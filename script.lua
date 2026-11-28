@@ -285,11 +285,12 @@ end
 -- Использует публичный endpoint /api/verify: он проверяет ОДИН ключ и
 -- отвечает только valid/reason — никогда не выдаёт список ключей.
 local function checkKeyOnServer(key)
-    -- Используем game:HttpGet: в вашем контексте он доступен (скрипт так же
-    -- загружается через game:HttpGet), а HttpService:RequestAsync может быть
-    -- заблокирован ("blocked function").
+    -- Используем game:HttpPost: в вашем контексте он доступен, а
+    -- HttpService:RequestAsync может быть заблокирован ("blocked function").
+    -- POST, в отличие от GET, не вызывает у ngrok HTML-предупреждения
+    -- ERR_NGROK_6024 для браузерного User-Agent — поэтому Roblox получает JSON.
     local ok, body = pcall(function()
-        return game:HttpGet(API_BASE .. "/api/verify?key=" .. key)
+        return game:HttpPost(API_BASE .. "/api/verify?key=" .. key, "")
     end)
     if not ok then
         return false, "Не удалось связаться с сервером ключей: " .. tostring(body)
