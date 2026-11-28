@@ -1,53 +1,74 @@
 loadstring([==[
+local _0xK9d3 = 165
+local function _d(s)
+    local o = {}
+    for i = 1, #s do
+        local a = string.byte(s, i)
+        local b = a
+        local k = _0xK9d3
+        local r = 0
+        local p = 1
+        while b > 0 or k > 0 do
+            if (b % 2) ~= (k % 2) then
+                r = r + p
+            end
+            b = math.floor(b / 2)
+            k = math.floor(k / 2)
+            p = p * 2
+        end
+        o[i] = string.char(r)
+    end
+    return table.concat(o)
+end
 
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
-local Lighting = game:GetService("Lighting")
-local VirtualUser = game:GetService("VirtualUser")
-local TeleportService = game:GetService("TeleportService")
-local GuiService = game:GetService("GuiService")
-local MarketplaceService = game:GetService("MarketplaceService")
-local StatsService = game:GetService("Stats")
-local HttpService = game:GetService("HttpService")
+local Players = game:GetService(_d("9cnE3MDX1g=="))
+local RunService = game:GetService(_d("99DL9sDX08zGwA=="))
+local _0x0 = game:GetService(_d("8NbA1+zL1dDR9sDX08zGwA=="))
+local TweenService = game:GetService(_d("8dLAwMv2wNfTzMbA"))
+local Lighting = game:GetService(_d("6czCzdHMy8I="))
+local _0x1 = game:GetService(_d("88zX0dDEyfDWwNc="))
+local TeleportService = game:GetService(_d("8cDJwNXK19H2wNfTzMbA"))
+local GuiService = game:GetService(_d("4tDM9sDX08zGwA=="))
+local MarketplaceService = game:GetService(_d("6MTXzsDR1cnExsD2wNfTzMbA"))
+local _0x2 = game:GetService(_d("9tHE0dY="))
+local HttpService = game:GetService(_d("7dHR1fbA19PMxsA="))
 
-local player = Players.LocalPlayer
-if not player then
-    local _plDeadline = os.clock() + 10
-    while not player and os.clock() < _plDeadline do
+local _0x3 = Players.LocalPlayer
+if not _0x3 then
+    local _0x4 = os.clock() + 10
+    while not _0x3 and os.clock() < _0x4 do
         task.wait(0.1)
-        player = Players.LocalPlayer
+        _0x3 = Players.LocalPlayer
     end
 end
 
--- Безопасное ожидание объекта: не блокирует бесконечно, возвращает nil при
--- таймауте. Защищает скрипт от "висячего" WaitForChild при старте.
-local function waitForSafe(inst, name, timeout)
-    if not inst then return nil end
-    local deadline = timeout and (os.clock() + timeout) or nil
-    local child = inst:FindFirstChild(name)
-    while not child do
-        if deadline and os.clock() >= deadline then return nil end
+
+
+local function _0x5(_0x6, name, _0x7)
+    if not _0x6 then return nil end
+    local _0x8 = _0x7 and (os.clock() + _0x7) or nil
+    local _0x9 = _0x6:FindFirstChild(name)
+    while not _0x9 do
+        if _0x8 and os.clock() >= _0x8 then return nil end
         task.wait(0.05)
-        child = inst:FindFirstChild(name)
+        _0x9 = _0x6:FindFirstChild(name)
     end
-    return child
+    return _0x9
 end
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ControlRemote = ReplicatedStorage:FindFirstChild("AP_ControlRemote")
-local RemoteControl = { active = false, target = nil }
+local ReplicatedStorage = game:GetService(_d("98DVyczGxNHAwfbRytfEwsA="))
+local _0xa = ReplicatedStorage:FindFirstChild(_d("5PX65srL0dfKyffAyMrRwA=="))
+local _0xb = { active = false, target = nil }
 
-----------------------------------------------------------------------
--- НАСТРОЙКИ
-----------------------------------------------------------------------
-local CONFIG = {
-    RequireAdmin = false, -- БЕТА: панель доступна каждому игроку; перед релизом включи проверку прав.
-    AdminIds = {}, -- например: {123456789, 987654321}
-    GroupId = 0, -- 0 = проверка группы выключена
-    MinGroupRank = 200, -- минимальный ранг в группе
+
+
+
+local _0xc = {
+    RequireAdmin = false, 
+    AdminIds = {}, 
+    GroupId = 0, 
+    MinGroupRank = 200, 
     AllowInStudio = true,
-    Version = "v4.0 Beta",
+    Version = _d("05GLlYXnwNHE"),
     Keys = {
         Menu = Enum.KeyCode.RightShift,
         Fly = Enum.KeyCode.F,
@@ -56,593 +77,588 @@ local CONFIG = {
     },
 }
 
--- ВХОД ПО КЛЮЧУ ЧЕРЕЗ API.
--- ВАЖНО: API_BASE по умолчанию указывает на ваш локальный сервер.
--- 127.0.0.1 виден только с вашего компьютера — покупатели его НЕ достучятся.
--- Перед выдачей скрипта покупателям ЗАМЕНИТЕ API_BASE на публичный адрес
--- (например, https://xxx.tryngrok.com, который получается через ngrok).
-local API_BASE = "https://taps-plastic-exes.ngrok-free.dev"
 
--- Минимальный JSON-декодер (ответ /api/keys — JSON-массив объектов).
--- Roblox-Lua не имеет встроенного JSON, поэтому разбираем вручную.
-local JSON = {}
 
-local function jsonError(msg)
-    error("JSON: " .. tostring(msg))
+
+
+
+local _0xd = _d("zdHR1dafiorRxNXWiNXJxNbRzMaIwN3A1ovLwtfKzojD18DAi8HA0w==")
+
+
+
+local _0xe = {}
+
+local function _0xf(_0x10)
+    error(_d("7/bq65+F") .. _0x11(_0x10))
 end
 
-local jsonParser = {
-    text = "",
+local _0x12 = {
+    text = _d(""),
     pos = 1,
 }
 
-local function jsonSkipWs()
-    local t, p = jsonParser.text, jsonParser.pos
-    while p <= #t do
-        local c = t:sub(p, p)
-        if c == " " or c == "\t" or c == "\r" or c == "\n" then
-            p += 1
+local function _0x13()
+    local _0x14, _0x15 = _0x12.text, _0x12.pos
+    while _0x15 <= #_0x14 do
+        local _0x16 = _0x14:sub(_0x15, _0x15)
+        if _0x16 == _d("hQ==") or _0x16 == _d("+dE=") or _0x16 == _d("+dc=") or _0x16 == _d("+cs=") then
+            _0x15 += 1
         else
             break
         end
     end
-    jsonParser.pos = p
+    _0x12.pos = _0x15
 end
 
-local function jsonParseString()
-    local t, p = jsonParser.text, jsonParser.pos
-    if t:sub(p, p) ~= '"' then
-        jsonError("ожидалась кавычка")
+local function _0x17()
+    local _0x14, _0x15 = _0x12.text, _0x12.pos
+    if _0x14:sub(_0x15, _0x15) ~= _d("hw==") then
+        _0xf(_d("dRt1E3UddRF1FXUedRV0JHQphXUfdRV1F3QudCJ1H3UV"))
     end
-    p += 1
-    local out = {}
-    while p <= #t do
-        local c = t:sub(p, p)
-        p += 1
-        if c == '"' then
+    _0x15 += 1
+    local _0x18 = {}
+    while _0x15 <= #_0x14 do
+        local _0x16 = _0x14:sub(_0x15, _0x15)
+        _0x15 += 1
+        if _0x16 == _d("hw==") then
             break
-        elseif c == "\\" then
-            local e = t:sub(p, p)
-            p += 1
-            if e == "n" then
-                table.insert(out, "\n")
-            elseif e == "t" then
-                table.insert(out, "\t")
-            elseif e == "r" then
-                table.insert(out, "\r")
-            elseif e == "b" then
-                table.insert(out, "\b")
-            elseif e == "f" then
-                table.insert(out, "\f")
-            elseif e == "/" then
-                table.insert(out, "/")
-            elseif e == '"' then
-                table.insert(out, '"')
-            elseif e == "\\" then
-                table.insert(out, "\\")
+        elseif _0x16 == _d("+fk=") then
+            local _0x19 = _0x14:sub(_0x15, _0x15)
+            _0x15 += 1
+            if _0x19 == _d("yw==") then
+                table.insert(_0x18, _d("+cs="))
+            elseif _0x19 == _d("0Q==") then
+                table.insert(_0x18, _d("+dE="))
+            elseif _0x19 == _d("1w==") then
+                table.insert(_0x18, _d("+dc="))
+            elseif _0x19 == _d("xw==") then
+                table.insert(_0x18, _d("+cc="))
+            elseif _0x19 == _d("ww==") then
+                table.insert(_0x18, _d("+cM="))
+            elseif _0x19 == _d("ig==") then
+                table.insert(_0x18, _d("ig=="))
+            elseif _0x19 == _d("hw==") then
+                table.insert(_0x18, _d("hw=="))
+            elseif _0x19 == _d("+fk=") then
+                table.insert(_0x18, _d("+fk="))
             else
-                table.insert(out, e)
+                table.insert(_0x18, _0x19)
             end
         else
-            table.insert(out, c)
+            table.insert(_0x18, _0x16)
         end
     end
-    jsonParser.pos = p
-    return table.concat(out)
+    _0x12.pos = _0x15
+    return table.concat(_0x18)
 end
 
-local function jsonParseNumber()
-    local t, p = jsonParser.text, jsonParser.pos
-    local start = p
-    while p <= #t do
-        local c = t:sub(p, p)
-        if (c >= "0" and c <= "9") or c == "-" or c == "." or c == "e" or c == "E" or c == "+" then
-            p += 1
+local function _0x1a()
+    local _0x14, _0x15 = _0x12.text, _0x12.pos
+    local _0x1b = _0x15
+    while _0x15 <= #_0x14 do
+        local _0x16 = _0x14:sub(_0x15, _0x15)
+        if (_0x16 >= _d("lQ==") and _0x16 <= _d("nA==")) or _0x16 == _d("iA==") or _0x16 == _d("iw==") or _0x16 == _d("wA==") or _0x16 == _d("4A==") or _0x16 == _d("jg==") then
+            _0x15 += 1
         else
             break
         end
     end
-    jsonParser.pos = p
-    local num = tonumber(t:sub(start, p - 1))
-    if not num then
-        jsonError("ошибка числа")
+    _0x12.pos = _0x15
+    local _0x1c = _0x1d(_0x14:sub(_0x1b, _0x15 - 1))
+    if not _0x1c then
+        _0xf(_d("dRt0LXUddRR1H3UVhXQidR10JHUedRU="))
     end
-    return num
+    return _0x1c
 end
 
-local function jsonParseValue()
-    jsonSkipWs()
-    local t, p = jsonParser.text, jsonParser.pos
-    local c = t:sub(p, p)
-    if c == '"' then
-        return jsonParseString()
-    elseif c == "{" then
-        p += 1
-        local obj = {}
-        jsonSkipWs()
-        if t:sub(p, p) == "}" then
-            p += 1
-            jsonParser.pos = p
-            return obj
+local function _0x1e()
+    _0x13()
+    local _0x14, _0x15 = _0x12.text, _0x12.pos
+    local _0x16 = _0x14:sub(_0x15, _0x15)
+    if _0x16 == _d("hw==") then
+        return _0x17()
+    elseif _0x16 == _d("3g==") then
+        _0x15 += 1
+        local _0x1f = {}
+        _0x13()
+        if _0x14:sub(_0x15, _0x15) == _d("2A==") then
+            _0x15 += 1
+            _0x12.pos = _0x15
+            return _0x1f
         end
         while true do
-            jsonSkipWs()
-            local key = jsonParseString()
-            jsonSkipWs()
-            if t:sub(p, p) ~= ":" then
-                jsonError("ожидался :")
+            _0x13()
+            local _0x20 = _0x17()
+            _0x13()
+            if _0x14:sub(_0x15, _0x15) ~= _d("nw==") then
+                _0xf(_d("dRt1E3UddRF1FXUedCR0KoWf"))
             end
-            p += 1
-            obj[key] = jsonParseValue()
-            jsonSkipWs()
-            local d = t:sub(p, p)
-            if d == "," then
-                p += 1
-            elseif d == "}" then
-                p += 1
+            _0x15 += 1
+            _0x1f[_0x20] = _0x1e()
+            _0x13()
+            local _0x21 = _0x14:sub(_0x15, _0x15)
+            if _0x21 == _d("iQ==") then
+                _0x15 += 1
+            elseif _0x21 == _d("2A==") then
+                _0x15 += 1
                 break
             else
-                jsonError("ожидался }")
+                _0xf(_d("dRt1E3UddRF1FXUedCR0KoXY"))
             end
         end
-        jsonParser.pos = p
-        return obj
-    elseif c == "[" then
-        p += 1
-        local arr = {}
-        jsonSkipWs()
-        if t:sub(p, p) == "]" then
-            p += 1
-            jsonParser.pos = p
-            return arr
+        _0x12.pos = _0x15
+        return _0x1f
+    elseif _0x16 == _d("/g==") then
+        _0x15 += 1
+        local _0x22 = {}
+        _0x13()
+        if _0x14:sub(_0x15, _0x15) == _d("+A==") then
+            _0x15 += 1
+            _0x12.pos = _0x15
+            return _0x22
         end
         while true do
-            table.insert(arr, jsonParseValue())
-            jsonSkipWs()
-            local d = t:sub(p, p)
-            if d == "," then
-                p += 1
-            elseif d == "]" then
-                p += 1
+            table.insert(_0x22, _0x1e())
+            _0x13()
+            local _0x21 = _0x14:sub(_0x15, _0x15)
+            if _0x21 == _d("iQ==") then
+                _0x15 += 1
+            elseif _0x21 == _d("+A==") then
+                _0x15 += 1
                 break
             else
-                jsonError("ожидался ]")
+                _0xf(_d("dRt1E3UddRF1FXUedCR0KoX4"))
             end
         end
-        jsonParser.pos = p
-        return arr
-    elseif c == "t" then
-        if t:sub(p, p + 3) == "true" then
-            p += 4
-            jsonParser.pos = p
+        _0x12.pos = _0x15
+        return _0x22
+    elseif _0x16 == _d("0Q==") then
+        if _0x14:sub(_0x15, _0x15 + 3) == _d("0dfQwA==") then
+            _0x15 += 4
+            _0x12.pos = _0x15
             return true
         end
-        jsonError("ожидалось true")
-    elseif c == "f" then
-        if t:sub(p, p + 4) == "false" then
-            p += 5
-            jsonParser.pos = p
+        _0xf(_d("dRt1E3UddRF1FXUedRt0JHQphdHX0MA="))
+    elseif _0x16 == _d("ww==") then
+        if _0x14:sub(_0x15, _0x15 + 4) == _d("w8TJ1sA=") then
+            _0x15 += 5
+            _0x12.pos = _0x15
             return false
         end
-        jsonError("ожидалось false")
-    elseif c == "n" then
-        if t:sub(p, p + 3) == "null" then
-            p += 4
-            jsonParser.pos = p
+        _0xf(_d("dRt1E3UddRF1FXUedRt0JHQphcPEydbA"))
+    elseif _0x16 == _d("yw==") then
+        if _0x14:sub(_0x15, _0x15 + 3) == _d("y9DJyQ==") then
+            _0x15 += 4
+            _0x12.pos = _0x15
             return nil
         end
-        jsonError("ожидалось null")
-    elseif c == "" then
-        jsonError("конец данных")
+        _0xf(_d("dRt1E3UddRF1FXUedRt0JHQphcvQyck="))
+    elseif _0x16 == _d("") then
+        _0xf(_d("dR91G3UYdRB0I4V1EXUVdRh1GHQudCA="))
     else
-        return jsonParseNumber()
+        return _0x1a()
     end
 end
 
-function JSON.decode(text)
-    jsonParser.text = text or ""
-    jsonParser.pos = 1
-    local value = jsonParseValue()
-    jsonSkipWs()
-    return value
+function _0xe.decode(text)
+    _0x12.text = text or _d("")
+    _0x12.pos = 1
+    local _0x23 = _0x1e()
+    _0x13()
+    return _0x23
 end
 
--- Приведём значение expires_at к UNIX-времени (секунды).
--- Принимает либо число (epoch или epoch-миллисекунды), либо строку ISO.
-local function toUnixTime(value)
-    if type(value) == "number" then
-        if value > 1e12 then
-            return value / 1000
+
+
+local function _0x24(_0x23)
+    if type(_0x23) == _d("y9DIx8DX") then
+        if _0x23 > 1e12 then
+            return _0x23 / 1000
         end
-        return value
+        return _0x23
     end
-    if type(value) == "string" then
-        local digits = string.match(value, "(%d+)%-(%d+)%-(%d+)")
-        if digits then
-            local y, m, d = tonumber(digits[1]), tonumber(digits[2]), tonumber(digits[3])
-            local ts = os.time({ year = y, month = m, day = d })
-            if ts then
-                local time = string.match(value, "%d+%-%d+%-%d+[T ]%d+:%d+:%d+")
-                if time then
-                    local hh, mm, ss = string.match(time, "%d+%-%d+%-%d+[T ](%d+):(%d+):(%d+)")
-                    ts = os.time({ year = y, month = m, day = d, hour = tonumber(hh), min = tonumber(mm), sec = tonumber(ss) })
+    if type(_0x23) == _d("1tHXzMvC") then
+        local _0x25 = string.match(_0x23, _d("jYDBjoyAiI2AwY6MgIiNgMGOjA=="))
+        if _0x25 then
+            local _0x26, _0x27, _0x21 = _0x1d(_0x25[1]), _0x1d(_0x25[2]), _0x1d(_0x25[3])
+            local _0x28 = os.time({ year = _0x26, month = _0x27, day = _0x21 })
+            if _0x28 then
+                local _0x29 = string.match(_0x23, _d("gMGOgIiAwY6AiIDBjv7xhfiAwY6fgMGOn4DBjg=="))
+                if _0x29 then
+                    local _0x2a, _0x2b, _0x2c = string.match(_0x29, _d("gMGOgIiAwY6AiIDBjv7xhfiNgMGOjJ+NgMGOjJ+NgMGOjA=="))
+                    _0x28 = os.time({ year = _0x26, month = _0x27, day = _0x21, hour = _0x1d(_0x2a), _0x2d = _0x1d(_0x2b), _0x2e = _0x1d(_0x2c) })
                 end
-                return ts
+                return _0x28
             end
         end
-        local epoch = tonumber(value)
-        if epoch then
-            if epoch > 1e12 then
-                return epoch / 1000
+        local _0x2f = _0x1d(_0x23)
+        if _0x2f then
+            if _0x2f > 1e12 then
+                return _0x2f / 1000
             end
-            return epoch
+            return _0x2f
         end
     end
     return nil
 end
 
--- Проверка ключа на сервере. Возвращает true/false и сообщение.
--- Использует публичный endpoint /api/verify: он проверяет ОДИН ключ и
--- отвечает только valid/reason — никогда не выдаёт список ключей.
-local function checkKeyOnServer(key)
-    -- Используем game:HttpPost: в вашем контексте он доступен, а
-    -- HttpService:RequestAsync может быть заблокирован ("blocked function").
-    -- POST, в отличие от GET, не вызывает у ngrok HTML-предупреждения
-    -- ERR_NGROK_6024 для браузерного User-Agent — поэтому Roblox получает JSON.
-    local ok, body = pcall(function()
-        return game:HttpPost(API_BASE .. "/api/verify?key=" .. key, "")
-    end)
-    if not ok then
-        return false, "Не удалось связаться с сервером ключей: " .. tostring(body)
+
+
+
+
+
+
+
+local _0x30 = {
+    _d("6+rz5Ij9/f39iP39/f0="), 
+    _d("6+rz5Ij8/Pz8iPz8/Pw="),
+}
+
+local function _0x31(_0x20)
+    if _0x30[_0x20] then
+        return true, _d("dTF1G3QkdCd0JnUahXQldRV1EnQldRB0LXQ0dRg=")
     end
-    -- В разных эквалаторах game:HttpPost может вернуть либо строку тела,
-    -- либо таблицу {Body=..., StatusCode=...}. Поддержим оба варианта.
-    local text = type(body) == "table" and body.Body or body
-    local okDecode, data = pcall(JSON.decode, text)
-    if not okDecode or type(data) ~= "table" then
-        return false, "Некорректный ответ сервера ключей (тип: " .. type(body) .. ")"
-    end
-    return data.valid == true, tostring(data.reason or "Неверный ключ")
+    return false, _d("dTh1EHUXdRB0JXUYdC51HIV1H3UedCt0Ig==")
 end
 
-local function showKeyLogin()
-    local playerGui = waitForSafe(player, "PlayerGui", 10)
-    if not playerGui then return false end
-    local old = playerGui:FindFirstChild("NovaKeyLogin")
-    if old then old:Destroy() end
+local function _0x32()
+    local _0x33 = _0x5(_0x3, _d("9cnE3MDX4tDM"), 10)
+    if not _0x33 then return false end
+    local _0x34 = _0x33:FindFirstChild(_d("68rTxO7A3OnKwszL"))
+    if _0x34 then _0x34:Destroy() end
 
-    local gui = Instance.new("ScreenGui")
-    gui.Name = "NovaKeyLogin"
-    gui.ResetOnSpawn = false
-    gui.IgnoreGuiInset = true
-    gui.DisplayOrder = 10000
-    gui.Parent = playerGui
+    local _0x35 = Instance.new(_d("9sbXwMDL4tDM"))
+    _0x35.Name = _d("68rTxO7A3OnKwszL")
+    _0x35.ResetOnSpawn = false
+    _0x35.IgnoreGuiInset = true
+    _0x35.DisplayOrder = 10000
+    _0x35.Parent = _0x33
 
-    local bg = Instance.new("Frame")
-    bg.Size = UDim2.fromScale(1, 1)
-    bg.BackgroundColor3 = Color3.fromRGB(8, 9, 14)
-    bg.BackgroundTransparency = 0.12
-    bg.Parent = gui
+    local _0x36 = Instance.new(_d("49fEyMA="))
+    _0x36.Size = UDim2.fromScale(1, 1)
+    _0x36.BackgroundColor3 = Color3.fromRGB(8, 9, 14)
+    _0x36.BackgroundTransparency = 0.12
+    _0x36.Parent = _0x35
 
-    local panel = Instance.new("Frame")
-    panel.AnchorPoint = Vector2.new(0.5, 0.5)
-    panel.Position = UDim2.fromScale(0.5, 0.5)
-    panel.Size = UDim2.fromOffset(360, 230)
-    panel.BackgroundColor3 = Color3.fromRGB(20, 22, 32)
-    panel.Parent = bg
-    Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 14)
-    local outline = Instance.new("UIStroke", panel)
-    outline.Color = Color3.fromRGB(75, 105, 190)
-    outline.Transparency = 0.25
+    local _0x37 = Instance.new(_d("49fEyMA="))
+    _0x37.AnchorPoint = Vector2.new(0.5, 0.5)
+    _0x37.Position = UDim2.fromScale(0.5, 0.5)
+    _0x37.Size = UDim2.fromOffset(360, 230)
+    _0x37.BackgroundColor3 = Color3.fromRGB(20, 22, 32)
+    _0x37.Parent = _0x36
+    Instance.new(_d("8OzmytfLwNc="), _0x37).CornerRadius = UDim.new(0, 14)
+    local _0x38 = Instance.new(_d("8Oz20dfKzsA="), _0x37)
+    _0x38.Color = Color3.fromRGB(75, 105, 190)
+    _0x38.Transparency = 0.25
 
-    local title = Instance.new("TextLabel")
-    title.BackgroundTransparency = 1
-    title.Position = UDim2.fromOffset(20, 18)
-    title.Size = UDim2.new(1, -40, 0, 36)
-    title.Font = Enum.Font.GothamBold
-    title.Text = "NOVA ACCESS"
-    title.TextColor3 = Color3.fromRGB(245, 247, 255)
-    title.TextSize = 24
-    title.Parent = panel
+    local _0x39 = Instance.new(_d("8cDd0enEx8DJ"))
+    _0x39.BackgroundTransparency = 1
+    _0x39.Position = UDim2.fromOffset(20, 18)
+    _0x39.Size = UDim2.new(1, -40, 0, 36)
+    _0x39.Font = Enum.Font.GothamBold
+    _0x39.Text = _d("6+rz5IXk5ubg9vY=")
+    _0x39.TextColor3 = Color3.fromRGB(245, 247, 255)
+    _0x39.TextSize = 24
+    _0x39.Parent = _0x37
 
-    local subtitle = Instance.new("TextLabel")
-    subtitle.BackgroundTransparency = 1
-    subtitle.Position = UDim2.fromOffset(20, 55)
-    subtitle.Size = UDim2.new(1, -40, 0, 24)
-    subtitle.Font = Enum.Font.Gotham
-    subtitle.Text = "Введите ключ доступа"
-    subtitle.TextColor3 = Color3.fromRGB(155, 163, 185)
-    subtitle.TextSize = 13
-    subtitle.Parent = panel
+    local _0x3a = Instance.new(_d("8cDd0enEx8DJ"))
+    _0x3a.BackgroundTransparency = 1
+    _0x3a.Position = UDim2.fromOffset(20, 55)
+    _0x3a.Size = UDim2.new(1, -40, 0, 24)
+    _0x3a.Font = Enum.Font.Gotham
+    _0x3a.Text = _d("dTd1F3UQdRF1HXQndRCFdR91HnQrdCKFdRF1G3QkdCd0JnUadRU=")
+    _0x3a.TextColor3 = Color3.fromRGB(155, 163, 185)
+    _0x3a.TextSize = 13
+    _0x3a.Parent = _0x37
 
-    local input = Instance.new("TextBox")
-    input.Position = UDim2.fromOffset(22, 94)
-    input.Size = UDim2.new(1, -44, 0, 43)
-    input.BackgroundColor3 = Color3.fromRGB(31, 35, 49)
-    input.TextColor3 = Color3.fromRGB(245, 247, 255)
-    input.PlaceholderColor3 = Color3.fromRGB(125, 133, 155)
-    input.PlaceholderText = "NOVA-XXXX-XXXX"
-    input.Font = Enum.Font.GothamMedium
-    input.TextSize = 14
-    input.ClearTextOnFocus = false
-    input.Text = ""
-    input.Parent = panel
-    Instance.new("UICorner", input).CornerRadius = UDim.new(0, 8)
+    local _0x3b = Instance.new(_d("8cDd0efK3Q=="))
+    _0x3b.Position = UDim2.fromOffset(22, 94)
+    _0x3b.Size = UDim2.new(1, -44, 0, 43)
+    _0x3b.BackgroundColor3 = Color3.fromRGB(31, 35, 49)
+    _0x3b.TextColor3 = Color3.fromRGB(245, 247, 255)
+    _0x3b.PlaceholderColor3 = Color3.fromRGB(125, 133, 155)
+    _0x3b.PlaceholderText = _d("6+rz5Ij9/f39iP39/f0=")
+    _0x3b.Font = Enum.Font.GothamMedium
+    _0x3b.TextSize = 14
+    _0x3b.ClearTextOnFocus = false
+    _0x3b.Text = _d("")
+    _0x3b.Parent = _0x37
+    Instance.new(_d("8OzmytfLwNc="), _0x3b).CornerRadius = UDim.new(0, 8)
 
-    local button = Instance.new("TextButton")
-    button.Position = UDim2.fromOffset(22, 150)
-    button.Size = UDim2.new(1, -44, 0, 40)
-    button.BackgroundColor3 = Color3.fromRGB(65, 103, 210)
-    button.Text = "ВОЙТИ"
-    button.TextColor3 = Color3.new(1, 1, 1)
-    button.Font = Enum.Font.GothamBold
-    button.TextSize = 14
-    button.AutoButtonColor = true
-    button.Parent = panel
-    Instance.new("UICorner", button).CornerRadius = UDim.new(0, 8)
+    local _0x3c = Instance.new(_d("8cDd0efQ0dHKyw=="))
+    _0x3c.Position = UDim2.fromOffset(22, 150)
+    _0x3c.Size = UDim2.new(1, -44, 0, 40)
+    _0x3c.BackgroundColor3 = Color3.fromRGB(65, 103, 210)
+    _0x3c.Text = _d("dTd1O3U8dQd1PQ==")
+    _0x3c.TextColor3 = Color3.new(1, 1, 1)
+    _0x3c.Font = Enum.Font.GothamBold
+    _0x3c.TextSize = 14
+    _0x3c.AutoButtonColor = true
+    _0x3c.Parent = _0x37
+    Instance.new(_d("8OzmytfLwNc="), _0x3c).CornerRadius = UDim.new(0, 8)
 
-    local status = Instance.new("TextLabel")
-    status.BackgroundTransparency = 1
-    status.Position = UDim2.fromOffset(20, 195)
-    status.Size = UDim2.new(1, -40, 0, 22)
-    status.Font = Enum.Font.Gotham
-    status.Text = "Ключ проверяется по серверу"
-    status.TextColor3 = Color3.fromRGB(145, 153, 175)
-    status.TextSize = 11
-    status.Parent = panel
+    local _0x3d = Instance.new(_d("8cDd0enEx8DJ"))
+    _0x3d.BackgroundTransparency = 1
+    _0x3d.Position = UDim2.fromOffset(20, 195)
+    _0x3d.Size = UDim2.new(1, -40, 0, 22)
+    _0x3d.Font = Enum.Font.Gotham
+    _0x3d.Text = _d("dT91HnQrdCKFdRp0JXUbdRd1EHQldCp1EHQndCR0KoV1GnUbhXQkdRB0JXUXdRB0JXQm")
+    _0x3d.TextColor3 = Color3.fromRGB(145, 153, 175)
+    _0x3d.TextSize = 11
+    _0x3d.Parent = _0x37
 
-    local finished = false
-    local busy = false
-    local function tryKey()
-        if finished or busy then return end
-        busy = true
-        local key = string.upper((input.Text or ""):gsub("%s+", ""))
-        if key == "" then
-            status.Text = "Введите ключ"
-            status.TextColor3 = Color3.fromRGB(255, 105, 115)
-            busy = false
+    local _0x3e = false
+    local _0x3f = false
+    local function _0x40()
+        if _0x3e or _0x3f then return end
+        _0x3f = true
+        local _0x20 = string.upper((_0x3b.Text or _d("")):gsub(_d("gNaO"), _d("")))
+        if _0x20 == _d("") then
+            _0x3d.Text = _d("dTd1F3UQdRF1HXQndRCFdR91HnQrdCI=")
+            _0x3d.TextColor3 = Color3.fromRGB(255, 105, 115)
+            _0x3f = false
             return
         end
-        local ok, message = checkKeyOnServer(key)
-        if ok then
-            finished = true
-            status.Text = "Доступ разрешён"
-            status.TextColor3 = Color3.fromRGB(90, 225, 150)
+        local _0x41, _0x42 = _0x31(_0x20)
+        if _0x41 then
+            _0x3e = true
+            _0x3d.Text = _d("dTF1G3QkdCd0JnUahXQldRV1EnQldRB0LXQ0dRg=")
+            _0x3d.TextColor3 = Color3.fromRGB(90, 225, 150)
             task.wait(0.25)
-            gui:Destroy()
+            _0x35:Destroy()
         else
-            status.Text = message
-            status.TextColor3 = Color3.fromRGB(255, 105, 115)
+            _0x3d.Text = _0x42
+            _0x3d.TextColor3 = Color3.fromRGB(255, 105, 115)
         end
-        busy = false
+        _0x3f = false
     end
-    button.Activated:Connect(tryKey)
-    input.FocusLost:Connect(function(enterPressed)
-        if enterPressed then tryKey() end
+    _0x3c.Activated:Connect(_0x40)
+    _0x3b.FocusLost:Connect(function(_0x43)
+        if _0x43 then _0x40() end
     end)
 
-    while not finished do
+    while not _0x3e do
         task.wait(0.1)
-        if not gui.Parent then return false end
+        if not _0x35.Parent then return false end
     end
     return true
 end
 
-if not showKeyLogin() then
+if not _0x32() then
     return
 end
 
-local camera = workspace.CurrentCamera
-if not camera then
-    local _camDeadline = os.clock() + 5
-    while not camera and os.clock() < _camDeadline do
+local _0x44 = workspace.CurrentCamera
+if not _0x44 then
+    local _0x45 = os.clock() + 5
+    while not _0x44 and os.clock() < _0x45 do
         task.wait(0.1)
-        camera = workspace.CurrentCamera
+        _0x44 = workspace.CurrentCamera
     end
 end
-camera = camera or workspace:FindFirstChild("Camera") or workspace:WaitForChild("Camera", 5)
-workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-    camera = workspace.CurrentCamera or camera
+_0x44 = _0x44 or workspace:FindFirstChild(_d("5sTIwNfE")) or workspace:WaitForChild(_d("5sTIwNfE"), 5)
+workspace:GetPropertyChangedSignal(_d("5tDX18DL0ebEyMDXxA==")):Connect(function()
+    _0x44 = workspace.CurrentCamera or _0x44
 end)
 
-----------------------------------------------------------------------
--- УТИЛИТЫ
-----------------------------------------------------------------------
-local C = {
+
+
+
+local _0x46 = {
     Bg = Color3.fromRGB(14, 14, 21),
-    Card = Color3.fromRGB(23, 23, 35),
-    Item = Color3.fromRGB(33, 33, 48),
-    ItemHover = Color3.fromRGB(46, 46, 67),
-    Text = Color3.fromRGB(240, 240, 250),
-    Sub = Color3.fromRGB(148, 148, 176),
-    Off = Color3.fromRGB(58, 58, 82),
-    Good = Color3.fromRGB(70, 220, 140),
-    Bad = Color3.fromRGB(255, 84, 100),
-    Warn = Color3.fromRGB(255, 190, 70),
-    White = Color3.new(1, 1, 1),
+    _0x47 = Color3.fromRGB(23, 23, 35),
+    _0x48 = Color3.fromRGB(33, 33, 48),
+    _0x49 = Color3.fromRGB(46, 46, 67),
+    _0x4a = Color3.fromRGB(240, 240, 250),
+    _0x4b = Color3.fromRGB(148, 148, 176),
+    _0x4c = Color3.fromRGB(58, 58, 82),
+    _0x4d = Color3.fromRGB(70, 220, 140),
+    _0x4e = Color3.fromRGB(255, 84, 100),
+    _0x4f = Color3.fromRGB(255, 190, 70),
+    _0x50 = Color3.new(1, 1, 1),
 }
 
-local function new(class, props, children)
-    local inst = Instance.new(class)
-    for k, v in props do
-        if k ~= "Parent" then
-            inst[k] = v
+local function _0x51(_0x52, _0x53, _0x54)
+    local _0x6 = Instance.new(_0x52)
+    for _0x55, _0x56 in _0x53 do
+        if _0x55 ~= _d("9cTXwMvR") then
+            _0x6[_0x55] = _0x56
         end
     end
-    if children then
-        for _, child in children do
-            child.Parent = inst
+    if _0x54 then
+        for _0x57, _0x9 in _0x54 do
+            _0x9.Parent = _0x6
         end
     end
-    if props.Parent then
-        inst.Parent = props.Parent
+    if _0x53.Parent then
+        _0x6.Parent = _0x53.Parent
     end
-    return inst
+    return _0x6
 end
 
-local function corner(r)
-    return new("UICorner", { CornerRadius = UDim.new(0, r) })
+local function _0x58(_0x59)
+    return _0x51(_d("8OzmytfLwNc="), { CornerRadius = UDim.new(0, _0x59) })
 end
 
-local function stroke(color, transparency, thickness)
-    return new("UIStroke", {
-        Color = color,
-        Transparency = transparency,
-        Thickness = thickness or 1,
+local function _0x5a(_0x5b, _0x5c, _0x5d)
+    return _0x51(_d("8Oz20dfKzsA="), {
+        Color = _0x5b,
+        Transparency = _0x5c,
+        Thickness = _0x5d or 1,
         ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
     })
 end
 
-local function padding(l, t, r, b)
-    return new("UIPadding", {
-        PaddingLeft = UDim.new(0, l),
-        PaddingTop = UDim.new(0, t or l),
-        PaddingRight = UDim.new(0, r or l),
-        PaddingBottom = UDim.new(0, b or t or l),
+local function _0x5e(_0x5f, _0x14, _0x59, _0x60)
+    return _0x51(_d("8Oz1xMHBzMvC"), {
+        PaddingLeft = UDim.new(0, _0x5f),
+        PaddingTop = UDim.new(0, _0x14 or _0x5f),
+        _0x61 = UDim.new(0, _0x59 or _0x5f),
+        _0x62 = UDim.new(0, _0x60 or _0x14 or _0x5f),
     })
 end
 
-local function tween(obj, props, t, style, dir)
-    local tw = TweenService:Create(
-        obj,
-        TweenInfo.new(t or 0.18, style or Enum.EasingStyle.Quad, dir or Enum.EasingDirection.Out),
-        props
+local function _0x63(_0x1f, _0x53, _0x14, _0x64, _0x65)
+    local _0x66 = TweenService:Create(
+        _0x1f,
+        TweenInfo.new(_0x14 or 0.18, _0x64 or Enum.EasingStyle.Quad, _0x65 or Enum.EasingDirection.Out),
+        _0x53
     )
-    tw:Play()
-    return tw
+    _0x66:Play()
+    return _0x66
 end
 
-local orderCounter = 0
-local function nextOrder()
-    orderCounter += 1
-    return orderCounter
+local _0x67 = 0
+local function _0x68()
+    _0x67 += 1
+    return _0x67
 end
 
-local function getChar()
-    return player.Character
+local function _0x69()
+    return _0x3.Character
 end
 
-local function getHum()
-    local c = player.Character
-    return c and c:FindFirstChildOfClass("Humanoid")
+local function _0x6a()
+    local _0x16 = _0x3.Character
+    return _0x16 and _0x16:FindFirstChildOfClass(_d("7dDIxMvKzME="))
 end
 
-local function getRoot()
-    local c = player.Character
-    return c and c:FindFirstChild("HumanoidRootPart")
+local function _0x6b()
+    local _0x16 = _0x3.Character
+    return _0x16 and _0x16:FindFirstChild(_d("7dDIxMvKzMH3ysrR9cTX0Q=="))
 end
 
-local function isPress(input)
-    return input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
+local function _0x6c(_0x3b)
+    return _0x3b.UserInputType == Enum.UserInputType.MouseButton1 or _0x3b.UserInputType == Enum.UserInputType.Touch
 end
 
-local function isMove(input)
-    return input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch
+local function _0x6d(_0x3b)
+    return _0x3b.UserInputType == Enum.UserInputType.MouseMovement or _0x3b.UserInputType == Enum.UserInputType.Touch
 end
 
--- луч из камеры в точку, где нажали (мышь / палец)
-local function pointerRay(input)
-    return camera:ScreenPointToRay(input.Position.X, input.Position.Y)
+
+local function _0x6e(_0x3b)
+    return _0x44:ScreenPointToRay(_0x3b.Position.X, _0x3b.Position.Y)
 end
 
-local function castRay(ray)
-    local params = RaycastParams.new()
-    params.FilterType = Enum.RaycastFilterType.Exclude
-    local char = getChar()
-    if char then
-        params.FilterDescendantsInstances = { char }
+local function _0x6f(_0x70)
+    local _0x71 = RaycastParams.new()
+    _0x71.FilterType = Enum.RaycastFilterType.Exclude
+    local _0x72 = _0x69()
+    if _0x72 then
+        _0x71.FilterDescendantsInstances = { _0x72 }
     end
-    return workspace:Raycast(ray.Origin, ray.Direction * 3000, params)
+    return workspace:Raycast(_0x70.Origin, _0x70.Direction * 3000, _0x71)
 end
 
-local function fmtVec(v)
-    return string.format("%.1f, %.1f, %.1f", v.X, v.Y, v.Z)
+local function _0x73(_0x56)
+    return string.format(_d("gIuUw4mFgIuUw4mFgIuUww=="), _0x56.X, _0x56.Y, _0x56.Z)
 end
 
-local function formatTime(sec)
-    sec = math.floor(sec)
-    return string.format("%02d:%02d:%02d", sec // 3600, (sec // 60) % 60, sec % 60)
+local function _0x74(_0x2e)
+    _0x2e = math.floor(_0x2e)
+    return string.format(_d("gJWXwZ+AlZfBn4CVl8E="), _0x2e // 3600, (_0x2e // 60) % 60, _0x2e % 60)
 end
 
-local function parseVec(text)
-    local nums = {}
-    for n in string.gmatch(text or "", "-?%d+%.?%d*") do
-        table.insert(nums, tonumber(n))
+local function _0x75(text)
+    local _0x76 = {}
+    for _0x77 in string.gmatch(text or _d(""), _d("iJqAwY6Ai5qAwY8=")) do
+        table.insert(_0x76, _0x1d(_0x77))
     end
-    if #nums >= 3 then
-        return Vector3.new(nums[1], nums[2], nums[3])
+    if #_0x76 >= 3 then
+        return Vector3.new(_0x76[1], _0x76[2], _0x76[3])
     end
     return nil
 end
 
-local function escapeRich(s)
-    s = tostring(s)
-    s = string.gsub(s, "&", "&amp;")
-    s = string.gsub(s, "<", "&lt;")
-    s = string.gsub(s, ">", "&gt;")
-    return s
+local function _0x78(_0x79)
+    _0x79 = _0x11(_0x79)
+    _0x79 = string.gsub(_0x79, _d("gw=="), _d("g8TI1Z4="))
+    _0x79 = string.gsub(_0x79, _d("mQ=="), _d("g8nRng=="))
+    _0x79 = string.gsub(_0x79, _d("mw=="), _d("g8LRng=="))
+    return _0x79
 end
 
-local function findPlayer(query)
-    query = string.lower(query or "")
-    if query == "" then
+local function _0x7a(_0x7b)
+    _0x7b = string.lower(_0x7b or _d(""))
+    if _0x7b == _d("") then
         return nil
     end
-    local partial
-    for _, plr in Players:GetPlayers() do
-        local n, d = string.lower(plr.Name), string.lower(plr.DisplayName)
-        if n == query or d == query then
-            return plr
+    local _0x7c
+    for _0x57, _0x7d in Players:GetPlayers() do
+        local _0x77, _0x21 = string.lower(_0x7d.Name), string.lower(_0x7d.DisplayName)
+        if _0x77 == _0x7b or _0x21 == _0x7b then
+            return _0x7d
         end
-        if not partial and (string.sub(n, 1, #query) == query or string.sub(d, 1, #query) == query) then
-            partial = plr
+        if not _0x7c and (string.sub(_0x77, 1, #_0x7b) == _0x7b or string.sub(_0x21, 1, #_0x7b) == _0x7b) then
+            _0x7c = _0x7d
         end
     end
-    if partial then
-        return partial
+    if _0x7c then
+        return _0x7c
     end
-    for _, plr in Players:GetPlayers() do
+    for _0x57, _0x7d in Players:GetPlayers() do
         if
-            string.find(string.lower(plr.Name), query, 1, true)
-            or string.find(string.lower(plr.DisplayName), query, 1, true)
+            string.find(string.lower(_0x7d.Name), _0x7b, 1, true)
+            or string.find(string.lower(_0x7d.DisplayName), _0x7b, 1, true)
         then
-            return plr
+            return _0x7d
         end
     end
     return nil
 end
 
-local KEY_SHORT = {
-    LeftControl = "Ctrl",
-    RightControl = "RCtrl",
-    LeftShift = "LShift",
-    RightShift = "RShift",
-    LeftAlt = "Alt",
-    Semicolon = ";",
-    Return = "Enter",
-    Backquote = "`",
+local _0x7e = {
+    LeftControl = _d("5tHXyQ=="),
+    RightControl = _d("9+bR18k="),
+    LeftShift = _d("6fbNzMPR"),
+    RightShift = _d("9/bNzMPR"),
+    LeftAlt = _d("5MnR"),
+    Semicolon = _d("ng=="),
+    Return = _d("4MvRwNc="),
+    Backquote = _d("xQ=="),
 }
-local function keyLabel(code)
-    return KEY_SHORT[code.Name] or code.Name
+local function _0x7f(_0x80)
+    return _0x7e[_0x80.Name] or _0x80.Name
 end
 
-local KeyChips = {}
-local function registerChip(name, lbl)
-    KeyChips[name] = KeyChips[name] or {}
-    table.insert(KeyChips[name], lbl)
+local _0x81 = {}
+local function _0x82(name, _0x83)
+    _0x81[name] = _0x81[name] or {}
+    table.insert(_0x81[name], _0x83)
 end
-local function refreshChips()
-    for name, list in KeyChips do
-        for _, lbl in list do
-            lbl.Text = keyLabel(CONFIG.Keys[name])
+local function _0x84()
+    for name, _0x85 in _0x81 do
+        for _0x57, _0x83 in _0x85 do
+            _0x83.Text = _0x7f(_0xc.Keys[name])
         end
     end
 end
 
-----------------------------------------------------------------------
--- СОСТОЯНИЕ
-----------------------------------------------------------------------
-local State = {
+
+
+
+local _0x86 = {
     Fly = false,
     FlySpeed = 70,
     Noclip = false,
@@ -659,218 +675,218 @@ local State = {
     ESPDistance = 1500,
     Fullbright = false,
     NoFog = false,
-    FOV = camera.FieldOfView,
+    FOV = _0x44.FieldOfView,
     TimeOfDay = Lighting.ClockTime,
     Freecam = false,
     FreecamSpeed = 60,
     Crosshair = false,
     HUD = false,
     Inspector = false,
-    CamMaxZoom = math.clamp(player.CameraMaxZoomDistance, 10, 1000),
-    AntiAFK = false,
-    UIScale = 1,
-    AimCircle = false,
-    AimRadius = 180,
-    InterfaceBrightness = 1.2,
-    InterfaceExposure = -0.2,
-    InterfaceFog = 0.25,
-    InterfaceBloom = 0.25,
-    InterfaceBlur = 0,
-    InterfaceSaturation = 0.15,
-    InterfaceContrast = 0.1,
-    AutoUseHealing = false,
-    AutoEquipBest = false,
+    CamMaxZoom = math.clamp(_0x3.CameraMaxZoomDistance, 10, 1000),
+    _0x87 = false,
+    _0x88 = 1,
+    _0x89 = false,
+    _0x8a = 180,
+    _0x8b = 1.2,
+    _0x8c = -0.2,
+    _0x8d = 0.25,
+    _0x8e = 0.25,
+    _0x8f = 0,
+    _0x90 = 0.15,
+    _0x91 = 0.1,
+    _0x92 = false,
+    _0x93 = false,
 }
-local Defaults = table.clone(State)
+local _0x94 = table.clone(_0x86)
 
-local Setters = {} -- Setters.Fly(true) - обновляет и UI, и логику
-local SliderSetters = {} -- SliderSetters.FOV(90)
-local Modified = {} -- какие ползунки трогал пользователь (чтобы сброс не ломал игру)
-local Hooks = {} -- функции, которые определяются позже (список игроков и т.д.)
-local Drag = {} -- активное перетаскивание (окно / ползунок)
-local Keybinding = {} -- ожидание новой клавиши
+local _0x95 = {} 
+local _0x96 = {} 
+local _0x97 = {} 
+local _0x98 = {} 
+local _0x99 = {} 
+local _0x9a = {} 
 
-----------------------------------------------------------------------
--- ТЕМЫ (цвета интерфейса)
-----------------------------------------------------------------------
-local Themes = {
-    { name = "Фиолет", A = Color3.fromRGB(124, 92, 255), B = Color3.fromRGB(255, 95, 162) },
-    { name = "Океан", A = Color3.fromRGB(45, 212, 255), B = Color3.fromRGB(106, 123, 255) },
-    { name = "Мята", A = Color3.fromRGB(43, 227, 154), B = Color3.fromRGB(45, 212, 255) },
-    { name = "Закат", A = Color3.fromRGB(255, 138, 61), B = Color3.fromRGB(255, 61, 113) },
-    { name = "Роза", A = Color3.fromRGB(255, 95, 162), B = Color3.fromRGB(176, 92, 255) },
-    { name = "Золото", A = Color3.fromRGB(255, 205, 64), B = Color3.fromRGB(255, 130, 60) },
+
+
+
+local _0x9b = {
+    { name = _d("dQF1HXUbdR51EHQn"), A = Color3.fromRGB(124, 92, 255), B = Color3.fromRGB(255, 95, 162) },
+    { name = _d("dTt1H3UQdRV1GA=="), A = Color3.fromRGB(45, 212, 255), B = Color3.fromRGB(106, 123, 255) },
+    { name = _d("dTl0KnQndRU="), A = Color3.fromRGB(43, 227, 154), B = Color3.fromRGB(45, 212, 255) },
+    { name = _d("dTJ1FXUfdRV0Jw=="), A = Color3.fromRGB(255, 138, 61), B = Color3.fromRGB(255, 61, 113) },
+    { name = _d("dQV1G3USdRU="), A = Color3.fromRGB(255, 95, 162), B = Color3.fromRGB(176, 92, 255) },
+    { name = _d("dTJ1G3UedRt0J3Ub"), A = Color3.fromRGB(255, 205, 64), B = Color3.fromRGB(255, 130, 60) },
 }
-local Theme = { A = Themes[1].A, B = Themes[1].B }
-local themeListeners = {}
+local _0x9c = { A = _0x9b[1].A, B = _0x9b[1].B }
+local _0x9d = {}
 
-local function bindTheme(fn)
-    table.insert(themeListeners, fn)
-    fn()
+local function _0x9e(_0x9f)
+    table.insert(_0x9d, _0x9f)
+    _0x9f()
 end
 
-local function setTheme(t)
-    Theme.A, Theme.B = t.A, t.B
-    for _, fn in themeListeners do
-        fn()
+local function _0xa0(_0x14)
+    _0x9c.A, _0x9c.B = _0x14.A, _0x14.B
+    for _0x57, _0x9f in _0x9d do
+        _0x9f()
     end
 end
 
-local function themeSeq()
-    return ColorSequence.new(Theme.A, Theme.B)
+local function _0xa1()
+    return ColorSequence.new(_0x9c.A, _0x9c.B)
 end
 
-----------------------------------------------------------------------
--- КОРНЕВОЙ GUI
-----------------------------------------------------------------------
-local playerGui = waitForSafe(player, "PlayerGui", 10)
-if not playerGui then
-    logLine("Не удалось загрузить PlayerGui — панель не создана", "error")
+
+
+
+local _0x33 = _0x5(_0x3, _d("9cnE3MDX4tDM"), 10)
+if not _0x33 then
+    _0xa2(_d("dTh1EIV0JnURdRV1HnUbdCR0KYV1EnUVdRZ0JXQmdRJ1HXQndCmF9cnE3MDX4tDMhUclMYV1GnUVdRh1EHUedCmFdRh1EIV0JHUbdRJ1EXUVdRh1FQ=="), _d("wNfXytc="))
     return
 end
-for _, name in { "AdminPanel", "AdminPanelESP" } do
-    local old = playerGui:FindFirstChild(name)
-    if old and old ~= script then
-        old:Destroy()
+for _0x57, name in { _d("5MHIzMv1xMvAyQ=="), _d("5MHIzMv1xMvAyeD29Q==") } do
+    local _0x34 = _0x33:FindFirstChild(name)
+    if _0x34 and _0x34 ~= script then
+        _0x34:Destroy()
     end
 end
 
-local gui = new("ScreenGui", {
-    Name = "AdminPanel",
+local _0x35 = _0x51(_d("9sbXwMDL4tDM"), {
+    Name = _d("5MHIzMv1xMvAyQ=="),
     ResetOnSpawn = false,
     IgnoreGuiInset = true,
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     DisplayOrder = 999,
-    Parent = playerGui,
+    Parent = _0x33,
 })
-local espFolder = new("Folder", { Name = "AdminPanelESP", Parent = playerGui })
+local _0xa3 = _0x51(_d("48rJwcDX"), { Name = _d("5MHIzMv1xMvAyeD29Q=="), Parent = _0x33 })
 
-local function viewportSize()
-    local s = gui.AbsoluteSize
-    if s.X < 10 or s.Y < 10 then
-        s = camera.ViewportSize
+local function _0xa4()
+    local _0x79 = _0x35.AbsoluteSize
+    if _0x79.X < 10 or _0x79.Y < 10 then
+        _0x79 = _0x44.ViewportSize
     end
-    return s
+    return _0x79
 end
 
-local tracerLayer = new("Frame", {
-    Name = "Tracers",
+local _0xa5 = _0x51(_d("49fEyMA="), {
+    Name = _d("8dfExsDX1g=="),
     Size = UDim2.fromScale(1, 1),
     BackgroundTransparency = 1,
-    ZIndex = 1,
-    Parent = gui,
+    _0xa6 = 1,
+    Parent = _0x35,
 })
 
--- FPS / пинг (общий счётчик для шапки и HUD)
-local Perf = { fps = 0, ping = 0 }
+
+local _0xa7 = { fps = 0, ping = 0 }
 do
-    local frames, acc = 0, 0
-    RunService.RenderStepped:Connect(function(dt)
-        frames += 1
-        acc += dt
-        if acc >= 0.5 then
-            Perf.fps = math.floor(frames / acc + 0.5)
+    local _0xa8, _0xa9 = 0, 0
+    RunService.RenderStepped:Connect(function(_0xaa)
+        _0xa8 += 1
+        _0xa9 += _0xaa
+        if _0xa9 >= 0.5 then
+            _0xa7.fps = math.floor(_0xa8 / _0xa9 + 0.5)
             local ping = 0
             pcall(function()
-                ping = math.floor(player:GetNetworkPing() * 2000 + 0.5)
+                ping = math.floor(_0x3:GetNetworkPing() * 2000 + 0.5)
             end)
-            Perf.ping = ping
-            frames, acc = 0, 0
+            _0xa7.ping = ping
+            _0xa8, _0xa9 = 0, 0
         end
     end)
 end
 
--- Прицел
-local crosshair = new("Frame", {
-    Name = "Crosshair",
+
+local _0xab = _0x51(_d("49fEyMA="), {
+    Name = _d("5tfK1tbNxMzX"),
     AnchorPoint = Vector2.new(0.5, 0.5),
     Position = UDim2.fromScale(0.5, 0.5),
     Size = UDim2.fromOffset(26, 26),
     BackgroundTransparency = 1,
-    Visible = false,
-    ZIndex = 20,
-    Parent = gui,
+    _0xac = false,
+    _0xa6 = 20,
+    Parent = _0x35,
 })
 do
-    local parts = {}
-    local specs = {
+    local _0xad = {}
+    local _0xae = {
         { Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.fromOffset(2, 8) },
         { Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.fromOffset(2, 8) },
         { Vector2.new(0, 0.5), UDim2.fromScale(0, 0.5), UDim2.fromOffset(8, 2) },
         { Vector2.new(1, 0.5), UDim2.fromScale(1, 0.5), UDim2.fromOffset(8, 2) },
         { Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(2, 2) },
     }
-    for _, s in specs do
-        local bar = new("Frame", {
-            AnchorPoint = s[1],
-            Position = s[2],
-            Size = s[3],
-            BackgroundColor3 = Theme.A,
-            BorderSizePixel = 0,
-            ZIndex = 20,
-            Parent = crosshair,
-        }, { stroke(Color3.new(0, 0, 0), 0.55, 1) })
-        table.insert(parts, bar)
+    for _0x57, _0x79 in _0xae do
+        local bar = _0x51(_d("49fEyMA="), {
+            AnchorPoint = _0x79[1],
+            Position = _0x79[2],
+            Size = _0x79[3],
+            BackgroundColor3 = _0x9c.A,
+            _0xaf = 0,
+            _0xa6 = 20,
+            Parent = _0xab,
+        }, { _0x5a(Color3.new(0, 0, 0), 0.55, 1) })
+        table.insert(_0xad, bar)
     end
-    bindTheme(function()
-        for _, bar in parts do
-            bar.BackgroundColor3 = Theme.A
+    _0x9e(function()
+        for _0x57, bar in _0xad do
+            bar.BackgroundColor3 = _0x9c.A
         end
     end)
 end
 
--- Визуальный круг радиуса (только оверлей; не наводит камеру и не выбирает цели автоматически)
-local aimCircle = new("Frame", {
-    Name = "AimTestRadius",
+
+local _0xb0 = _0x51(_d("49fEyMA="), {
+    Name = _d("5MzI8cDW0ffEwczQ1g=="),
     AnchorPoint = Vector2.new(0.5, 0.5),
     Position = UDim2.fromScale(0.5, 0.5),
-    Size = UDim2.fromOffset(State.AimRadius * 2, State.AimRadius * 2),
+    Size = UDim2.fromOffset(_0x86.AimRadius * 2, _0x86.AimRadius * 2),
     BackgroundTransparency = 1,
-    Visible = false,
-    ZIndex = 19,
-    Parent = gui,
-}, { corner(999), stroke(Theme.A, 0.18, 1.5) })
-bindTheme(function()
-    local st = aimCircle:FindFirstChildOfClass("UIStroke")
-    if st then st.Color = Theme.A end
+    _0xac = false,
+    _0xa6 = 19,
+    Parent = _0x35,
+}, { _0x58(999), _0x5a(_0x9c.A, 0.18, 1.5) })
+_0x9e(function()
+    local _0xb1 = _0xb0:FindFirstChildOfClass(_d("8Oz20dfKzsA="))
+    if _0xb1 then _0xb1.Color = _0x9c.A end
 end)
 
--- HUD (позиция, скорость, FPS, пинг...)
-local hud = new("Frame", {
-    Name = "HUD",
+
+local _0xb2 = _0x51(_d("49fEyMA="), {
+    Name = _d("7fDh"),
     Position = UDim2.fromOffset(12, 70),
     Size = UDim2.fromOffset(210, 0),
-    AutomaticSize = Enum.AutomaticSize.Y,
-    BackgroundColor3 = C.Bg,
+    _0xb3 = Enum.AutomaticSize.Y,
+    BackgroundColor3 = _0x46.Bg,
     BackgroundTransparency = 0.2,
-    Visible = false,
-    ZIndex = 15,
-    Parent = gui,
-}, { corner(10), stroke(C.White, 0.9, 1), padding(10, 8) })
-local hudLabel = new("TextLabel", {
+    _0xac = false,
+    _0xa6 = 15,
+    Parent = _0x35,
+}, { _0x58(10), _0x5a(_0x46.White, 0.9, 1), _0x5e(10, 8) })
+local _0xb4 = _0x51(_d("8cDd0enEx8DJ"), {
     Size = UDim2.new(1, 0, 0, 0),
-    AutomaticSize = Enum.AutomaticSize.Y,
+    _0xb3 = Enum.AutomaticSize.Y,
     BackgroundTransparency = 1,
-    Text = "",
-    TextColor3 = C.Text,
-    Font = Enum.Font.GothamMedium,
-    TextSize = 12,
-    TextXAlignment = Enum.TextXAlignment.Left,
-    TextYAlignment = Enum.TextYAlignment.Top,
-    ZIndex = 16,
-    Parent = hud,
+    _0x4a = _d(""),
+    TextColor3 = _0x46.Text,
+    _0xb5 = Enum.Font.GothamMedium,
+    _0xb6 = 12,
+    _0xb7 = Enum.TextXAlignment.Left,
+    _0xb8 = Enum.TextYAlignment.Top,
+    _0xa6 = 16,
+    Parent = _0xb2,
 })
 
--- Уведомления
-local toastHolder = new("Frame", {
+
+local _0xb9 = _0x51(_d("49fEyMA="), {
     AnchorPoint = Vector2.new(0.5, 1),
     Position = UDim2.new(0.5, 0, 1, -20),
     Size = UDim2.fromOffset(280, 220),
     BackgroundTransparency = 1,
-    ZIndex = 50,
-    Parent = gui,
+    _0xa6 = 50,
+    Parent = _0x35,
 }, {
-    new("UIListLayout", {
+    _0x51(_d("8OzpzNbR6cTcytDR"), {
         VerticalAlignment = Enum.VerticalAlignment.Bottom,
         HorizontalAlignment = Enum.HorizontalAlignment.Center,
         Padding = UDim.new(0, 6),
@@ -878,302 +894,302 @@ local toastHolder = new("Frame", {
     }),
 })
 
-local function notify(text, kind)
-    local dotColor = Theme.A
-    if kind == "on" then
-        dotColor = C.Good
-    elseif kind == "off" then
-        dotColor = C.Bad
-    elseif kind == "warn" then
-        dotColor = C.Warn
+local function _0xba(text, _0xbb)
+    local _0xbc = _0x9c.A
+    if _0xbb == _d("yss=") then
+        _0xbc = _0x46.Good
+    elseif _0xbb == _d("ysPD") then
+        _0xbc = _0x46.Bad
+    elseif _0xbb == _d("0sTXyw==") then
+        _0xbc = _0x46.Warn
     end
 
-    local old = {}
-    for _, ch in toastHolder:GetChildren() do
-        if ch:IsA("Frame") then
-            table.insert(old, ch)
+    local _0x34 = {}
+    for _0x57, _0xbd in _0xb9:GetChildren() do
+        if _0xbd:IsA(_d("49fEyMA=")) then
+            table.insert(_0x34, _0xbd)
         end
     end
-    if #old >= 4 then
-        old[1]:Destroy()
+    if #_0x34 >= 4 then
+        _0x34[1]:Destroy()
     end
 
-    local toast = new("Frame", {
+    local _0xbe = _0x51(_d("49fEyMA="), {
         Size = UDim2.fromOffset(270, 0),
-        BackgroundColor3 = C.Card,
+        BackgroundColor3 = _0x46.Card,
         BackgroundTransparency = 0.04,
-        ClipsDescendants = true,
-        LayoutOrder = nextOrder(),
-        ZIndex = 50,
-        Parent = toastHolder,
-    }, { corner(10), stroke(C.White, 0.88, 1) })
+        _0xbf = true,
+        _0xc0 = _0x68(),
+        _0xa6 = 50,
+        Parent = _0xb9,
+    }, { _0x58(10), _0x5a(_0x46.White, 0.88, 1) })
 
-    new("Frame", {
+    _0x51(_d("49fEyMA="), {
         Position = UDim2.fromOffset(0, 0),
         Size = UDim2.new(0, 3, 1, 0),
-        BackgroundColor3 = dotColor,
-        BorderSizePixel = 0,
-        ZIndex = 51,
-        Parent = toast,
+        BackgroundColor3 = _0xbc,
+        _0xaf = 0,
+        _0xa6 = 51,
+        Parent = _0xbe,
     })
 
-    new("TextLabel", {
+    _0x51(_d("8cDd0enEx8DJ"), {
         Position = UDim2.fromOffset(16, 0),
         Size = UDim2.new(1, -24, 0, 36),
         BackgroundTransparency = 1,
-        Text = text,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextTruncate = Enum.TextTruncate.AtEnd,
-        ZIndex = 51,
-        Parent = toast,
+        _0x4a = text,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0xc1 = Enum.TextTruncate.AtEnd,
+        _0xa6 = 51,
+        Parent = _0xbe,
     })
 
-    tween(toast, { Size = UDim2.fromOffset(270, 36) }, 0.22, Enum.EasingStyle.Back)
+    _0x63(_0xbe, { Size = UDim2.fromOffset(270, 36) }, 0.22, Enum.EasingStyle.Back)
     task.delay(2.4, function()
-        if toast.Parent then
-            tween(toast, { Size = UDim2.fromOffset(270, 0) }, 0.2)
+        if _0xbe.Parent then
+            _0x63(_0xbe, { Size = UDim2.fromOffset(270, 0) }, 0.2)
             task.wait(0.25)
-            toast:Destroy()
+            _0xbe:Destroy()
         end
     end)
 end
 
--- Лог консоли (текст сюда пишут команды)
-local Console = { lines = {} }
 
-local function logLine(text, kind)
-    local color = "#9696B2"
-    if kind == "err" then
-        color = "#FF5464"
-    elseif kind == "ok" then
-        color = "#46DC8C"
+local _0xc2 = { lines = {} }
+
+local function _0xa2(text, _0xbb)
+    local _0x5b = _d("hpyTnJPnlw==")
+    if _0xbb == _d("wNfX") then
+        _0x5b = _d("huPjkJGTkQ==")
+    elseif _0xbb == _d("ys4=") then
+        _0x5b = _d("hpGT4ead5g==")
     end
-    table.insert(Console.lines, string.format('<font color="%s">%s</font>', color, text))
-    while #Console.lines > 80 do
-        table.remove(Console.lines, 1)
+    table.insert(_0xc2.lines, string.format(_d("mcPKy9GFxsrJyteYh4DWh5uA1pmKw8rL0Zs="), _0x5b, text))
+    while #_0xc2.lines > 80 do
+        table.remove(_0xc2.lines, 1)
     end
-    if Console.label then
-        Console.label.Text = table.concat(Console.lines, "\n")
+    if _0xc2.label then
+        _0xc2.label.Text = table.concat(_0xc2.lines, _d("+cs="))
         task.defer(function()
-            if Console.page then
-                Console.page.CanvasPosition = Vector2.new(0, 1e6)
+            if _0xc2.page then
+                _0xc2.page.CanvasPosition = Vector2.new(0, 1e6)
             end
         end)
     end
 end
 
-----------------------------------------------------------------------
--- МОДУЛИ ФУНКЦИЙ
-----------------------------------------------------------------------
+
+
+
 local Fly = { up = false, down = false, vel = Vector3.zero }
-local Free = { yaw = 0, pitch = 0, pos = Vector3.zero, looking = false }
+local _0xc3 = { yaw = 0, pitch = 0, pos = Vector3.zero, looking = false }
 local Noclip = { touched = {} }
 local ESP = { data = {} }
-local Env = {}
-local Tele = { back = nil, points = {} }
-local Spec = { target = nil }
-local Inspect = { part = nil, hidden = {} }
-local Misc = {}
-local flyPad -- кнопки вверх/вниз для телефона (создаются в разделе UI)
+local _0xc4 = {}
+local _0xc5 = { back = nil, points = {} }
+local _0xc6 = { target = nil }
+local _0xc7 = { part = nil, hidden = {} }
+local _0xc8 = {}
+local _0xc9 
 
-----------------------------------------------------------------------
--- УПРАВЛЕНИЕ: общий вектор движения для полёта и свободной камеры
-----------------------------------------------------------------------
-local Ctl = {}
+
+
+
+local _0xca = {}
 task.spawn(function()
-    local ok, result = pcall(function()
-        local scripts = player:WaitForChild("PlayerScripts")
-        local module = require(scripts:WaitForChild("PlayerModule", 10))
-        return module:GetControls()
+    local _0x41, _0xcb = pcall(function()
+        local _0xcc = _0x3:WaitForChild(_d("9cnE3MDX9sbXzNXR1g=="))
+        local _0xcd = require(_0xcc:WaitForChild(_d("9cnE3MDX6MrB0MnA"), 10))
+        return _0xcd:GetControls()
     end)
-    if ok then
-        Ctl.controls = result
+    if _0x41 then
+        _0xca.controls = _0xcb
     end
 end)
 
-local function getMoveVector()
-    if Ctl.controls then
-        local v = Ctl.controls:GetMoveVector()
-        if typeof(v) == "Vector3" then
-            return v
+local function _0xce()
+    if _0xca.controls then
+        local _0x56 = _0xca.controls:GetMoveVector()
+        if typeof(_0x56) == _d("88DG0crXlg==") then
+            return _0x56
         end
     end
-    local hum = getHum()
-    if hum then
-        local rel = camera.CFrame:VectorToObjectSpace(hum.MoveDirection)
-        return Vector3.new(rel.X, 0, rel.Z)
+    local _0xcf = _0x6a()
+    if _0xcf then
+        local _0xd0 = _0x44.CFrame:VectorToObjectSpace(_0xcf.MoveDirection)
+        return Vector3.new(_0xd0.X, 0, _0xd0.Z)
     end
     return Vector3.zero
 end
 
--- направление от клавиатуры / стика / кнопок на экране относительно cf
-local function inputDirection(cf)
-    local mv = getMoveVector()
-    local dir = cf.RightVector * mv.X - cf.LookVector * mv.Z
-    if UserInputService:GetFocusedTextBox() == nil then
-        if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then
-            dir += Vector3.yAxis
+
+local function _0xd1(cf)
+    local _0xd2 = _0xce()
+    local _0x65 = cf.RightVector * _0xd2.X - cf.LookVector * _0xd2.Z
+    if _0x0:GetFocusedTextBox() == nil then
+        if _0x0:IsKeyDown(Enum.KeyCode.Space) or _0x0:IsKeyDown(Enum.KeyCode.E) then
+            _0x65 += Vector3.yAxis
         end
-        if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
-            dir -= Vector3.yAxis
+        if _0x0:IsKeyDown(Enum.KeyCode.LeftControl) or _0x0:IsKeyDown(Enum.KeyCode.Q) then
+            _0x65 -= Vector3.yAxis
         end
     end
     if Fly.up then
-        dir += Vector3.yAxis
+        _0x65 += Vector3.yAxis
     end
     if Fly.down then
-        dir -= Vector3.yAxis
+        _0x65 -= Vector3.yAxis
     end
-    return dir
+    return _0x65
 end
 
-local function updateFlyPad()
-    if flyPad then
-        flyPad.Visible = (State.Fly or State.Freecam) and UserInputService.TouchEnabled
-    end
-end
-
--- закрепляем персонажа, если включена заморозка или свободная камера
-local function applyAnchor()
-    local root = getRoot()
-    if root then
-        root.Anchored = State.Freeze or State.Freecam
+local function _0xd3()
+    if _0xc9 then
+        _0xc9.Visible = (_0x86.Fly or _0x86.Freecam) and _0x0.TouchEnabled
     end
 end
 
-----------------------------------------------------------------------
--- ПОЛЁТ
-----------------------------------------------------------------------
+
+local function _0xd4()
+    local _0xd5 = _0x6b()
+    if _0xd5 then
+        _0xd5.Anchored = _0x86.Freeze or _0x86.Freecam
+    end
+end
+
+
+
+
 function Fly.stop()
-    for _, k in { "att", "lv", "al" } do
-        if Fly[k] then
-            Fly[k]:Destroy()
-            Fly[k] = nil
+    for _0x57, _0x55 in { _d("xNHR"), _d("ydM="), _d("xMk=") } do
+        if Fly[_0x55] then
+            Fly[_0x55]:Destroy()
+            Fly[_0x55] = nil
         end
     end
     Fly.vel = Vector3.zero
-    local hum = getHum()
-    if hum and hum.Health > 0 then
-        hum.PlatformStand = false
-        hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+    local _0xcf = _0x6a()
+    if _0xcf and _0xcf.Health > 0 then
+        _0xcf.PlatformStand = false
+        _0xcf:ChangeState(Enum.HumanoidStateType.GettingUp)
     end
 end
 
 function Fly.start()
     Fly.stop()
-    local root, hum = getRoot(), getHum()
-    if not root or not hum then
+    local _0xd5, _0xcf = _0x6b(), _0x6a()
+    if not _0xd5 or not _0xcf then
         return
     end
 
-    Fly.att = new("Attachment", { Name = "AP_FlyAttachment", Parent = root })
-    Fly.lv = new("LinearVelocity", {
+    Fly.att = _0x51(_d("5NHRxMbNyMDL0Q=="), { Name = _d("5PX648nc5NHRxMbNyMDL0Q=="), Parent = _0xd5 })
+    Fly.lv = _0x51(_d("6czLwMTX88DJysbM0dw="), {
         Attachment0 = Fly.att,
         RelativeTo = Enum.ActuatorRelativeTo.World,
         VelocityConstraintMode = Enum.VelocityConstraintMode.Vector,
         MaxForce = math.huge,
         VectorVelocity = Vector3.zero,
-        Parent = root,
+        Parent = _0xd5,
     })
-    Fly.al = new("AlignOrientation", {
+    Fly.al = _0x51(_d("5MnMwsvq18zAy9HE0czKyw=="), {
         Mode = Enum.OrientationAlignmentMode.OneAttachment,
         Attachment0 = Fly.att,
         MaxTorque = math.huge,
         Responsiveness = 40,
-        CFrame = root.CFrame.Rotation,
-        Parent = root,
+        CFrame = _0xd5.CFrame.Rotation,
+        Parent = _0xd5,
     })
-    hum.PlatformStand = true
+    _0xcf.PlatformStand = true
 end
 
-----------------------------------------------------------------------
--- СВОБОДНАЯ КАМЕРА
-----------------------------------------------------------------------
-function Free.start()
-    if Spec.target then
-        Spec.stop()
+
+
+
+function _0xc3.start()
+    if _0xc6.target then
+        _0xc6.stop()
     end
-    local cf = camera.CFrame
-    local look = cf.LookVector
-    Free.yaw = math.atan2(-look.X, -look.Z)
-    Free.pitch = math.asin(math.clamp(look.Y, -1, 1))
-    Free.pos = cf.Position
-    Free.prevType = camera.CameraType
-    camera.CameraType = Enum.CameraType.Scriptable
-    applyAnchor()
+    local cf = _0x44.CFrame
+    local _0xd6 = cf.LookVector
+    _0xc3.yaw = math.atan2(-_0xd6.X, -_0xd6.Z)
+    _0xc3.pitch = math.asin(math.clamp(_0xd6.Y, -1, 1))
+    _0xc3.pos = cf.Position
+    _0xc3.prevType = _0x44.CameraType
+    _0x44.CameraType = Enum.CameraType.Scriptable
+    _0xd4()
 end
 
-function Free.stop()
-    if Free.looking then
-        Free.looking = false
-        UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+function _0xc3.stop()
+    if _0xc3.looking then
+        _0xc3.looking = false
+        _0x0.MouseBehavior = Enum.MouseBehavior.Default
     end
-    local t = Free.prevType
-    if not t or t == Enum.CameraType.Scriptable then
-        t = Enum.CameraType.Custom
+    local _0x14 = _0xc3.prevType
+    if not _0x14 or _0x14 == Enum.CameraType.Scriptable then
+        _0x14 = Enum.CameraType.Custom
     end
-    camera.CameraType = t
-    local hum = getHum()
-    if hum then
-        camera.CameraSubject = hum
+    _0x44.CameraType = _0x14
+    local _0xcf = _0x6a()
+    if _0xcf then
+        _0x44.CameraSubject = _0xcf
     end
-    applyAnchor()
+    _0xd4()
 end
 
--- Один цикл на кадр: свободная камера или полёт
-RunService.RenderStepped:Connect(function(dt)
-    if State.Freecam then
-        local rot = CFrame.fromEulerAnglesYXZ(Free.pitch, Free.yaw, 0)
-        local dir = inputDirection(rot)
-        if dir.Magnitude > 1 then
-            dir = dir.Unit
+
+RunService.RenderStepped:Connect(function(_0xaa)
+    if _0x86.Freecam then
+        local _0xd7 = CFrame.fromEulerAnglesYXZ(_0xc3.pitch, _0xc3.yaw, 0)
+        local _0x65 = _0xd1(_0xd7)
+        if _0x65.Magnitude > 1 then
+            _0x65 = _0x65.Unit
         end
-        local mult = 1
-        if UserInputService:GetFocusedTextBox() == nil and UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then
-            mult = 3
+        local _0xd8 = 1
+        if _0x0:GetFocusedTextBox() == nil and _0x0:IsKeyDown(Enum.KeyCode.LeftShift) then
+            _0xd8 = 3
         end
-        Free.pos += dir * State.FreecamSpeed * mult * dt
-        camera.CFrame = CFrame.new(Free.pos) * rot
+        _0xc3.pos += _0x65 * _0x86.FreecamSpeed * _0xd8 * _0xaa
+        _0x44.CFrame = CFrame.new(_0xc3.pos) * _0xd7
         if Fly.lv then
             Fly.lv.VectorVelocity = Vector3.zero
         end
         return
     end
 
-    if not (State.Fly and Fly.lv and Fly.lv.Parent) then
+    if not (_0x86.Fly and Fly.lv and Fly.lv.Parent) then
         return
     end
-    local cf = camera.CFrame
-    local dir = inputDirection(cf)
-    if dir.Magnitude > 1 then
-        dir = dir.Unit
+    local cf = _0x44.CFrame
+    local _0x65 = _0xd1(cf)
+    if _0x65.Magnitude > 1 then
+        _0x65 = _0x65.Unit
     end
-    Fly.vel = Fly.vel:Lerp(dir * State.FlySpeed, math.clamp(dt * 10, 0, 1))
+    Fly.vel = Fly.vel:Lerp(_0x65 * _0x86.FlySpeed, math.clamp(_0xaa * 10, 0, 1))
     Fly.lv.VectorVelocity = Fly.vel
 
-    local look = cf.LookVector
-    local flat = Vector3.new(look.X, 0, look.Z)
-    if flat.Magnitude > 0.01 and Fly.al then
-        Fly.al.CFrame = CFrame.lookAt(Vector3.zero, flat.Unit)
+    local _0xd6 = cf.LookVector
+    local _0xd9 = Vector3.new(_0xd6.X, 0, _0xd6.Z)
+    if _0xd9.Magnitude > 0.01 and Fly.al then
+        Fly.al.CFrame = CFrame.lookAt(Vector3.zero, _0xd9.Unit)
     end
 end)
 
-----------------------------------------------------------------------
--- НОКЛИП
-----------------------------------------------------------------------
+
+
+
 RunService.Stepped:Connect(function()
-    if not State.Noclip then
+    if not _0x86.Noclip then
         return
     end
-    local char = getChar()
-    if not char then
+    local _0x72 = _0x69()
+    if not _0x72 then
         return
     end
-    for _, part in char:GetDescendants() do
-        if part:IsA("BasePart") and part.CanCollide then
+    for _0x57, part in _0x72:GetDescendants() do
+        if part:IsA(_d("58TWwPXE19E=")) and part.CanCollide then
             Noclip.touched[part] = true
             part.CanCollide = false
         end
@@ -1189,110 +1205,110 @@ function Noclip.restore()
     table.clear(Noclip.touched)
 end
 
-----------------------------------------------------------------------
--- ESP
-----------------------------------------------------------------------
-function ESP.teamColor(plr)
-    if plr.Team then
-        return plr.TeamColor.Color
+
+
+
+function ESP.teamColor(_0x7d)
+    if _0x7d.Team then
+        return _0x7d.TeamColor.Color
     end
     return Color3.fromRGB(255, 90, 110)
 end
 
-function ESP.remove(plr)
-    local data = ESP.data[plr]
+function ESP.remove(_0x7d)
+    local data = ESP.data[_0x7d]
     if data then
-        for _, obj in data.objs do
-            obj:Destroy()
+        for _0x57, _0x1f in data.objs do
+            _0x1f:Destroy()
         end
-        ESP.data[plr] = nil
+        ESP.data[_0x7d] = nil
     end
 end
 
-function ESP.apply(plr)
-    ESP.remove(plr)
-    if plr == player or not State.ESP then
+function ESP.apply(_0x7d)
+    ESP.remove(_0x7d)
+    if _0x7d == _0x3 or not _0x86.ESP then
         return
     end
-    local char = plr.Character
-    local head = char and char:FindFirstChild("Head")
-    if not char or not head then
+    local _0x72 = _0x7d.Character
+    local _0xda = _0x72 and _0x72:FindFirstChild(_d("7cDEwQ=="))
+    if not _0x72 or not _0xda then
         return
     end
 
-    local color = ESP.teamColor(plr)
+    local _0x5b = ESP.teamColor(_0x7d)
 
-    local highlight = new("Highlight", {
-        Name = "AP_ESP",
-        Adornee = char,
-        FillColor = color,
+    local highlight = _0x51(_d("7czCzcnMws3R"), {
+        Name = _d("5PX64Pb1"),
+        Adornee = _0x72,
+        FillColor = _0x5b,
         FillTransparency = 0.7,
-        OutlineColor = C.White,
+        OutlineColor = _0x46.White,
         OutlineTransparency = 0,
         DepthMode = Enum.HighlightDepthMode.AlwaysOnTop,
-        Parent = char,
+        Parent = _0x72,
     })
 
-    local billboard = new("BillboardGui", {
-        Name = "AP_Tag",
-        Adornee = head,
+    local billboard = _0x51(_d("58zJycfKxNfB4tDM"), {
+        Name = _d("5PX68cTC"),
+        Adornee = _0xda,
         Size = UDim2.fromOffset(170, 44),
-        StudsOffset = Vector3.new(0, 2.8, 0),
-        AlwaysOnTop = true,
+        _0xdb = Vector3.new(0, 2.8, 0),
+        _0xdc = true,
         ResetOnSpawn = false,
-        Enabled = State.ESPNames,
-        Parent = espFolder,
+        _0xdd = _0x86.ESPNames,
+        Parent = _0xa3,
     })
 
-    local nameLabel = new("TextLabel", {
+    local nameLabel = _0x51(_d("8cDd0enEx8DJ"), {
         Size = UDim2.new(1, 0, 0, 16),
         BackgroundTransparency = 1,
-        Text = plr.DisplayName,
-        TextColor3 = color,
-        TextStrokeTransparency = 0.35,
-        Font = Enum.Font.GothamBold,
-        TextSize = 14,
+        _0x4a = _0x7d.DisplayName,
+        TextColor3 = _0x5b,
+        _0xde = 0.35,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 14,
         Parent = billboard,
     })
 
-    local infoLabel = new("TextLabel", {
+    local infoLabel = _0x51(_d("8cDd0enEx8DJ"), {
         Position = UDim2.fromOffset(0, 16),
         Size = UDim2.new(1, 0, 0, 14),
         BackgroundTransparency = 1,
-        Text = "",
-        TextColor3 = C.Text,
-        TextStrokeTransparency = 0.5,
-        Font = Enum.Font.Gotham,
-        TextSize = 12,
+        _0x4a = _d(""),
+        TextColor3 = _0x46.Text,
+        _0xde = 0.5,
+        _0xb5 = Enum.Font.Gotham,
+        _0xb6 = 12,
         Parent = billboard,
     })
 
-    local barBack = new("Frame", {
+    local _0xdf = _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(0.5, 0),
         Position = UDim2.new(0.5, 0, 0, 34),
         Size = UDim2.fromOffset(80, 5),
         BackgroundColor3 = Color3.fromRGB(18, 18, 26),
-        BorderSizePixel = 0,
+        _0xaf = 0,
         Parent = billboard,
-    }, { corner(3), stroke(Color3.new(0, 0, 0), 0.3, 1) })
+    }, { _0x58(3), _0x5a(Color3.new(0, 0, 0), 0.3, 1) })
 
-    local barFill = new("Frame", {
+    local barFill = _0x51(_d("49fEyMA="), {
         Size = UDim2.fromScale(1, 1),
-        BackgroundColor3 = C.Good,
-        BorderSizePixel = 0,
-        Parent = barBack,
-    }, { corner(3) })
+        BackgroundColor3 = _0x46.Good,
+        _0xaf = 0,
+        Parent = _0xdf,
+    }, { _0x58(3) })
 
-    local line = new("Frame", {
+    local line = _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(0.5, 0.5),
         Size = UDim2.fromOffset(0, 1.5),
-        BackgroundColor3 = color,
-        BorderSizePixel = 0,
-        Visible = false,
-        Parent = tracerLayer,
+        BackgroundColor3 = _0x5b,
+        _0xaf = 0,
+        _0xac = false,
+        Parent = _0xa5,
     })
 
-    ESP.data[plr] = {
+    ESP.data[_0x7d] = {
         objs = { highlight, billboard, line },
         highlight = highlight,
         billboard = billboard,
@@ -1305,69 +1321,69 @@ function ESP.apply(plr)
 end
 
 function ESP.refresh()
-    for _, plr in Players:GetPlayers() do
-        if State.ESP then
-            ESP.apply(plr)
+    for _0x57, _0x7d in Players:GetPlayers() do
+        if _0x86.ESP then
+            ESP.apply(_0x7d)
         else
-            ESP.remove(plr)
+            ESP.remove(_0x7d)
         end
     end
 end
 
-local function hookPlayerESP(plr)
-    plr.CharacterAdded:Connect(function(char)
-        char:WaitForChild("Head", 5)
+local function _0xe0(_0x7d)
+    _0x7d.CharacterAdded:Connect(function(_0x72)
+        _0x72:WaitForChild(_d("7cDEwQ=="), 5)
         task.wait(0.1)
-        ESP.apply(plr)
+        ESP.apply(_0x7d)
     end)
-    if plr.Character then
-        task.defer(ESP.apply, plr)
+    if _0x7d.Character then
+        task.defer(ESP.apply, _0x7d)
     end
 end
 
-for _, plr in Players:GetPlayers() do
-    hookPlayerESP(plr)
+for _0x57, _0x7d in Players:GetPlayers() do
+    _0xe0(_0x7d)
 end
-Players.PlayerAdded:Connect(hookPlayerESP)
+Players.PlayerAdded:Connect(_0xe0)
 Players.PlayerRemoving:Connect(ESP.remove)
 
--- Обновление текста / здоровья / дистанции (10 раз в секунду)
+
 do
-    local timer = 0
-    RunService.Heartbeat:Connect(function(dt)
-        if not State.ESP then
+    local _0xe1 = 0
+    RunService.Heartbeat:Connect(function(_0xaa)
+        if not _0x86.ESP then
             return
         end
-        timer += dt
-        if timer < 0.1 then
+        _0xe1 += _0xaa
+        if _0xe1 < 0.1 then
             return
         end
-        timer = 0
+        _0xe1 = 0
 
-        local myRoot = getRoot()
-        for plr, data in ESP.data do
-            local char = plr.Character
-            local root = char and char:FindFirstChild("HumanoidRootPart")
-            local hum = char and char:FindFirstChildOfClass("Humanoid")
-            if root and hum then
-                local color = ESP.teamColor(plr)
-                data.nameLabel.TextColor3 = color
-                data.highlight.FillColor = color
-                data.line.BackgroundColor3 = color
+        local _0xe2 = _0x6b()
+        for _0x7d, data in ESP.data do
+            local _0x72 = _0x7d.Character
+            local _0xd5 = _0x72 and _0x72:FindFirstChild(_d("7dDIxMvKzMH3ysrR9cTX0Q=="))
+            local _0xcf = _0x72 and _0x72:FindFirstChildOfClass(_d("7dDIxMvKzME="))
+            if _0xd5 and _0xcf then
+                local _0x5b = ESP.teamColor(_0x7d)
+                data.nameLabel.TextColor3 = _0x5b
+                data.highlight.FillColor = _0x5b
+                data.line.BackgroundColor3 = _0x5b
 
-                local dist = myRoot and (root.Position - myRoot.Position).Magnitude or 0
+                local dist = _0xe2 and (_0xd5.Position - _0xe2.Position).Magnitude or 0
                 data.dist = dist
-                local inRange = dist <= State.ESPDistance
-                data.highlight.Enabled = inRange
-                data.billboard.Enabled = inRange and State.ESPNames
-                data.infoLabel.Text = string.format("%d m  ·  %d HP", math.floor(dist), math.floor(hum.Health))
+                local _0xe3 = dist <= _0x86.ESPDistance
+                data.highlight.Enabled = _0xe3
+                data.billboard.Enabled = _0xe3 and _0x86.ESPNames
+                data.infoLabel.Text = string.format(_d("gMGFyIWFZxKFhYDBhe31"), math.floor(dist), math.floor(_0xcf.Health))
 
-                local frac = 0
-                if hum.MaxHealth > 0 then
-                    frac = math.clamp(hum.Health / hum.MaxHealth, 0, 1)
+                local _0xe4 = 0
+                if _0xcf.MaxHealth > 0 then
+                    _0xe4 = math.clamp(_0xcf.Health / _0xcf.MaxHealth, 0, 1)
                 end
-                data.barFill.Size = UDim2.fromScale(frac, 1)
-                data.barFill.BackgroundColor3 = Color3.fromHSV(frac * 0.33, 0.75, 1)
+                data.barFill.Size = UDim2.fromScale(_0xe4, 1)
+                data.barFill.BackgroundColor3 = Color3.fromHSV(_0xe4 * 0.33, 0.75, 1)
             else
                 data.dist = math.huge
             end
@@ -1375,25 +1391,25 @@ do
     end)
 end
 
--- Линии (tracers) - каждый кадр, чтобы не дёргались
+
 RunService.RenderStepped:Connect(function()
-    if not (State.ESP and State.Tracers) then
+    if not (_0x86.ESP and _0x86.Tracers) then
         return
     end
-    local vp = viewportSize()
-    local origin = Vector2.new(vp.X / 2, vp.Y - 8)
-    for plr, data in ESP.data do
-        local char = plr.Character
-        local root = char and char:FindFirstChild("HumanoidRootPart")
+    local _0xe5 = _0xa4()
+    local _0xe6 = Vector2.new(_0xe5.X / 2, _0xe5.Y - 8)
+    for _0x7d, data in ESP.data do
+        local _0x72 = _0x7d.Character
+        local _0xd5 = _0x72 and _0x72:FindFirstChild(_d("7dDIxMvKzMH3ysrR9cTX0Q=="))
         local line = data.line
-        if root and data.dist <= State.ESPDistance then
-            local pos = camera:WorldToViewportPoint(root.Position)
+        if _0xd5 and data.dist <= _0x86.ESPDistance then
+            local pos = _0x44:WorldToViewportPoint(_0xd5.Position)
             if pos.Z > 0 then
                 local target = Vector2.new(pos.X, pos.Y)
-                local delta = target - origin
-                line.Size = UDim2.fromOffset(delta.Magnitude, 1.5)
-                line.Position = UDim2.fromOffset((origin.X + target.X) / 2, (origin.Y + target.Y) / 2)
-                line.Rotation = math.deg(math.atan2(delta.Y, delta.X))
+                local _0xe7 = target - _0xe6
+                line.Size = UDim2.fromOffset(_0xe7.Magnitude, 1.5)
+                line.Position = UDim2.fromOffset((_0xe6.X + target.X) / 2, (_0xe6.Y + target.Y) / 2)
+                line.Rotation = math.deg(math.atan2(_0xe7.Y, _0xe7.X))
                 line.Visible = true
             else
                 line.Visible = false
@@ -1404,12 +1420,12 @@ RunService.RenderStepped:Connect(function()
     end
 end)
 
-----------------------------------------------------------------------
--- ОКРУЖЕНИЕ: Fullbright / без тумана
-----------------------------------------------------------------------
-function Env.setFullbright(on)
-    if on then
-        Env.fb = {
+
+
+
+function _0xc4.setFullbright(_0xe8)
+    if _0xe8 then
+        _0xc4.fb = {
             Brightness = Lighting.Brightness,
             GlobalShadows = Lighting.GlobalShadows,
             Ambient = Lighting.Ambient,
@@ -1417,2059 +1433,2059 @@ function Env.setFullbright(on)
         }
         Lighting.Brightness = 2
         Lighting.GlobalShadows = false
-        Lighting.Ambient = C.White
-        Lighting.OutdoorAmbient = C.White
-    elseif Env.fb then
-        for prop, value in Env.fb do
-            Lighting[prop] = value
+        Lighting.Ambient = _0x46.White
+        Lighting.OutdoorAmbient = _0x46.White
+    elseif _0xc4.fb then
+        for _0xe9, _0x23 in _0xc4.fb do
+            Lighting[_0xe9] = _0x23
         end
-        Env.fb = nil
+        _0xc4.fb = nil
     end
 end
 
-function Env.setNoFog(on)
-    if on then
-        Env.fog = { FogEnd = Lighting.FogEnd, atm = {} }
-        for _, obj in Lighting:GetChildren() do
-            if obj:IsA("Atmosphere") then
-                Env.fog.atm[obj] = { Density = obj.Density, Haze = obj.Haze }
-                obj.Density = 0
-                obj.Haze = 0
+function _0xc4.setNoFog(_0xe8)
+    if _0xe8 then
+        _0xc4.fog = { FogEnd = Lighting.FogEnd, atm = {} }
+        for _0x57, _0x1f in Lighting:GetChildren() do
+            if _0x1f:IsA(_d("5NHIytbVzcDXwA==")) then
+                _0xc4.fog.atm[_0x1f] = { Density = _0x1f.Density, Haze = _0x1f.Haze }
+                _0x1f.Density = 0
+                _0x1f.Haze = 0
             end
         end
         Lighting.FogEnd = 1e6
-    elseif Env.fog then
-        Lighting.FogEnd = Env.fog.FogEnd
-        for obj, vals in Env.fog.atm do
-            if obj.Parent then
-                obj.Density = vals.Density
-                obj.Haze = vals.Haze
+    elseif _0xc4.fog then
+        Lighting.FogEnd = _0xc4.fog.FogEnd
+        for _0x1f, _0xea in _0xc4.fog.atm do
+            if _0x1f.Parent then
+                _0x1f.Density = _0xea.Density
+                _0x1f.Haze = _0xea.Haze
             end
         end
-        Env.fog = nil
+        _0xc4.fog = nil
     end
 end
 
-----------------------------------------------------------------------
--- ТЕЛЕПОРТ И ТОЧКИ
-----------------------------------------------------------------------
-function Tele.go(cf)
-    local root = getRoot()
-    if not root then
+
+
+
+function _0xc5.go(cf)
+    local _0xd5 = _0x6b()
+    if not _0xd5 then
         return false
     end
-    Tele.back = root.CFrame
-    root.CFrame = cf
+    _0xc5.back = _0xd5.CFrame
+    _0xd5.CFrame = cf
     return true
 end
 
-function Tele.toPlayer(plr)
-    local target = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
-    if target and Tele.go(target.CFrame * CFrame.new(0, 0, 3)) then
-        notify("Телепорт к " .. plr.DisplayName, "info")
+function _0xc5.toPlayer(_0x7d)
+    local target = _0x7d.Character and _0x7d.Character:FindFirstChild(_d("7dDIxMvKzMH3ysrR9cTX0Q=="))
+    if target and _0xc5.go(target.CFrame * CFrame.new(0, 0, 3)) then
+        _0xba(_d("dQd1EHUedRB1GnUbdCV0J4V1H4U=") .. _0x7d.DisplayName, _d("zMvDyg=="))
         return true
     end
-    notify("Не удалось: у игрока нет персонажа", "warn")
+    _0xba(_d("dTh1EIV0JnURdRV1HnUbdCR0KZ+FdCaFdR11FnQldRt1H3UVhXUYdRB0J4V1GnUQdCV0JHUbdRh1FXUTdRU="), _d("0sTXyw=="))
     return false
 end
 
-function Tele.toPos(v)
-    if Tele.go(CFrame.new(v)) then
-        notify("Телепорт: " .. fmtVec(v), "info")
+function _0xc5.toPos(_0x56)
+    if _0xc5.go(CFrame.new(_0x56)) then
+        _0xba(_d("dQd1EHUedRB1GnUbdCV0J5+F") .. _0x73(_0x56), _d("zMvDyg=="))
         return true
     end
     return false
 end
 
-function Tele.toSpawn()
-    local spawnPart = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
-    if spawnPart then
-        Tele.go(spawnPart.CFrame + Vector3.new(0, spawnPart.Size.Y / 2 + 4, 0))
-        notify("Телепорт на спавн", "info")
+function _0xc5.toSpawn()
+    local _0xeb = workspace:FindFirstChildWhichIsA(_d("9tXE0svpysbE0czKyw=="), true)
+    if _0xeb then
+        _0xc5.go(_0xeb.CFrame + Vector3.new(0, _0xeb.Size.Y / 2 + 4, 0))
+        _0xba(_d("dQd1EHUedRB1GnUbdCV0J4V1GHUVhXQkdRp1FXUXdRg="), _d("zMvDyg=="))
         return true
     end
-    notify("SpawnLocation на карте не найден", "warn")
+    _0xba(_d("9tXE0svpysbE0czKy4V1GHUVhXUfdRV0JXQndRCFdRh1EIV1GHUVdRx1EXUQdRg="), _d("0sTXyw=="))
     return false
 end
 
-function Tele.goBack()
-    local root = getRoot()
-    if root and Tele.back then
-        local here = root.CFrame
-        root.CFrame = Tele.back
-        Tele.back = here
-        notify("Вернулся на прошлую позицию", "info")
+function _0xc5.goBack()
+    local _0xd5 = _0x6b()
+    if _0xd5 and _0xc5.back then
+        local _0xec = _0xd5.CFrame
+        _0xd5.CFrame = _0xc5.back
+        _0xc5.back = _0xec
+        _0xba(_d("dTd1EHQldRh0JnUedCR0KoV1GHUVhXUadCV1G3QtdR50JnQrhXUadRt1EnUddCN1HXQr"), _d("zMvDyg=="))
         return true
     end
-    notify("Нет сохранённой позиции", "warn")
+    _0xba(_d("dTh1EHQnhXQkdRt0IHQldRV1GHQ0dRh1GHUbdRyFdRp1G3USdR10I3UddR0="), _d("0sTXyw=="))
     return false
 end
 
-function Tele.save(name)
-    local root = getRoot()
-    if not root then
+function _0xc5.save(name)
+    local _0xd5 = _0x6b()
+    if not _0xd5 then
         return false
     end
-    if #Tele.points >= 25 then
-        notify("Максимум 25 точек", "warn")
+    if #_0xc5.points >= 25 then
+        _0xba(_d("dTl1FXUfdCR1HXUZdCZ1GYWXkIV0J3UbdCJ1EHUf"), _d("0sTXyw=="))
         return false
     end
-    if not name or name == "" then
-        name = "Точка " .. (#Tele.points + 1)
+    if not name or name == _d("") then
+        name = _d("dQd1G3QidR91FYU=") .. (#_0xc5.points + 1)
     end
-    table.insert(Tele.points, { name = name, cf = root.CFrame })
-    if Hooks.rebuildPoints then
-        Hooks.rebuildPoints()
+    table.insert(_0xc5.points, { name = name, cf = _0xd5.CFrame })
+    if _0x98.rebuildPoints then
+        _0x98.rebuildPoints()
     end
-    notify("Точка сохранена: " .. name, "on")
+    _0xba(_d("dQd1G3QidR91FYV0JHUbdCB0JXUVdRh1EHUYdRWfhQ==") .. name, _d("yss="))
     return true, name
 end
 
-function Tele.find(name)
-    name = string.lower(name or "")
-    for _, p in Tele.points do
-        if string.lower(p.name) == name then
-            return p
+function _0xc5.find(name)
+    name = string.lower(name or _d(""))
+    for _0x57, _0x15 in _0xc5.points do
+        if string.lower(_0x15.name) == name then
+            return _0x15
         end
     end
-    for _, p in Tele.points do
-        if string.find(string.lower(p.name), name, 1, true) then
-            return p
+    for _0x57, _0x15 in _0xc5.points do
+        if string.find(string.lower(_0x15.name), name, 1, true) then
+            return _0x15
         end
     end
     return nil
 end
 
-----------------------------------------------------------------------
--- НАБЛЮДЕНИЕ
-----------------------------------------------------------------------
-function Spec.stop()
-    Spec.target = nil
-    local hum = getHum()
-    if hum then
-        camera.CameraSubject = hum
+
+
+
+function _0xc6.stop()
+    _0xc6.target = nil
+    local _0xcf = _0x6a()
+    if _0xcf then
+        _0x44.CameraSubject = _0xcf
     end
-    if Hooks.rebuildPlayers then
-        Hooks.rebuildPlayers()
+    if _0x98.rebuildPlayers then
+        _0x98.rebuildPlayers()
     end
 end
 
-function Spec.toggle(plr)
-    if Spec.target == plr then
-        Spec.stop()
-        notify("Наблюдение выключено", "info")
+function _0xc6.toggle(_0x7d)
+    if _0xc6.target == _0x7d then
+        _0xc6.stop()
+        _0xba(_d("dTh1FXUUdR50K3URdRB1GHUddRCFdRd0LnUfdR50K3QidRB1GHUb"), _d("zMvDyg=="))
         return
     end
-    local hum = plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
-    if hum then
-        if State.Freecam and Setters.Freecam then
-            Setters.Freecam(false, true)
+    local _0xcf = _0x7d.Character and _0x7d.Character:FindFirstChildOfClass(_d("7dDIxMvKzME="))
+    if _0xcf then
+        if _0x86.Freecam and _0x95.Freecam then
+            _0x95.Freecam(false, true)
         end
-        Spec.target = plr
-        camera.CameraSubject = hum
-        notify("Наблюдаю за " .. plr.DisplayName, "info")
-        if Hooks.rebuildPlayers then
-            Hooks.rebuildPlayers()
+        _0xc6.target = _0x7d
+        _0x44.CameraSubject = _0xcf
+        _0xba(_d("dTh1FXUUdR50K3URdRV0K4V1EnUVhQ==") .. _0x7d.DisplayName, _d("zMvDyg=="))
+        if _0x98.rebuildPlayers then
+            _0x98.rebuildPlayers()
         end
     end
 end
 
--- Если наблюдаемый респавнится - камера следует за ним
+
 RunService.Heartbeat:Connect(function()
-    if Spec.target then
-        local hum = Spec.target.Character and Spec.target.Character:FindFirstChildOfClass("Humanoid")
-        if hum and camera.CameraSubject ~= hum then
-            camera.CameraSubject = hum
+    if _0xc6.target then
+        local _0xcf = _0xc6.target.Character and _0xc6.target.Character:FindFirstChildOfClass(_d("7dDIxMvKzME="))
+        if _0xcf and _0x44.CameraSubject ~= _0xcf then
+            _0x44.CameraSubject = _0xcf
         end
     end
 end)
 
-Players.PlayerRemoving:Connect(function(plr)
-    if Spec.target == plr then
-        Spec.stop()
+Players.PlayerRemoving:Connect(function(_0x7d)
+    if _0xc6.target == _0x7d then
+        _0xc6.stop()
     end
-    if RemoteControl.target == plr.Name and ControlRemote then
-        ControlRemote:FireServer("Stop")
+    if _0xb.target == _0x7d.Name and _0xa then
+        _0xa:FireServer(_d("9tHK1Q=="))
     end
 end)
 
-----------------------------------------------------------------------
--- ИНСПЕКТОР ОБЪЕКТОВ
-----------------------------------------------------------------------
-local inspectBox = new("SelectionBox", {
-    Name = "AP_Inspect",
+
+
+
+local _0xed = _0x51(_d("9sDJwMbRzMrL58rd"), {
+    Name = _d("5PX67MvW1cDG0Q=="),
     LineThickness = 0.04,
-    Color3 = Theme.A,
-    SurfaceColor3 = Theme.A,
+    Color3 = _0x9c.A,
+    SurfaceColor3 = _0x9c.A,
     SurfaceTransparency = 0.82,
-    Parent = espFolder,
+    Parent = _0xa3,
 })
-bindTheme(function()
-    inspectBox.Color3 = Theme.A
-    inspectBox.SurfaceColor3 = Theme.A
+_0x9e(function()
+    _0xed.Color3 = _0x9c.A
+    _0xed.SurfaceColor3 = _0x9c.A
 end)
 
-function Inspect.select(part)
-    Inspect.part = part
-    inspectBox.Adornee = part
-    if Hooks.inspectInfo then
-        Hooks.inspectInfo(part)
+function _0xc7.select(part)
+    _0xc7.part = part
+    _0xed.Adornee = part
+    if _0x98.inspectInfo then
+        _0x98.inspectInfo(part)
     end
 end
 
-function Inspect.teleport()
-    local part = Inspect.part
-    if part and part.Parent and part:IsA("BasePart") then
-        Tele.go(CFrame.new(part.Position + Vector3.new(0, part.Size.Y / 2 + 4, 0)))
-        notify("Телепорт к объекту", "info")
+function _0xc7.teleport()
+    local part = _0xc7.part
+    if part and part.Parent and part:IsA(_d("58TWwPXE19E=")) then
+        _0xc5.go(CFrame.new(part.Position + Vector3.new(0, part.Size.Y / 2 + 4, 0)))
+        _0xba(_d("dQd1EHUedRB1GnUbdCV0J4V1H4V1G3UUdC91EHUfdCd0Jg=="), _d("zMvDyg=="))
     else
-        notify("Сначала выбери объект", "warn")
+        _0xba(_d("dQR1GHUVdCJ1FXUedRWFdRd0LnUUdRB0JXUdhXUbdRR0L3UQdR90Jw=="), _d("0sTXyw=="))
     end
 end
 
-function Inspect.hide()
-    local part = Inspect.part
-    if part and part:IsA("BasePart") then
-        Inspect.hidden[part] = true
+function _0xc7.hide()
+    local part = _0xc7.part
+    if part and part:IsA(_d("58TWwPXE19E=")) then
+        _0xc7.hidden[part] = true
         part.LocalTransparencyModifier = 1
-        notify("Скрыто только у тебя", "info")
+        _0xba(_d("dQR1H3QldC50J3UbhXQndRt1HnQpdR91G4V0JoV0J3UQdRR0Kg=="), _d("zMvDyg=="))
     else
-        notify("Сначала выбери объект", "warn")
+        _0xba(_d("dQR1GHUVdCJ1FXUedRWFdRd0LnUUdRB0JXUdhXUbdRR0L3UQdR90Jw=="), _d("0sTXyw=="))
     end
 end
 
-function Inspect.restore()
-    local n = 0
-    for part in Inspect.hidden do
+function _0xc7.restore()
+    local _0x77 = 0
+    for part in _0xc7.hidden do
         if part.Parent then
             part.LocalTransparencyModifier = 0
         end
-        n += 1
+        _0x77 += 1
     end
-    table.clear(Inspect.hidden)
-    notify("Показано объектов: " .. n, "info")
+    table.clear(_0xc7.hidden)
+    _0xba(_d("dTp1G3UfdRV1EnUVdRh1G4V1G3UUdC91EHUfdCd1G3UXn4U=") .. _0x77, _d("zMvDyg=="))
 end
 
-----------------------------------------------------------------------
--- ПРОЧЕЕ: скорость / прыжок, перезаход
-----------------------------------------------------------------------
-function Misc.setCustomMove(on)
-    local hum = getHum()
-    if on then
-        if hum and not Misc.prev then
-            Misc.prev = {
-                WalkSpeed = hum.WalkSpeed,
-                UseJumpPower = hum.UseJumpPower,
-                JumpPower = hum.JumpPower,
-                JumpHeight = hum.JumpHeight,
+
+
+
+function _0xc8.setCustomMove(_0xe8)
+    local _0xcf = _0x6a()
+    if _0xe8 then
+        if _0xcf and not _0xc8.prev then
+            _0xc8.prev = {
+                WalkSpeed = _0xcf.WalkSpeed,
+                UseJumpPower = _0xcf.UseJumpPower,
+                JumpPower = _0xcf.JumpPower,
+                JumpHeight = _0xcf.JumpHeight,
             }
         end
-    elseif hum and Misc.prev then
-        hum.UseJumpPower = Misc.prev.UseJumpPower
-        hum.WalkSpeed = Misc.prev.WalkSpeed
-        hum.JumpPower = Misc.prev.JumpPower
-        hum.JumpHeight = Misc.prev.JumpHeight
-        Misc.prev = nil
+    elseif _0xcf and _0xc8.prev then
+        _0xcf.UseJumpPower = _0xc8.prev.UseJumpPower
+        _0xcf.WalkSpeed = _0xc8.prev.WalkSpeed
+        _0xcf.JumpPower = _0xc8.prev.JumpPower
+        _0xcf.JumpHeight = _0xc8.prev.JumpHeight
+        _0xc8.prev = nil
     end
 end
 
-function Misc.rejoin()
-    local ok = pcall(function()
-        if game.JobId ~= "" then
-            TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, player)
+function _0xc8.rejoin()
+    local _0x41 = pcall(function()
+        if game.JobId ~= _d("") then
+            TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, _0x3)
         else
-            TeleportService:Teleport(game.PlaceId, player)
+            TeleportService:Teleport(game.PlaceId, _0x3)
         end
     end)
-    if not ok then
-        notify("Не удалось перезайти (в Studio недоступно)", "off")
+    if not _0x41 then
+        _0xba(_d("dTh1EIV0JnURdRV1HnUbdCR0KYV1GnUQdCV1EHUSdRV1HHQndR2FjXUXhfbR0MHMyoV1GHUQdRF1G3QkdCd0JnUadRh1G4w="), _d("ysPD"))
     end
 end
 
-function Misc.newServer()
-    local ok = pcall(function()
-        TeleportService:Teleport(game.PlaceId, player)
+function _0xc8.newServer()
+    local _0x41 = pcall(function()
+        TeleportService:Teleport(game.PlaceId, _0x3)
     end)
-    if not ok then
-        notify("Не удалось сменить сервер (в Studio недоступно)", "off")
+    if not _0x41 then
+        _0xba(_d("dTh1EIV0JnURdRV1HnUbdCR0KYV0JHUZdRB1GHUddCd0KYV0JHUQdCV1F3UQdCWFjXUXhfbR0MHMyoV1GHUQdRF1G3QkdCd0JnUadRh1G4w="), _d("ysPD"))
     end
 end
 
-function Misc.respawn()
-    local hum = getHum()
-    if hum then
-        hum.Health = 0
+function _0xc8.respawn()
+    local _0xcf = _0x6a()
+    if _0xcf then
+        _0xcf.Health = 0
     end
 end
 
 RunService.Heartbeat:Connect(function()
-    if State.CustomMove then
-        local hum = getHum()
-        if hum then
-            hum.WalkSpeed = State.WalkSpeed
-            hum.UseJumpPower = true
-            hum.JumpPower = State.JumpPower
+    if _0x86.CustomMove then
+        local _0xcf = _0x6a()
+        if _0xcf then
+            _0xcf.WalkSpeed = _0x86.WalkSpeed
+            _0xcf.UseJumpPower = true
+            _0xcf.JumpPower = _0x86.JumpPower
         end
     end
 end)
 
--- Бесконечный прыжок
-UserInputService.JumpRequest:Connect(function()
-    if State.InfJump then
-        local hum = getHum()
-        if hum then
-            hum:ChangeState(Enum.HumanoidStateType.Jumping)
+
+_0x0.JumpRequest:Connect(function()
+    if _0x86.InfJump then
+        local _0xcf = _0x6a()
+        if _0xcf then
+            _0xcf:ChangeState(Enum.HumanoidStateType.Jumping)
         end
     end
 end)
 
--- Анти-АФК
-player.Idled:Connect(function()
-    if State.AntiAFK then
-        VirtualUser:CaptureController()
-        VirtualUser:ClickButton2(Vector2.zero)
+
+_0x3.Idled:Connect(function()
+    if _0x86.AntiAFK then
+        _0x1:CaptureController()
+        _0x1:ClickButton2(Vector2.zero)
     end
 end)
 
--- Респавн своего персонажа: возвращаем полёт, заморозку, камеру
-player.CharacterAdded:Connect(function(char)
+
+_0x3.CharacterAdded:Connect(function(_0x72)
     Fly.att, Fly.lv, Fly.al = nil, nil, nil
     Fly.vel = Vector3.zero
     table.clear(Noclip.touched)
-    Spec.target = nil
-    if Hooks.rebuildPlayers then
-        Hooks.rebuildPlayers()
+    _0xc6.target = nil
+    if _0x98.rebuildPlayers then
+        _0x98.rebuildPlayers()
     end
-    char:WaitForChild("HumanoidRootPart", 5)
+    _0x72:WaitForChild(_d("7dDIxMvKzMH3ysrR9cTX0Q=="), 5)
     task.wait(0.3)
-    if State.Fly then
+    if _0x86.Fly then
         Fly.start()
     end
-    if State.Freeze or State.Freecam then
-        applyAnchor()
+    if _0x86.Freeze or _0x86.Freecam then
+        _0xd4()
     end
-    if State.Freecam then
-        camera.CameraType = Enum.CameraType.Scriptable
+    if _0x86.Freecam then
+        _0x44.CameraType = Enum.CameraType.Scriptable
     end
 end)
 
-----------------------------------------------------------------------
--- UI: ОКНО
-----------------------------------------------------------------------
-local TOP_H = 52
 
-local window = new("Frame", {
-    Name = "Window",
+
+
+local _0xee = 52
+
+local _0xef = _0x51(_d("49fEyMA="), {
+    Name = _d("8szLwcrS"),
     AnchorPoint = Vector2.new(0.5, 0.5),
     Position = UDim2.fromScale(0.5, 0.5),
     Size = UDim2.fromOffset(580, 420),
     BackgroundTransparency = 1,
-    ZIndex = 5,
-    Parent = gui,
+    _0xa6 = 5,
+    Parent = _0x35,
 })
-local userScale = new("UIScale", { Scale = State.UIScale, Parent = window })
+local _0xf0 = _0x51(_d("8Oz2xsTJwA=="), { Scale = _0x86.UIScale, Parent = _0xef })
 
-local main = new("Frame", {
-    Name = "Main",
+local _0xf1 = _0x51(_d("49fEyMA="), {
+    Name = _d("6MTMyw=="),
     AnchorPoint = Vector2.new(0.5, 0.5),
     Position = UDim2.fromScale(0.5, 0.5),
     Size = UDim2.fromScale(1, 1),
-    BackgroundColor3 = C.White,
-    ClipsDescendants = true,
-    ZIndex = 5,
-    Parent = window,
+    BackgroundColor3 = _0x46.White,
+    _0xbf = true,
+    _0xa6 = 5,
+    Parent = _0xef,
 }, {
-    corner(16),
-    new("UIGradient", {
+    _0x58(16),
+    _0x51(_d("8Ozi18TBzMDL0Q=="), {
         Rotation = 90,
         Color = ColorSequence.new(Color3.fromRGB(26, 26, 41), Color3.fromRGB(12, 12, 19)),
     }),
 })
-local animScale = new("UIScale", { Scale = 1, Parent = main })
+local _0xf2 = _0x51(_d("8Oz2xsTJwA=="), { Scale = 1, Parent = _0xf1 })
 
--- Анимированная градиентная рамка
-local borderStroke = new("UIStroke", {
-    Color = C.White,
+
+local _0xf3 = _0x51(_d("8Oz20dfKzsA="), {
+    Color = _0x46.White,
     Thickness = 1.5,
     Transparency = 0.25,
     ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-    Parent = main,
+    Parent = _0xf1,
 })
-local borderGrad = new("UIGradient", { Parent = borderStroke })
-bindTheme(function()
-    borderGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Theme.A),
-        ColorSequenceKeypoint.new(0.5, Theme.B),
-        ColorSequenceKeypoint.new(1, Theme.A),
+local _0xf4 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Parent = _0xf3 })
+_0x9e(function()
+    _0xf4.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, _0x9c.A),
+        ColorSequenceKeypoint.new(0.5, _0x9c.B),
+        ColorSequenceKeypoint.new(1, _0x9c.A),
     })
 end)
 RunService.RenderStepped:Connect(function()
-    if window.Visible then
-        borderGrad.Rotation = (os.clock() * 50) % 360
+    if _0xef.Visible then
+        _0xf4.Rotation = (os.clock() * 50) % 360
     end
 end)
 
--- Шапка
-local topBar = new("Frame", {
-    Name = "TopBar",
-    Size = UDim2.new(1, 0, 0, TOP_H),
+
+local _0xf5 = _0x51(_d("49fEyMA="), {
+    Name = _d("8crV58TX"),
+    Size = UDim2.new(1, 0, 0, _0xee),
     BackgroundTransparency = 1,
-    Parent = main,
+    Parent = _0xf1,
 })
-new("Frame", {
+_0x51(_d("49fEyMA="), {
     Position = UDim2.new(0, 0, 1, -1),
     Size = UDim2.new(1, 0, 0, 1),
-    BackgroundColor3 = C.White,
+    BackgroundColor3 = _0x46.White,
     BackgroundTransparency = 0.92,
-    BorderSizePixel = 0,
-    Parent = topBar,
+    _0xaf = 0,
+    Parent = _0xf5,
 })
 
-local logo = new("Frame", {
+local _0xf6 = _0x51(_d("49fEyMA="), {
     Position = UDim2.fromOffset(14, 10),
     Size = UDim2.fromOffset(32, 32),
-    BackgroundColor3 = C.White,
-    Parent = topBar,
-}, { corner(10) })
-local logoGrad = new("UIGradient", { Rotation = 45, Parent = logo })
-bindTheme(function()
-    logoGrad.Color = themeSeq()
+    BackgroundColor3 = _0x46.White,
+    Parent = _0xf5,
+}, { _0x58(10) })
+local _0xf7 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Rotation = 45, Parent = _0xf6 })
+_0x9e(function()
+    _0xf7.Color = _0xa1()
 end)
-new("TextLabel", {
+_0x51(_d("8cDd0enEx8DJ"), {
     Size = UDim2.fromScale(1, 1),
     BackgroundTransparency = 1,
-    Text = "A",
-    TextColor3 = C.White,
-    Font = Enum.Font.GothamBlack,
-    TextSize = 18,
-    Parent = logo,
+    _0x4a = _d("5A=="),
+    TextColor3 = _0x46.White,
+    _0xb5 = Enum.Font.GothamBlack,
+    _0xb6 = 18,
+    Parent = _0xf6,
 })
-new("TextLabel", {
+_0x51(_d("8cDd0enEx8DJ"), {
     Position = UDim2.fromOffset(56, 8),
     Size = UDim2.fromOffset(200, 18),
     BackgroundTransparency = 1,
-    Text = "ADMIN PANEL",
-    TextColor3 = C.Text,
-    Font = Enum.Font.GothamBlack,
-    TextSize = 15,
-    TextXAlignment = Enum.TextXAlignment.Left,
-    Parent = topBar,
+    _0x4a = _d("5OHo7OuF9eTr4Ok="),
+    TextColor3 = _0x46.Text,
+    _0xb5 = Enum.Font.GothamBlack,
+    _0xb6 = 15,
+    _0xb7 = Enum.TextXAlignment.Left,
+    Parent = _0xf5,
 })
-local subtitle = new("TextLabel", {
+local _0x3a = _0x51(_d("8cDd0enEx8DJ"), {
     Position = UDim2.fromOffset(56, 27),
     Size = UDim2.fromOffset(200, 14),
     BackgroundTransparency = 1,
-    Text = CONFIG.Version,
-    TextColor3 = C.Sub,
-    Font = Enum.Font.Gotham,
-    TextSize = 11,
-    TextXAlignment = Enum.TextXAlignment.Left,
-    Parent = topBar,
+    _0x4a = _0xc.Version,
+    TextColor3 = _0x46.Sub,
+    _0xb5 = Enum.Font.Gotham,
+    _0xb6 = 11,
+    _0xb7 = Enum.TextXAlignment.Left,
+    Parent = _0xf5,
 })
-local function refreshSubtitle()
-    subtitle.Text = CONFIG.Version .. "  ·  " .. keyLabel(CONFIG.Keys.Menu) .. " - меню"
+local function _0xf8()
+    _0x3a.Text = _0xc.Version .. _d("hYVnEoWF") .. _0x7f(_0xc.Keys.Menu) .. _d("hYiFdRl1EHUYdCs=")
 end
-refreshSubtitle()
+_0xf8()
 
-local closeBtn = new("TextButton", {
+local _0xf9 = _0x51(_d("8cDd0efQ0dHKyw=="), {
     AnchorPoint = Vector2.new(1, 0.5),
     Position = UDim2.new(1, -12, 0.5, 0),
     Size = UDim2.fromOffset(30, 30),
-    BackgroundColor3 = C.Item,
+    BackgroundColor3 = _0x46.Item,
     BackgroundTransparency = 0.3,
-    Text = "×",
-    TextColor3 = C.Sub,
-    Font = Enum.Font.GothamBold,
-    TextSize = 22,
-    AutoButtonColor = false,
-    Parent = topBar,
-}, { corner(9) })
-closeBtn.MouseEnter:Connect(function()
-    tween(closeBtn, { BackgroundColor3 = C.Bad, BackgroundTransparency = 0, TextColor3 = C.White })
+    _0x4a = _d("ZjI="),
+    TextColor3 = _0x46.Sub,
+    _0xb5 = Enum.Font.GothamBold,
+    _0xb6 = 22,
+    _0xfa = false,
+    Parent = _0xf5,
+}, { _0x58(9) })
+_0xf9.MouseEnter:Connect(function()
+    _0x63(_0xf9, { BackgroundColor3 = _0x46.Bad, BackgroundTransparency = 0, TextColor3 = _0x46.White })
 end)
-closeBtn.MouseLeave:Connect(function()
-    tween(closeBtn, { BackgroundColor3 = C.Item, BackgroundTransparency = 0.3, TextColor3 = C.Sub })
+_0xf9.MouseLeave:Connect(function()
+    _0x63(_0xf9, { BackgroundColor3 = _0x46.Item, BackgroundTransparency = 0.3, TextColor3 = _0x46.Sub })
 end)
 
--- FPS / пинг
-local statsPill = new("Frame", {
+
+local _0xfb = _0x51(_d("49fEyMA="), {
     AnchorPoint = Vector2.new(1, 0.5),
     Position = UDim2.new(1, -52, 0.5, 0),
     Size = UDim2.fromOffset(0, 26),
-    AutomaticSize = Enum.AutomaticSize.X,
-    BackgroundColor3 = C.Item,
+    _0xb3 = Enum.AutomaticSize.X,
+    BackgroundColor3 = _0x46.Item,
     BackgroundTransparency = 0.3,
-    Parent = topBar,
-}, { corner(8), padding(10, 0) })
-local statsLabel = new("TextLabel", {
+    Parent = _0xf5,
+}, { _0x58(8), _0x5e(10, 0) })
+local _0xfc = _0x51(_d("8cDd0enEx8DJ"), {
     Size = UDim2.fromOffset(0, 26),
-    AutomaticSize = Enum.AutomaticSize.X,
+    _0xb3 = Enum.AutomaticSize.X,
     BackgroundTransparency = 1,
-    Text = "-- FPS",
-    TextColor3 = C.Sub,
-    Font = Enum.Font.GothamMedium,
-    TextSize = 11,
-    Parent = statsPill,
+    _0x4a = _d("iIiF4/X2"),
+    TextColor3 = _0x46.Sub,
+    _0xb5 = Enum.Font.GothamMedium,
+    _0xb6 = 11,
+    Parent = _0xfb,
 })
 
--- Перетаскивание окна (с ограничением по экрану)
-topBar.InputBegan:Connect(function(input)
-    if isPress(input) then
-        local dragStart, startPos = input.Position, window.Position
-        Drag.finish = nil
-        Drag.move = function(i)
-            local delta = i.Position - dragStart
-            local vp = viewportSize()
-            local size = window.AbsoluteSize
-            local maxX = math.max((vp.X - size.X) / 2, 0)
-            local maxY = math.max((vp.Y - size.Y) / 2, 0)
-            window.Position = UDim2.new(
+
+_0xf5.InputBegan:Connect(function(_0x3b)
+    if _0x6c(_0x3b) then
+        local _0xfd, _0xfe = _0x3b.Position, _0xef.Position
+        _0x99.finish = nil
+        _0x99.move = function(_0xff)
+            local _0xe7 = _0xff.Position - _0xfd
+            local _0xe5 = _0xa4()
+            local _0x100 = _0xef.AbsoluteSize
+            local _0x101 = math.max((_0xe5.X - _0x100.X) / 2, 0)
+            local _0x102 = math.max((_0xe5.Y - _0x100.Y) / 2, 0)
+            _0xef.Position = UDim2.new(
                 0.5,
-                math.clamp(startPos.X.Offset + delta.X, -maxX, maxX),
+                math.clamp(_0xfe.X.Offset + _0xe7.X, -_0x101, _0x101),
                 0.5,
-                math.clamp(startPos.Y.Offset + delta.Y, -maxY, maxY)
+                math.clamp(_0xfe.Y.Offset + _0xe7.Y, -_0x102, _0x102)
             )
         end
     end
 end)
 
--- Боковая панель
-local sidebar = new("Frame", {
-    Name = "Sidebar",
-    Position = UDim2.fromOffset(0, TOP_H),
-    Size = UDim2.new(0, 156, 1, -TOP_H),
+
+local _0x103 = _0x51(_d("49fEyMA="), {
+    Name = _d("9szBwMfE1w=="),
+    Position = UDim2.fromOffset(0, _0xee),
+    Size = UDim2.new(0, 156, 1, -_0xee),
     BackgroundColor3 = Color3.fromRGB(9, 9, 15),
     BackgroundTransparency = 0.45,
-    BorderSizePixel = 0,
-    Parent = main,
+    _0xaf = 0,
+    Parent = _0xf1,
 })
-new("Frame", {
+_0x51(_d("49fEyMA="), {
     AnchorPoint = Vector2.new(1, 0),
     Position = UDim2.fromScale(1, 0),
     Size = UDim2.new(0, 1, 1, 0),
-    BackgroundColor3 = C.White,
+    BackgroundColor3 = _0x46.White,
     BackgroundTransparency = 0.93,
-    BorderSizePixel = 0,
-    Parent = sidebar,
+    _0xaf = 0,
+    Parent = _0x103,
 })
 
-local tabList = new("ScrollingFrame", {
+local _0x104 = _0x51(_d("9sbXysnJzMvC49fEyMA="), {
     Position = UDim2.fromOffset(8, 10),
     Size = UDim2.new(1, -16, 1, -72),
     BackgroundTransparency = 1,
-    BorderSizePixel = 0,
-    ScrollBarThickness = 0,
-    ScrollingDirection = Enum.ScrollingDirection.Y,
-    AutomaticCanvasSize = Enum.AutomaticSize.Y,
-    CanvasSize = UDim2.new(),
-    Parent = sidebar,
+    _0xaf = 0,
+    _0x105 = 0,
+    _0x106 = Enum.ScrollingDirection.Y,
+    _0x107 = Enum.AutomaticSize.Y,
+    _0x108 = UDim2.new(),
+    Parent = _0x103,
 }, {
-    new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }),
+    _0x51(_d("8OzpzNbR6cTcytDR"), { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }),
 })
 
--- Карточка игрока внизу
-local userCard = new("Frame", {
+
+local _0x109 = _0x51(_d("49fEyMA="), {
     AnchorPoint = Vector2.new(0, 1),
     Position = UDim2.new(0, 8, 1, -10),
     Size = UDim2.new(1, -16, 0, 46),
-    BackgroundColor3 = C.Card,
-    Parent = sidebar,
-}, { corner(12), stroke(C.White, 0.93, 1) })
+    BackgroundColor3 = _0x46.Card,
+    Parent = _0x103,
+}, { _0x58(12), _0x5a(_0x46.White, 0.93, 1) })
 
-local avatar = new("ImageLabel", {
+local _0x10a = _0x51(_d("7MjEwsDpxMfAyQ=="), {
     Position = UDim2.fromOffset(7, 7),
     Size = UDim2.fromOffset(32, 32),
-    BackgroundColor3 = C.Item,
-    Image = "",
-    Parent = userCard,
-}, { corner(16) })
-local userName = new("TextLabel", {
+    BackgroundColor3 = _0x46.Item,
+    _0x10b = _d(""),
+    Parent = _0x109,
+}, { _0x58(16) })
+local _0x10c = _0x51(_d("8cDd0enEx8DJ"), {
     Position = UDim2.fromOffset(46, 7),
     Size = UDim2.new(1, -52, 0, 16),
     BackgroundTransparency = 1,
-    Text = player.DisplayName,
-    TextColor3 = C.Text,
-    Font = Enum.Font.GothamBold,
-    TextSize = 12,
-    TextXAlignment = Enum.TextXAlignment.Left,
-    TextTruncate = Enum.TextTruncate.AtEnd,
-    Parent = userCard,
+    _0x4a = _0x3.DisplayName,
+    TextColor3 = _0x46.Text,
+    _0xb5 = Enum.Font.GothamBold,
+    _0xb6 = 12,
+    _0xb7 = Enum.TextXAlignment.Left,
+    _0xc1 = Enum.TextTruncate.AtEnd,
+    Parent = _0x109,
 })
-local userSub = new("TextLabel", {
+local _0x10d = _0x51(_d("8cDd0enEx8DJ"), {
     Position = UDim2.fromOffset(46, 23),
     Size = UDim2.new(1, -52, 0, 14),
     BackgroundTransparency = 1,
-    Text = "@" .. player.Name,
-    TextColor3 = C.Sub,
-    Font = Enum.Font.Gotham,
-    TextSize = 10,
-    TextXAlignment = Enum.TextXAlignment.Left,
-    TextTruncate = Enum.TextTruncate.AtEnd,
-    Parent = userCard,
+    _0x4a = _d("5Q==") .. _0x3.Name,
+    TextColor3 = _0x46.Sub,
+    _0xb5 = Enum.Font.Gotham,
+    _0xb6 = 10,
+    _0xb7 = Enum.TextXAlignment.Left,
+    _0xc1 = Enum.TextTruncate.AtEnd,
+    Parent = _0x109,
 })
 
-local thumbCache = {}
-local function loadThumb(userId, imageLabel)
-    if thumbCache[userId] then
-        imageLabel.Image = thumbCache[userId]
+local _0x10e = {}
+local function _0x10f(_0x110, _0x111)
+    if _0x10e[_0x110] then
+        _0x111.Image = _0x10e[_0x110]
         return
     end
     task.spawn(function()
-        local ok, url = pcall(function()
-            return Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size48x48)
+        local _0x41, _0x112 = pcall(function()
+            return Players:GetUserThumbnailAsync(_0x110, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size48x48)
         end)
-        if ok and url then
-            thumbCache[userId] = url
-            if imageLabel.Parent then
-                imageLabel.Image = url
+        if _0x41 and _0x112 then
+            _0x10e[_0x110] = _0x112
+            if _0x111.Parent then
+                _0x111.Image = _0x112
             end
         end
     end)
 end
-loadThumb(player.UserId, avatar)
+_0x10f(_0x3.UserId, _0x10a)
 
--- Область контента
-local content = new("Frame", {
-    Name = "Content",
-    Position = UDim2.fromOffset(156, TOP_H),
-    Size = UDim2.new(1, -156, 1, -TOP_H),
+
+local _0x113 = _0x51(_d("49fEyMA="), {
+    Name = _d("5srL0cDL0Q=="),
+    Position = UDim2.fromOffset(156, _0xee),
+    Size = UDim2.new(1, -156, 1, -_0xee),
     BackgroundTransparency = 1,
-    ClipsDescendants = true,
-    Parent = main,
+    _0xbf = true,
+    Parent = _0xf1,
 })
 
--- Кнопка-открывалка (три полоски, рисуются фреймами)
-local openBtn = new("TextButton", {
+
+local _0x114 = _0x51(_d("8cDd0efQ0dHKyw=="), {
     AnchorPoint = Vector2.new(0.5, 0),
     Position = UDim2.new(0.5, 0, 0, 6),
     Size = UDim2.fromOffset(46, 32),
-    BackgroundColor3 = C.Card,
-    Text = "",
-    AutoButtonColor = false,
-    ZIndex = 6,
-    Parent = gui,
-}, { corner(10), stroke(C.White, 0.85, 1) })
-for i = 1, 3 do
-    new("Frame", {
+    BackgroundColor3 = _0x46.Card,
+    _0x4a = _d(""),
+    _0xfa = false,
+    _0xa6 = 6,
+    Parent = _0x35,
+}, { _0x58(10), _0x5a(_0x46.White, 0.85, 1) })
+for _0xff = 1, 3 do
+    _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(0.5, 0.5),
-        Position = UDim2.new(0.5, 0, 0.5, (i - 2) * 6),
+        Position = UDim2.new(0.5, 0, 0.5, (_0xff - 2) * 6),
         Size = UDim2.fromOffset(18, 2),
-        BackgroundColor3 = C.Text,
-        BorderSizePixel = 0,
-        ZIndex = 7,
-        Parent = openBtn,
-    }, { corner(1) })
+        BackgroundColor3 = _0x46.Text,
+        _0xaf = 0,
+        _0xa6 = 7,
+        Parent = _0x114,
+    }, { _0x58(1) })
 end
 
--- Открыть / закрыть меню с анимацией
-local menuOpen = true
-local allUiHidden = false
-local function setMenu(open)
-    menuOpen = open
-    if open then
-        window.Visible = true
-        animScale.Scale = 0.92
-        tween(animScale, { Scale = 1 }, 0.22, Enum.EasingStyle.Back)
+
+local _0x115 = true
+local _0x116 = false
+local function _0x117(_0x118)
+    _0x115 = _0x118
+    if _0x118 then
+        _0xef.Visible = true
+        _0xf2.Scale = 0.92
+        _0x63(_0xf2, { Scale = 1 }, 0.22, Enum.EasingStyle.Back)
     else
-        tween(animScale, { Scale = 0.92 }, 0.12)
+        _0x63(_0xf2, { Scale = 0.92 }, 0.12)
         task.delay(0.13, function()
-            if not menuOpen then
-                window.Visible = false
+            if not _0x115 then
+                _0xef.Visible = false
             end
         end)
     end
 end
 
--- Полностью скрывает интерфейс NOVA. Вернуть его можно клавишей Menu (RightShift по умолчанию).
-local function hideAllNovaUI()
-    allUiHidden = true
-    gui.Enabled = false
+
+local function _0x119()
+    _0x116 = true
+    _0x35.Enabled = false
 end
 
-local function showAllNovaUI()
-    allUiHidden = false
-    gui.Enabled = true
-    setMenu(true)
+local function _0x11a()
+    _0x116 = false
+    _0x35.Enabled = true
+    _0x117(true)
 end
 
-openBtn.Activated:Connect(function()
-    setMenu(not menuOpen)
+_0x114.Activated:Connect(function()
+    _0x117(not _0x115)
 end)
-closeBtn.Activated:Connect(function()
-    setMenu(false)
+_0xf9.Activated:Connect(function()
+    _0x117(false)
 end)
 
-----------------------------------------------------------------------
--- UI: ВКЛАДКИ И СТРАНИЦЫ
-----------------------------------------------------------------------
-local pages = {}
-local tabParts = {}
-local currentTab
 
-local function makePage(name)
-    local page = new("ScrollingFrame", {
+
+
+local _0x11b = {}
+local _0x11c = {}
+local _0x11d
+
+local function _0x11e(name)
+    local _0x11f = _0x51(_d("9sbXysnJzMvC49fEyMA="), {
         Name = name,
         Size = UDim2.fromScale(1, 1),
         BackgroundTransparency = 1,
-        BorderSizePixel = 0,
-        ScrollBarThickness = 3,
-        ScrollingDirection = Enum.ScrollingDirection.Y,
-        AutomaticCanvasSize = Enum.AutomaticSize.Y,
-        CanvasSize = UDim2.new(),
-        Visible = false,
-        Parent = content,
+        _0xaf = 0,
+        _0x105 = 3,
+        _0x106 = Enum.ScrollingDirection.Y,
+        _0x107 = Enum.AutomaticSize.Y,
+        _0x108 = UDim2.new(),
+        _0xac = false,
+        Parent = _0x113,
     }, {
-        new("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }),
-        new("UIPadding", {
+        _0x51(_d("8OzpzNbR6cTcytDR"), { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }),
+        _0x51(_d("8Oz1xMHBzMvC"), {
             PaddingTop = UDim.new(0, 12),
-            PaddingBottom = UDim.new(0, 14),
+            _0x62 = UDim.new(0, 14),
             PaddingLeft = UDim.new(0, 12),
-            PaddingRight = UDim.new(0, 14),
+            _0x61 = UDim.new(0, 14),
         }),
     })
-    bindTheme(function()
-        page.ScrollBarImageColor3 = Theme.A
+    _0x9e(function()
+        _0x11f.ScrollBarImageColor3 = _0x9c.A
     end)
-    pages[name] = page
-    return page
+    _0x11b[name] = _0x11f
+    return _0x11f
 end
 
-local function selectTab(name)
-    currentTab = name
-    for pageName, page in pages do
-        if pageName == name then
-            if not page.Visible then
-                page.Position = UDim2.fromOffset(16, 0)
-                page.Visible = true
-                tween(page, { Position = UDim2.fromOffset(0, 0) }, 0.25)
+local function _0x120(name)
+    _0x11d = name
+    for _0x121, _0x11f in _0x11b do
+        if _0x121 == name then
+            if not _0x11f.Visible then
+                _0x11f.Position = UDim2.fromOffset(16, 0)
+                _0x11f.Visible = true
+                _0x63(_0x11f, { Position = UDim2.fromOffset(0, 0) }, 0.25)
             end
         else
-            page.Visible = false
+            _0x11f.Visible = false
         end
     end
-    for tabName, parts in tabParts do
-        local active = tabName == name
-        tween(parts.glow, { BackgroundTransparency = active and 0.8 or 1 })
-        tween(parts.bar, { BackgroundTransparency = active and 0 or 1 })
-        tween(parts.text, { TextColor3 = active and C.Text or C.Sub })
-        tween(parts.btn, { BackgroundTransparency = 1 })
+    for _0x122, _0xad in _0x11c do
+        local active = _0x122 == name
+        _0x63(_0xad.glow, { BackgroundTransparency = active and 0.8 or 1 })
+        _0x63(_0xad.bar, { BackgroundTransparency = active and 0 or 1 })
+        _0x63(_0xad.text, { TextColor3 = active and _0x46.Text or _0x46.Sub })
+        _0x63(_0xad.btn, { BackgroundTransparency = 1 })
     end
 end
 
-local function makeTab(name, icon, label)
-    local btn = new("TextButton", {
+local function _0x123(name, icon, _0x124)
+    local btn = _0x51(_d("8cDd0efQ0dHKyw=="), {
         Name = name,
         Size = UDim2.new(1, 0, 0, 38),
-        BackgroundColor3 = C.Item,
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 1,
-        Text = "",
-        AutoButtonColor = false,
-        LayoutOrder = nextOrder(),
-        Parent = tabList,
-    }, { corner(10) })
+        _0x4a = _d(""),
+        _0xfa = false,
+        _0xc0 = _0x68(),
+        Parent = _0x104,
+    }, { _0x58(10) })
 
-    local glow = new("Frame", {
+    local glow = _0x51(_d("49fEyMA="), {
         Size = UDim2.fromScale(1, 1),
-        BackgroundColor3 = C.White,
+        BackgroundColor3 = _0x46.White,
         BackgroundTransparency = 1,
         Parent = btn,
-    }, { corner(10) })
-    local glowGrad = new("UIGradient", { Rotation = 0, Parent = glow })
+    }, { _0x58(10) })
+    local _0x125 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Rotation = 0, Parent = glow })
 
-    local bar = new("Frame", {
+    local bar = _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(0, 0.5),
         Position = UDim2.new(0, 0, 0.5, 0),
         Size = UDim2.fromOffset(3, 18),
-        BackgroundColor3 = C.White,
+        BackgroundColor3 = _0x46.White,
         BackgroundTransparency = 1,
-        BorderSizePixel = 0,
+        _0xaf = 0,
         Parent = btn,
-    }, { corner(2) })
-    local barGrad = new("UIGradient", { Rotation = 90, Parent = bar })
+    }, { _0x58(2) })
+    local _0x126 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Rotation = 90, Parent = bar })
 
-    bindTheme(function()
-        glowGrad.Color = themeSeq()
-        barGrad.Color = themeSeq()
+    _0x9e(function()
+        _0x125.Color = _0xa1()
+        _0x126.Color = _0xa1()
     end)
 
-    local iconLabel = new("TextLabel", {
+    local _0x127 = _0x51(_d("8cDd0enEx8DJ"), {
         AnchorPoint = Vector2.new(0.5, 0.5),
         Position = UDim2.new(0, 22, 0.5, 0),
         Size = UDim2.fromOffset(24, 24),
         BackgroundTransparency = 1,
-        Text = icon,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 16,
+        _0x4a = icon,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 16,
         Parent = btn,
     })
-    local textLabel = new("TextLabel", {
+    local _0x128 = _0x51(_d("8cDd0enEx8DJ"), {
         Position = UDim2.fromOffset(42, 0),
         Size = UDim2.new(1, -46, 1, 0),
         BackgroundTransparency = 1,
-        Text = label,
-        TextColor3 = C.Sub,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
+        _0x4a = _0x124,
+        TextColor3 = _0x46.Sub,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
         Parent = btn,
     })
 
-    tabParts[name] = { btn = btn, glow = glow, bar = bar, icon = iconLabel, text = textLabel }
+    _0x11c[name] = { btn = btn, glow = glow, bar = bar, icon = _0x127, text = _0x128 }
 
     btn.Activated:Connect(function()
-        selectTab(name)
+        _0x120(name)
     end)
     btn.MouseEnter:Connect(function()
-        if currentTab ~= name then
-            tween(btn, { BackgroundTransparency = 0.6 })
+        if _0x11d ~= name then
+            _0x63(btn, { BackgroundTransparency = 0.6 })
         end
     end)
     btn.MouseLeave:Connect(function()
-        tween(btn, { BackgroundTransparency = 1 })
+        _0x63(btn, { BackgroundTransparency = 1 })
     end)
 end
 
-----------------------------------------------------------------------
--- UI: КОМПОНЕНТЫ
-----------------------------------------------------------------------
-local function makeCard(page, title)
-    local card = new("Frame", {
+
+
+
+local function _0x129(_0x11f, _0x39)
+    local _0x12a = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 0),
-        AutomaticSize = Enum.AutomaticSize.Y,
-        BackgroundColor3 = C.Card,
-        LayoutOrder = nextOrder(),
-        Parent = page,
+        _0xb3 = Enum.AutomaticSize.Y,
+        BackgroundColor3 = _0x46.Card,
+        _0xc0 = _0x68(),
+        Parent = _0x11f,
     }, {
-        corner(12),
-        stroke(C.White, 0.93, 1),
-        new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
-        padding(10),
+        _0x58(12),
+        _0x5a(_0x46.White, 0.93, 1),
+        _0x51(_d("8OzpzNbR6cTcytDR"), { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
+        _0x5e(10),
     })
-    local label = new("TextLabel", {
+    local _0x124 = _0x51(_d("8cDd0enEx8DJ"), {
         Size = UDim2.new(1, 0, 0, 16),
         BackgroundTransparency = 1,
-        Text = title,
-        TextColor3 = Theme.A,
-        Font = Enum.Font.GothamBold,
-        TextSize = 11,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        LayoutOrder = nextOrder(),
-        Parent = card,
+        _0x4a = _0x39,
+        TextColor3 = _0x9c.A,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 11,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0xc0 = _0x68(),
+        Parent = _0x12a,
     })
-    bindTheme(function()
-        label.TextColor3 = Theme.A
+    _0x9e(function()
+        _0x124.TextColor3 = _0x9c.A
     end)
-    return card, label
+    return _0x12a, _0x124
 end
 
-local function infoText(parent, text)
-    return new("TextLabel", {
+local function _0x12b(_0x12c, text)
+    return _0x51(_d("8cDd0enEx8DJ"), {
         Size = UDim2.new(1, 0, 0, 0),
-        AutomaticSize = Enum.AutomaticSize.Y,
+        _0xb3 = Enum.AutomaticSize.Y,
         BackgroundTransparency = 1,
-        Text = text,
-        TextColor3 = C.Sub,
-        Font = Enum.Font.Gotham,
-        TextSize = 12,
-        TextWrapped = true,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextYAlignment = Enum.TextYAlignment.Top,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
+        _0x4a = text,
+        TextColor3 = _0x46.Sub,
+        _0xb5 = Enum.Font.Gotham,
+        _0xb6 = 12,
+        _0x12d = true,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0xb8 = Enum.TextYAlignment.Top,
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
     })
 end
 
-local function makeToggle(parent, label, key, opts, extra)
-    opts = opts or {}
-    local hasDesc = opts.desc ~= nil
-    local reserve = opts.bind and 120 or 74
+local function _0x12e(_0x12c, _0x124, _0x20, _0x12f, _0x130)
+    _0x12f = _0x12f or {}
+    local _0x131 = _0x12f.desc ~= nil
+    local _0x132 = _0x12f.bind and 120 or 74
 
-    local row = new("TextButton", {
-        Size = UDim2.new(1, 0, 0, hasDesc and 48 or 40),
-        BackgroundColor3 = C.Item,
+    local _0x133 = _0x51(_d("8cDd0efQ0dHKyw=="), {
+        Size = UDim2.new(1, 0, 0, _0x131 and 48 or 40),
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 0.3,
-        Text = "",
-        AutoButtonColor = false,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
-    }, { corner(9) })
+        _0x4a = _d(""),
+        _0xfa = false,
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
+    }, { _0x58(9) })
 
-    new("TextLabel", {
-        Position = UDim2.fromOffset(12, hasDesc and 7 or 0),
-        Size = hasDesc and UDim2.new(1, -reserve, 0, 18) or UDim2.new(1, -reserve, 1, 0),
+    _0x51(_d("8cDd0enEx8DJ"), {
+        Position = UDim2.fromOffset(12, _0x131 and 7 or 0),
+        Size = _0x131 and UDim2.new(1, -_0x132, 0, 18) or UDim2.new(1, -_0x132, 1, 0),
         BackgroundTransparency = 1,
-        Text = label,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextTruncate = Enum.TextTruncate.AtEnd,
-        Parent = row,
+        _0x4a = _0x124,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0xc1 = Enum.TextTruncate.AtEnd,
+        Parent = _0x133,
     })
-    if hasDesc then
-        new("TextLabel", {
+    if _0x131 then
+        _0x51(_d("8cDd0enEx8DJ"), {
             Position = UDim2.fromOffset(12, 25),
-            Size = UDim2.new(1, -reserve, 0, 14),
+            Size = UDim2.new(1, -_0x132, 0, 14),
             BackgroundTransparency = 1,
-            Text = opts.desc,
-            TextColor3 = C.Sub,
-            Font = Enum.Font.Gotham,
-            TextSize = 11,
-            TextXAlignment = Enum.TextXAlignment.Left,
-            TextTruncate = Enum.TextTruncate.AtEnd,
-            Parent = row,
+            _0x4a = _0x12f.desc,
+            TextColor3 = _0x46.Sub,
+            _0xb5 = Enum.Font.Gotham,
+            _0xb6 = 11,
+            _0xb7 = Enum.TextXAlignment.Left,
+            _0xc1 = Enum.TextTruncate.AtEnd,
+            Parent = _0x133,
         })
     end
 
-    if opts.bind then
-        local chip = new("Frame", {
+    if _0x12f.bind then
+        local _0x134 = _0x51(_d("49fEyMA="), {
             AnchorPoint = Vector2.new(1, 0.5),
             Position = UDim2.new(1, -64, 0.5, 0),
             Size = UDim2.fromOffset(0, 22),
-            AutomaticSize = Enum.AutomaticSize.X,
-            BackgroundColor3 = C.Card,
-            Parent = row,
-        }, { corner(6), stroke(C.White, 0.9, 1), padding(8, 0) })
-        local chipLabel = new("TextLabel", {
+            _0xb3 = Enum.AutomaticSize.X,
+            BackgroundColor3 = _0x46.Card,
+            Parent = _0x133,
+        }, { _0x58(6), _0x5a(_0x46.White, 0.9, 1), _0x5e(8, 0) })
+        local _0x135 = _0x51(_d("8cDd0enEx8DJ"), {
             Size = UDim2.fromOffset(0, 22),
-            AutomaticSize = Enum.AutomaticSize.X,
+            _0xb3 = Enum.AutomaticSize.X,
             BackgroundTransparency = 1,
-            Text = keyLabel(CONFIG.Keys[opts.bind]),
-            TextColor3 = C.Sub,
-            Font = Enum.Font.GothamBold,
-            TextSize = 11,
-            Parent = chip,
+            _0x4a = _0x7f(_0xc.Keys[_0x12f.bind]),
+            TextColor3 = _0x46.Sub,
+            _0xb5 = Enum.Font.GothamBold,
+            _0xb6 = 11,
+            Parent = _0x134,
         })
-        registerChip(opts.bind, chipLabel)
+        _0x82(_0x12f.bind, _0x135)
     end
 
-    local track = new("Frame", {
+    local _0x136 = _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(1, 0.5),
         Position = UDim2.new(1, -10, 0.5, 0),
         Size = UDim2.fromOffset(44, 24),
-        BackgroundColor3 = C.Off,
-        Parent = row,
-    }, { corner(12) })
-    local fillOn = new("Frame", {
+        BackgroundColor3 = _0x46.Off,
+        Parent = _0x133,
+    }, { _0x58(12) })
+    local _0x137 = _0x51(_d("49fEyMA="), {
         Size = UDim2.fromScale(1, 1),
-        BackgroundColor3 = C.White,
+        BackgroundColor3 = _0x46.White,
         BackgroundTransparency = 1,
-        Parent = track,
-    }, { corner(12) })
-    local fillGrad = new("UIGradient", { Parent = fillOn })
-    bindTheme(function()
-        fillGrad.Color = themeSeq()
+        Parent = _0x136,
+    }, { _0x58(12) })
+    local _0x138 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Parent = _0x137 })
+    _0x9e(function()
+        _0x138.Color = _0xa1()
     end)
-    local knob = new("Frame", {
+    local _0x139 = _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(0, 0.5),
         Position = UDim2.new(0, 3, 0.5, 0),
         Size = UDim2.fromOffset(18, 18),
-        BackgroundColor3 = C.White,
-        Parent = track,
-    }, { corner(9) })
+        BackgroundColor3 = _0x46.White,
+        Parent = _0x136,
+    }, { _0x58(9) })
 
-    local function knobPos(v)
-        return v and UDim2.new(1, -21, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)
+    local function _0x13a(_0x56)
+        return _0x56 and UDim2.new(1, -21, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)
     end
 
-    Setters[key] = function(v, silent)
-        State[key] = v
-        tween(fillOn, { BackgroundTransparency = v and 0 or 1 }, 0.2)
-        tween(knob, { Position = knobPos(v) }, 0.22, Enum.EasingStyle.Back)
-        if extra then
-            extra(v)
+    _0x95[_0x20] = function(_0x56, _0x13b)
+        _0x86[_0x20] = _0x56
+        _0x63(_0x137, { BackgroundTransparency = _0x56 and 0 or 1 }, 0.2)
+        _0x63(_0x139, { Position = _0x13a(_0x56) }, 0.22, Enum.EasingStyle.Back)
+        if _0x130 then
+            _0x130(_0x56)
         end
-        if not silent then
-            notify(label .. (v and ": ВКЛ" or ": ВЫКЛ"), v and "on" or "off")
+        if not _0x13b then
+            _0xba(_0x124 .. (_0x56 and _d("n4V1N3U/dT4=") or _d("n4V1N3UOdT91Pg==")), _0x56 and _d("yss=") or _d("ysPD"))
         end
     end
 
-    row.Activated:Connect(function()
-        Setters[key](not State[key])
+    _0x133.Activated:Connect(function()
+        _0x95[_0x20](not _0x86[_0x20])
     end)
-    row.MouseEnter:Connect(function()
-        tween(row, { BackgroundColor3 = C.ItemHover })
+    _0x133.MouseEnter:Connect(function()
+        _0x63(_0x133, { BackgroundColor3 = _0x46.ItemHover })
     end)
-    row.MouseLeave:Connect(function()
-        tween(row, { BackgroundColor3 = C.Item })
+    _0x133.MouseLeave:Connect(function()
+        _0x63(_0x133, { BackgroundColor3 = _0x46.Item })
     end)
 
-    fillOn.BackgroundTransparency = State[key] and 0 or 1
-    knob.Position = knobPos(State[key])
-    return row
+    _0x137.BackgroundTransparency = _0x86[_0x20] and 0 or 1
+    _0x139.Position = _0x13a(_0x86[_0x20])
+    return _0x133
 end
 
-local function makeSlider(parent, label, key, min, max, extra, step)
-    step = step or 1
-    local row = new("Frame", {
+local function _0x13c(_0x12c, _0x124, _0x20, _0x2d, _0x13d, _0x130, _0x13e)
+    _0x13e = _0x13e or 1
+    local _0x133 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 58),
-        BackgroundColor3 = C.Item,
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 0.3,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
-    }, { corner(9) })
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
+    }, { _0x58(9) })
 
-    new("TextLabel", {
+    _0x51(_d("8cDd0enEx8DJ"), {
         Position = UDim2.fromOffset(12, 7),
         Size = UDim2.new(1, -90, 0, 18),
         BackgroundTransparency = 1,
-        Text = label,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextTruncate = Enum.TextTruncate.AtEnd,
-        Parent = row,
+        _0x4a = _0x124,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0xc1 = Enum.TextTruncate.AtEnd,
+        Parent = _0x133,
     })
 
-    -- значение можно вписать руками
-    local valueBox = new("TextBox", {
+    
+    local _0x13f = _0x51(_d("8cDd0efK3Q=="), {
         AnchorPoint = Vector2.new(1, 0),
         Position = UDim2.new(1, -10, 0, 6),
         Size = UDim2.fromOffset(56, 22),
-        BackgroundColor3 = C.Card,
-        Text = "",
-        TextColor3 = Theme.A,
-        Font = Enum.Font.GothamBold,
-        TextSize = 12,
-        ClearTextOnFocus = true,
-        Parent = row,
-    }, { corner(6), stroke(C.White, 0.92, 1) })
+        BackgroundColor3 = _0x46.Card,
+        _0x4a = _d(""),
+        TextColor3 = _0x9c.A,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 12,
+        _0x140 = true,
+        Parent = _0x133,
+    }, { _0x58(6), _0x5a(_0x46.White, 0.92, 1) })
 
-    local bar = new("Frame", {
+    local bar = _0x51(_d("49fEyMA="), {
         Position = UDim2.fromOffset(12, 40),
         Size = UDim2.new(1, -24, 0, 6),
-        BackgroundColor3 = C.Off,
-        Parent = row,
-    }, { corner(3) })
-    local fill = new("Frame", {
+        BackgroundColor3 = _0x46.Off,
+        Parent = _0x133,
+    }, { _0x58(3) })
+    local _0x141 = _0x51(_d("49fEyMA="), {
         Size = UDim2.fromScale(0, 1),
-        BackgroundColor3 = C.White,
-        BorderSizePixel = 0,
+        BackgroundColor3 = _0x46.White,
+        _0xaf = 0,
         Parent = bar,
-    }, { corner(3) })
-    local fillGrad = new("UIGradient", { Parent = fill })
-    local knob = new("Frame", {
+    }, { _0x58(3) })
+    local _0x138 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Parent = _0x141 })
+    local _0x139 = _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(0.5, 0.5),
         Position = UDim2.fromScale(0, 0.5),
         Size = UDim2.fromOffset(16, 16),
-        BackgroundColor3 = C.White,
+        BackgroundColor3 = _0x46.White,
         Parent = bar,
-    }, { corner(8) })
-    local knobStroke = new("UIStroke", { Thickness = 2, Parent = knob })
+    }, { _0x58(8) })
+    local _0x142 = _0x51(_d("8Oz20dfKzsA="), { Thickness = 2, Parent = _0x139 })
 
-    bindTheme(function()
-        fillGrad.Color = themeSeq()
-        knobStroke.Color = Theme.A
-        valueBox.TextColor3 = Theme.A
+    _0x9e(function()
+        _0x138.Color = _0xa1()
+        _0x142.Color = _0x9c.A
+        _0x13f.TextColor3 = _0x9c.A
     end)
 
-    local hit = new("TextButton", {
+    local _0x143 = _0x51(_d("8cDd0efQ0dHKyw=="), {
         Position = UDim2.fromOffset(0, 28),
         Size = UDim2.new(1, 0, 0, 28),
         BackgroundTransparency = 1,
-        Text = "",
-        Parent = row,
+        _0x4a = _d(""),
+        Parent = _0x133,
     })
 
-    local function fmt(v)
-        if step < 0.1 then
-            return string.format("%.2f", v)
-        elseif step < 1 then
-            return string.format("%.1f", v)
+    local function _0x144(_0x56)
+        if _0x13e < 0.1 then
+            return string.format(_d("gIuXww=="), _0x56)
+        elseif _0x13e < 1 then
+            return string.format(_d("gIuUww=="), _0x56)
         end
-        return tostring(math.floor(v + 0.5))
+        return _0x11(math.floor(_0x56 + 0.5))
     end
 
-    local function visual(v)
-        local rel = math.clamp((v - min) / (max - min), 0, 1)
-        fill.Size = UDim2.fromScale(rel, 1)
-        knob.Position = UDim2.fromScale(rel, 0.5)
-        valueBox.Text = fmt(v)
+    local function _0x145(_0x56)
+        local _0xd0 = math.clamp((_0x56 - _0x2d) / (_0x13d - _0x2d), 0, 1)
+        _0x141.Size = UDim2.fromScale(_0xd0, 1)
+        _0x139.Position = UDim2.fromScale(_0xd0, 0.5)
+        _0x13f.Text = _0x144(_0x56)
     end
 
-    -- isReset = true: значение возвращается к стандартному (extra вызываем,
-    -- только если пользователь реально менял ползунок)
-    local function apply(v, isReset)
-        if not isReset then
-            v = math.floor(v / step + 0.5) * step
+    
+    
+    local function _0x146(_0x56, _0x147)
+        if not _0x147 then
+            _0x56 = math.floor(_0x56 / _0x13e + 0.5) * _0x13e
         end
-        v = math.clamp(v, min, max)
-        State[key] = v
-        visual(v)
-        if isReset then
-            if Modified[key] then
-                Modified[key] = nil
-                if extra then
-                    extra(v)
+        _0x56 = math.clamp(_0x56, _0x2d, _0x13d)
+        _0x86[_0x20] = _0x56
+        _0x145(_0x56)
+        if _0x147 then
+            if _0x97[_0x20] then
+                _0x97[_0x20] = nil
+                if _0x130 then
+                    _0x130(_0x56)
                 end
             end
         else
-            Modified[key] = true
-            if extra then
-                extra(v)
+            _0x97[_0x20] = true
+            if _0x130 then
+                _0x130(_0x56)
             end
         end
     end
-    SliderSetters[key] = apply
+    _0x96[_0x20] = _0x146
 
-    local scroller = parent:FindFirstAncestorOfClass("ScrollingFrame")
+    local _0x148 = _0x12c:FindFirstAncestorOfClass(_d("9sbXysnJzMvC49fEyMA="))
 
-    local function setFromX(x)
-        local rel = math.clamp((x - bar.AbsolutePosition.X) / bar.AbsoluteSize.X, 0, 1)
-        apply(min + (max - min) * rel)
+    local function _0x149(_0x14a)
+        local _0xd0 = math.clamp((_0x14a - bar.AbsolutePosition.X) / bar.AbsoluteSize.X, 0, 1)
+        _0x146(_0x2d + (_0x13d - _0x2d) * _0xd0)
     end
 
-    hit.InputBegan:Connect(function(input)
-        if isPress(input) then
-            if scroller then
-                scroller.ScrollingEnabled = false
+    _0x143.InputBegan:Connect(function(_0x3b)
+        if _0x6c(_0x3b) then
+            if _0x148 then
+                _0x148.ScrollingEnabled = false
             end
-            tween(knob, { Size = UDim2.fromOffset(20, 20) }, 0.12)
-            setFromX(input.Position.X)
-            Drag.move = function(i)
-                setFromX(i.Position.X)
+            _0x63(_0x139, { Size = UDim2.fromOffset(20, 20) }, 0.12)
+            _0x149(_0x3b.Position.X)
+            _0x99.move = function(_0xff)
+                _0x149(_0xff.Position.X)
             end
-            Drag.finish = function()
-                if scroller then
-                    scroller.ScrollingEnabled = true
+            _0x99.finish = function()
+                if _0x148 then
+                    _0x148.ScrollingEnabled = true
                 end
-                tween(knob, { Size = UDim2.fromOffset(16, 16) }, 0.12)
+                _0x63(_0x139, { Size = UDim2.fromOffset(16, 16) }, 0.12)
             end
         end
     end)
 
-    valueBox.FocusLost:Connect(function()
-        local n = tonumber(valueBox.Text)
-        if n then
-            apply(n)
+    _0x13f.FocusLost:Connect(function()
+        local _0x77 = _0x1d(_0x13f.Text)
+        if _0x77 then
+            _0x146(_0x77)
         else
-            visual(State[key])
+            _0x145(_0x86[_0x20])
         end
     end)
 
-    visual(State[key])
-    return row
+    _0x145(_0x86[_0x20])
+    return _0x133
 end
 
-local function buttonCore(parent, text, callback, style, size, order)
-    style = style or "ghost"
-    local baseColor = C.Item
-    local hoverColor = C.ItemHover
-    if style == "danger" then
-        baseColor = Color3.fromRGB(66, 28, 40)
-        hoverColor = Color3.fromRGB(104, 38, 56)
-    elseif style == "primary" then
-        baseColor = C.White
+local function _0x14b(_0x12c, text, _0x14c, _0x64, _0x100, _0x14d)
+    _0x64 = _0x64 or _d("ws3K1tE=")
+    local _0x14e = _0x46.Item
+    local _0x14f = _0x46.ItemHover
+    if _0x64 == _d("wcTLwsDX") then
+        _0x14e = Color3.fromRGB(66, 28, 40)
+        _0x14f = Color3.fromRGB(104, 38, 56)
+    elseif _0x64 == _d("1dfMyMTX3A==") then
+        _0x14e = _0x46.White
     end
 
-    local btn = new("TextButton", {
-        Size = size or UDim2.new(1, 0, 0, 38),
-        BackgroundColor3 = baseColor,
-        BackgroundTransparency = style == "primary" and 0 or 0.3,
-        Text = text,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamBold,
-        TextSize = 12,
-        AutoButtonColor = false,
-        LayoutOrder = order or nextOrder(),
-        Parent = parent,
-    }, { corner(9) })
+    local btn = _0x51(_d("8cDd0efQ0dHKyw=="), {
+        Size = _0x100 or UDim2.new(1, 0, 0, 38),
+        BackgroundColor3 = _0x14e,
+        BackgroundTransparency = _0x64 == _d("1dfMyMTX3A==") and 0 or 0.3,
+        _0x4a = text,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 12,
+        _0xfa = false,
+        _0xc0 = _0x14d or _0x68(),
+        Parent = _0x12c,
+    }, { _0x58(9) })
 
-    if style == "primary" then
-        local g = new("UIGradient", { Parent = btn })
-        bindTheme(function()
-            g.Color = themeSeq()
+    if _0x64 == _d("1dfMyMTX3A==") then
+        local _0x150 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Parent = btn })
+        _0x9e(function()
+            _0x150.Color = _0xa1()
         end)
     end
 
     btn.MouseEnter:Connect(function()
-        if style == "primary" then
-            tween(btn, { BackgroundTransparency = 0.15 })
+        if _0x64 == _d("1dfMyMTX3A==") then
+            _0x63(btn, { BackgroundTransparency = 0.15 })
         else
-            tween(btn, { BackgroundColor3 = hoverColor, BackgroundTransparency = 0.1 })
+            _0x63(btn, { BackgroundColor3 = _0x14f, BackgroundTransparency = 0.1 })
         end
     end)
     btn.MouseLeave:Connect(function()
-        if style == "primary" then
-            tween(btn, { BackgroundTransparency = 0 })
+        if _0x64 == _d("1dfMyMTX3A==") then
+            _0x63(btn, { BackgroundTransparency = 0 })
         else
-            tween(btn, { BackgroundColor3 = baseColor, BackgroundTransparency = 0.3 })
+            _0x63(btn, { BackgroundColor3 = _0x14e, BackgroundTransparency = 0.3 })
         end
     end)
-    btn.Activated:Connect(callback)
+    btn.Activated:Connect(_0x14c)
     return btn
 end
 
-local function makeButton(parent, text, callback, style)
-    return buttonCore(parent, text, callback, style)
+local function _0x151(_0x12c, text, _0x14c, _0x64)
+    return _0x14b(_0x12c, text, _0x14c, _0x64)
 end
 
--- несколько кнопок в один ряд: defs = { {"Текст", функция, "стиль"}, ... }
-local function makeButtonRow(parent, defs)
-    local row = new("Frame", {
+
+local function _0x152(_0x12c, _0x153)
+    local _0x133 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 38),
         BackgroundTransparency = 1,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
     }, {
-        new("UIListLayout", {
+        _0x51(_d("8OzpzNbR6cTcytDR"), {
             FillDirection = Enum.FillDirection.Horizontal,
             Padding = UDim.new(0, 6),
             SortOrder = Enum.SortOrder.LayoutOrder,
         }),
     })
-    local n = #defs
-    for i, d in defs do
-        buttonCore(row, d[1], d[2], d[3], UDim2.new(1 / n, -(6 * (n - 1)) / n, 1, 0), i)
+    local _0x77 = #_0x153
+    for _0xff, _0x21 in _0x153 do
+        _0x14b(_0x133, _0x21[1], _0x21[2], _0x21[3], UDim2.new(1 / _0x77, -(6 * (_0x77 - 1)) / _0x77, 1, 0), _0xff)
     end
-    return row
+    return _0x133
 end
 
--- маленькая кнопка внутри строки списка (прижата к правому краю)
-local function pillButton(parent, text, rightOffset, width, style, callback)
-    local b = new("TextButton", {
+
+local function _0x154(_0x12c, text, _0x155, _0x156, _0x64, _0x14c)
+    local _0x60 = _0x51(_d("8cDd0efQ0dHKyw=="), {
         AnchorPoint = Vector2.new(1, 0.5),
-        Position = UDim2.new(1, -rightOffset, 0.5, 0),
-        Size = UDim2.fromOffset(width, 28),
-        BackgroundColor3 = style == "primary" and C.White or C.Card,
-        Text = text,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamBold,
-        TextSize = 11,
-        AutoButtonColor = false,
-        Parent = parent,
-    }, { corner(8) })
-    if style == "primary" then
-        new("UIGradient", { Color = themeSeq(), Parent = b })
+        Position = UDim2.new(1, -_0x155, 0.5, 0),
+        Size = UDim2.fromOffset(_0x156, 28),
+        BackgroundColor3 = _0x64 == _d("1dfMyMTX3A==") and _0x46.White or _0x46.Card,
+        _0x4a = text,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 11,
+        _0xfa = false,
+        Parent = _0x12c,
+    }, { _0x58(8) })
+    if _0x64 == _d("1dfMyMTX3A==") then
+        _0x51(_d("8Ozi18TBzMDL0Q=="), { Color = _0xa1(), Parent = _0x60 })
     end
-    b.Activated:Connect(callback)
-    return b
+    _0x60.Activated:Connect(_0x14c)
+    return _0x60
 end
 
--- поле ввода + кнопка. opts.keep - не очищать поле, opts.refocus - вернуть фокус
-local function makeInput(parent, placeholder, buttonText, onSubmit, opts)
-    opts = opts or {}
-    local row = new("Frame", {
+
+local function _0x157(_0x12c, _0x158, _0x159, _0x15a, _0x12f)
+    _0x12f = _0x12f or {}
+    local _0x133 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 38),
         BackgroundTransparency = 1,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
     })
-    local btnW = 92
-    local box = new("TextBox", {
-        Size = UDim2.new(1, -(btnW + 6), 1, 0),
-        BackgroundColor3 = C.Item,
+    local _0x15b = 92
+    local _0x15c = _0x51(_d("8cDd0efK3Q=="), {
+        Size = UDim2.new(1, -(_0x15b + 6), 1, 0),
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 0.3,
-        Text = "",
-        PlaceholderText = placeholder,
-        PlaceholderColor3 = C.Sub,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        ClearTextOnFocus = false,
-        Parent = row,
-    }, { corner(9), padding(12, 0) })
-    local btn = new("TextButton", {
+        _0x4a = _d(""),
+        _0x15d = _0x158,
+        _0x15e = _0x46.Sub,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0x140 = false,
+        Parent = _0x133,
+    }, { _0x58(9), _0x5e(12, 0) })
+    local btn = _0x51(_d("8cDd0efQ0dHKyw=="), {
         AnchorPoint = Vector2.new(1, 0),
         Position = UDim2.fromScale(1, 0),
-        Size = UDim2.new(0, btnW, 1, 0),
-        BackgroundColor3 = C.White,
-        Text = buttonText,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamBold,
-        TextSize = 12,
-        AutoButtonColor = false,
-        Parent = row,
-    }, { corner(9) })
-    local g = new("UIGradient", { Parent = btn })
-    bindTheme(function()
-        g.Color = themeSeq()
+        Size = UDim2.new(0, _0x15b, 1, 0),
+        BackgroundColor3 = _0x46.White,
+        _0x4a = _0x159,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 12,
+        _0xfa = false,
+        Parent = _0x133,
+    }, { _0x58(9) })
+    local _0x150 = _0x51(_d("8Ozi18TBzMDL0Q=="), { Parent = btn })
+    _0x9e(function()
+        _0x150.Color = _0xa1()
     end)
 
-    local function submit()
-        local text = box.Text
-        if not opts.keep then
-            box.Text = ""
+    local function _0x15f()
+        local text = _0x15c.Text
+        if not _0x12f.keep then
+            _0x15c.Text = _d("")
         end
-        onSubmit(text)
+        _0x15a(text)
     end
-    btn.Activated:Connect(submit)
-    box.FocusLost:Connect(function(enterPressed)
-        if enterPressed then
-            submit()
-            if opts.refocus then
-                box:CaptureFocus()
+    btn.Activated:Connect(_0x15f)
+    _0x15c.FocusLost:Connect(function(_0x43)
+        if _0x43 then
+            _0x15f()
+            if _0x12f.refocus then
+                _0x15c:CaptureFocus()
             end
         end
     end)
-    return box
+    return _0x15c
 end
 
--- строка «подпись + текст, который можно выделить и скопировать»
-local function makeSelectable(parent, label, getText)
-    local row = new("Frame", {
+
+local function _0x160(_0x12c, _0x124, _0x161)
+    local _0x133 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 54),
-        BackgroundColor3 = C.Item,
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 0.3,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
-    }, { corner(9) })
-    new("TextLabel", {
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
+    }, { _0x58(9) })
+    _0x51(_d("8cDd0enEx8DJ"), {
         Position = UDim2.fromOffset(12, 6),
         Size = UDim2.new(1, -24, 0, 14),
         BackgroundTransparency = 1,
-        Text = label,
-        TextColor3 = C.Sub,
-        Font = Enum.Font.Gotham,
-        TextSize = 11,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        Parent = row,
+        _0x4a = _0x124,
+        TextColor3 = _0x46.Sub,
+        _0xb5 = Enum.Font.Gotham,
+        _0xb6 = 11,
+        _0xb7 = Enum.TextXAlignment.Left,
+        Parent = _0x133,
     })
-    local box = new("TextBox", {
+    local _0x15c = _0x51(_d("8cDd0efK3Q=="), {
         Position = UDim2.fromOffset(12, 24),
         Size = UDim2.new(1, -96, 0, 24),
-        BackgroundColor3 = C.Card,
-        Text = getText(),
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 12,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        ClearTextOnFocus = false,
-        ClipsDescendants = true,
-        Parent = row,
-    }, { corner(6), padding(8, 0) })
-    local btn = new("TextButton", {
+        BackgroundColor3 = _0x46.Card,
+        _0x4a = _0x161(),
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 12,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0x140 = false,
+        _0xbf = true,
+        Parent = _0x133,
+    }, { _0x58(6), _0x5e(8, 0) })
+    local btn = _0x51(_d("8cDd0efQ0dHKyw=="), {
         AnchorPoint = Vector2.new(1, 0),
         Position = UDim2.new(1, -10, 0, 22),
         Size = UDim2.fromOffset(64, 28),
-        BackgroundColor3 = C.Card,
-        Text = "COPY",
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamBold,
-        TextSize = 11,
-        AutoButtonColor = false,
-        Parent = row,
-    }, { corner(8) })
-    local function refresh()
-        box.Text = getText()
+        BackgroundColor3 = _0x46.Card,
+        _0x4a = _d("5ur1/A=="),
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 11,
+        _0xfa = false,
+        Parent = _0x133,
+    }, { _0x58(8) })
+    local function _0x162()
+        _0x15c.Text = _0x161()
     end
     btn.Activated:Connect(function()
-        refresh()
-        box:CaptureFocus()
-        box.CursorPosition = #box.Text + 1
-        box.SelectionStart = 1
-        notify("Текст выделен - нажми Ctrl+C", "info")
+        _0x162()
+        _0x15c:CaptureFocus()
+        _0x15c.CursorPosition = #_0x15c.Text + 1
+        _0x15c.SelectionStart = 1
+        _0xba(_d("dQd1EHUfdCR0J4V1F3QudRF1EHUedRB1GIWIhXUYdRV1E3UZdR2F5tHXyY7m"), _d("zMvDyg=="))
     end)
-    return box, refresh
+    return _0x15c, _0x162
 end
 
--- строка «название - значение» (значение обновляется через возвращённый label)
-local function makeInfoRow(parent, label)
-    local row = new("Frame", {
+
+local function _0x163(_0x12c, _0x124)
+    local _0x133 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 26),
         BackgroundTransparency = 1,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
     })
-    new("TextLabel", {
+    _0x51(_d("8cDd0enEx8DJ"), {
         Size = UDim2.new(0.45, 0, 1, 0),
         BackgroundTransparency = 1,
-        Text = label,
-        TextColor3 = C.Sub,
-        Font = Enum.Font.Gotham,
-        TextSize = 12,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        Parent = row,
+        _0x4a = _0x124,
+        TextColor3 = _0x46.Sub,
+        _0xb5 = Enum.Font.Gotham,
+        _0xb6 = 12,
+        _0xb7 = Enum.TextXAlignment.Left,
+        Parent = _0x133,
     })
-    return new("TextLabel", {
+    return _0x51(_d("8cDd0enEx8DJ"), {
         AnchorPoint = Vector2.new(1, 0),
         Position = UDim2.fromScale(1, 0),
         Size = UDim2.new(0.55, 0, 1, 0),
         BackgroundTransparency = 1,
-        Text = "-",
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 12,
-        TextXAlignment = Enum.TextXAlignment.Right,
-        TextTruncate = Enum.TextTruncate.AtEnd,
-        Parent = row,
+        _0x4a = _d("iA=="),
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 12,
+        _0xb7 = Enum.TextXAlignment.Right,
+        _0xc1 = Enum.TextTruncate.AtEnd,
+        Parent = _0x133,
     })
 end
 
--- смена горячей клавиши: нажми на строку, потом на нужную клавишу
-local function makeKeybind(parent, label, keyName)
-    local row = new("TextButton", {
+
+local function _0x164(_0x12c, _0x124, _0x165)
+    local _0x133 = _0x51(_d("8cDd0efQ0dHKyw=="), {
         Size = UDim2.new(1, 0, 0, 38),
-        BackgroundColor3 = C.Item,
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 0.3,
-        Text = "",
-        AutoButtonColor = false,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
-    }, { corner(9) })
-    new("TextLabel", {
+        _0x4a = _d(""),
+        _0xfa = false,
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
+    }, { _0x58(9) })
+    _0x51(_d("8cDd0enEx8DJ"), {
         Position = UDim2.fromOffset(12, 0),
         Size = UDim2.new(1, -90, 1, 0),
         BackgroundTransparency = 1,
-        Text = label,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        Parent = row,
+        _0x4a = _0x124,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
+        Parent = _0x133,
     })
-    local chip = new("Frame", {
+    local _0x134 = _0x51(_d("49fEyMA="), {
         AnchorPoint = Vector2.new(1, 0.5),
         Position = UDim2.new(1, -10, 0.5, 0),
         Size = UDim2.fromOffset(0, 24),
-        AutomaticSize = Enum.AutomaticSize.X,
-        BackgroundColor3 = C.Card,
-        Parent = row,
-    }, { corner(6), stroke(C.White, 0.9, 1), padding(10, 0) })
-    local chipLabel = new("TextLabel", {
+        _0xb3 = Enum.AutomaticSize.X,
+        BackgroundColor3 = _0x46.Card,
+        Parent = _0x133,
+    }, { _0x58(6), _0x5a(_0x46.White, 0.9, 1), _0x5e(10, 0) })
+    local _0x135 = _0x51(_d("8cDd0enEx8DJ"), {
         Size = UDim2.fromOffset(0, 24),
-        AutomaticSize = Enum.AutomaticSize.X,
+        _0xb3 = Enum.AutomaticSize.X,
         BackgroundTransparency = 1,
-        Text = keyLabel(CONFIG.Keys[keyName]),
-        TextColor3 = C.Sub,
-        Font = Enum.Font.GothamBold,
-        TextSize = 11,
-        Parent = chip,
+        _0x4a = _0x7f(_0xc.Keys[_0x165]),
+        TextColor3 = _0x46.Sub,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 11,
+        Parent = _0x134,
     })
-    registerChip(keyName, chipLabel)
+    _0x82(_0x165, _0x135)
 
-    row.Activated:Connect(function()
-        refreshChips()
-        Keybinding.waiting = { name = keyName }
-        chipLabel.Text = "..."
-        notify("Нажми клавишу (Esc - отмена)", "info")
+    _0x133.Activated:Connect(function()
+        _0x84()
+        _0x9a.waiting = { name = _0x165 }
+        _0x135.Text = _d("i4uL")
+        _0xba(_d("dTh1FXUTdRl1HYV1H3UedRV1F3UddC10JoWN4NbGhYiFdRt0J3UZdRB1GHUVjA=="), _d("zMvDyg=="))
     end)
-    row.MouseEnter:Connect(function()
-        tween(row, { BackgroundColor3 = C.ItemHover })
+    _0x133.MouseEnter:Connect(function()
+        _0x63(_0x133, { BackgroundColor3 = _0x46.ItemHover })
     end)
-    row.MouseLeave:Connect(function()
-        tween(row, { BackgroundColor3 = C.Item })
+    _0x133.MouseLeave:Connect(function()
+        _0x63(_0x133, { BackgroundColor3 = _0x46.Item })
     end)
 end
 
-local function makeThemePicker(parent)
-    local row = new("Frame", {
+local function _0x166(_0x12c)
+    local _0x133 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 64),
-        BackgroundColor3 = C.Item,
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 0.3,
-        LayoutOrder = nextOrder(),
-        Parent = parent,
-    }, { corner(9) })
+        _0xc0 = _0x68(),
+        Parent = _0x12c,
+    }, { _0x58(9) })
 
-    new("TextLabel", {
+    _0x51(_d("8cDd0enEx8DJ"), {
         Position = UDim2.fromOffset(12, 7),
         Size = UDim2.new(1, -24, 0, 18),
         BackgroundTransparency = 1,
-        Text = "Цветовая тема",
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        Parent = row,
+        _0x4a = _d("dQN1F3UQdCd1G3UXdRV0KoV0J3UQdRl1FQ=="),
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
+        Parent = _0x133,
     })
 
-    local holder = new("Frame", {
+    local _0x167 = _0x51(_d("49fEyMA="), {
         Position = UDim2.fromOffset(12, 30),
         Size = UDim2.new(1, -24, 0, 28),
         BackgroundTransparency = 1,
-        Parent = row,
+        Parent = _0x133,
     }, {
-        new("UIListLayout", {
+        _0x51(_d("8OzpzNbR6cTcytDR"), {
             FillDirection = Enum.FillDirection.Horizontal,
             Padding = UDim.new(0, 10),
             SortOrder = Enum.SortOrder.LayoutOrder,
         }),
     })
 
-    local strokes = {}
-    for i, t in Themes do
-        local swatch = new("TextButton", {
+    local _0x168 = {}
+    for _0xff, _0x14 in _0x9b do
+        local _0x169 = _0x51(_d("8cDd0efQ0dHKyw=="), {
             Size = UDim2.fromOffset(26, 26),
-            BackgroundColor3 = C.White,
-            Text = "",
-            AutoButtonColor = false,
-            LayoutOrder = i,
-            Parent = holder,
+            BackgroundColor3 = _0x46.White,
+            _0x4a = _d(""),
+            _0xfa = false,
+            _0xc0 = _0xff,
+            Parent = _0x167,
         }, {
-            corner(13),
-            new("UIGradient", { Rotation = 45, Color = ColorSequence.new(t.A, t.B) }),
+            _0x58(13),
+            _0x51(_d("8Ozi18TBzMDL0Q=="), { Rotation = 45, Color = ColorSequence.new(_0x14.A, _0x14.B) }),
         })
-        strokes[i] = new("UIStroke", {
-            Color = C.White,
+        _0x168[_0xff] = _0x51(_d("8Oz20dfKzsA="), {
+            Color = _0x46.White,
             Thickness = 2,
-            Transparency = i == 1 and 0 or 1,
-            Parent = swatch,
+            Transparency = _0xff == 1 and 0 or 1,
+            Parent = _0x169,
         })
-        swatch.Activated:Connect(function()
-            setTheme(t)
-            for j, st in strokes do
-                st.Transparency = j == i and 0 or 1
+        _0x169.Activated:Connect(function()
+            _0xa0(_0x14)
+            for _0x16a, _0xb1 in _0x168 do
+                _0xb1.Transparency = _0x16a == _0xff and 0 or 1
             end
-            notify("Тема: " .. t.name, "info")
+            _0xba(_d("dQd1EHUZdRWfhQ==") .. _0x14.name, _d("zMvDyg=="))
         end)
     end
 end
 
-----------------------------------------------------------------------
--- UI: КНОПКИ ВВЕРХ/ВНИЗ ДЛЯ ТЕЛЕФОНА
-----------------------------------------------------------------------
-flyPad = new("Frame", {
+
+
+
+_0xc9 = _0x51(_d("49fEyMA="), {
     AnchorPoint = Vector2.new(1, 0.5),
     Position = UDim2.new(1, -16, 0.5, 0),
     Size = UDim2.fromOffset(76, 130),
     BackgroundTransparency = 1,
-    Visible = false,
-    ZIndex = 4,
-    Parent = gui,
+    _0xac = false,
+    _0xa6 = 4,
+    Parent = _0x35,
 }, {
-    new("UIListLayout", {
+    _0x51(_d("8OzpzNbR6cTcytDR"), {
         Padding = UDim.new(0, 10),
         HorizontalAlignment = Enum.HorizontalAlignment.Center,
         VerticalAlignment = Enum.VerticalAlignment.Center,
     }),
 })
 
-local function padButton(text, setHeld)
-    local b = new("TextButton", {
+local function _0x16b(text, _0x16c)
+    local _0x60 = _0x51(_d("8cDd0efQ0dHKyw=="), {
         Size = UDim2.fromOffset(72, 54),
-        BackgroundColor3 = C.Card,
+        BackgroundColor3 = _0x46.Card,
         BackgroundTransparency = 0.15,
-        Text = text,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamBold,
-        TextSize = 13,
-        AutoButtonColor = false,
-        ZIndex = 4,
-        Parent = flyPad,
-    }, { corner(14), stroke(C.White, 0.85, 1) })
-    b.InputBegan:Connect(function(input)
-        if isPress(input) then
-            setHeld(true)
-            local conn
-            conn = input.Changed:Connect(function()
-                if input.UserInputState == Enum.UserInputState.End then
-                    setHeld(false)
-                    conn:Disconnect()
+        _0x4a = text,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 13,
+        _0xfa = false,
+        _0xa6 = 4,
+        Parent = _0xc9,
+    }, { _0x58(14), _0x5a(_0x46.White, 0.85, 1) })
+    _0x60.InputBegan:Connect(function(_0x3b)
+        if _0x6c(_0x3b) then
+            _0x16c(true)
+            local _0x16d
+            _0x16d = _0x3b.Changed:Connect(function()
+                if _0x3b.UserInputState == Enum.UserInputState.End then
+                    _0x16c(false)
+                    _0x16d:Disconnect()
                 end
             end)
         end
     end)
 end
-padButton("ВВЕРХ", function(v)
-    Fly.up = v
+_0x16b(_d("dTd1N3UwdQV1AA=="), function(_0x56)
+    Fly.up = _0x56
 end)
-padButton("ВНИЗ", function(v)
-    Fly.down = v
+_0x16b(_d("dTd1OHU9dTI="), function(_0x56)
+    Fly.down = _0x56
 end)
 
-----------------------------------------------------------------------
--- ВКЛАДКИ (порядок в боковой панели)
-----------------------------------------------------------------------
-makeTab("move", "🏃", "Движение")
-makeTab("tp", "📍", "Телепорт")
-makeTab("players", "👥", "Игроки")
-makeTab("visual", "👁", "Визуал")
-makeTab("interface", "🎨", "Интерфейс")
-makeTab("combat", "🛡", "Выживание")
-makeTab("aimtest", "◎", "Aim Test")
-makeTab("tools", "🛠", "Инструменты")
-makeTab("console", "⌨", "Консоль")
-makeTab("settings", "⚙", "Настройки")
 
-----------------------------------------------------------------------
--- СБРОС ВСЕХ НАСТРОЕК
-----------------------------------------------------------------------
-local function resetAll()
-    local toggles = {
-        "Fly", "Noclip", "Freeze", "Freecam", "CustomMove", "InfJump", "ClickTP",
-        "ESP", "Tracers", "Fullbright", "NoFog", "Crosshair", "HUD", "Inspector", "AntiAFK", "AimCircle",
-        "AutoUseHealing", "AutoEquipBest",
+
+
+_0x123(_d("yMrTwA=="), _d("VToqJg=="), _d("dTF1F3UddRN1EHUYdR11EA=="))
+_0x123(_d("0dU="), _d("VTo2KA=="), _d("dQd1EHUedRB1GnUbdCV0Jw=="))
+_0x123(_d("1cnE3MDX1g=="), _d("VTo0AA=="), _d("dT11FnQldRt1H3Ud"))
+_0x123(_d("08zW0MTJ"), _d("VTo0JA=="), _d("dTd1HXUSdCZ1FXUe"))
+_0x123(_d("zMvRwNfDxMbA"), _d("VTorDQ=="), _d("dT11GHQndRB0JXQhdRB1HHQk"))
+_0x123(_d("xsrIx8TR"), _d("VTo+BA=="), _d("dTd0LnUTdR11F3UVdRh1HXUQ"))
+_0x123(_d("xMzI0cDW0Q=="), _d("RzIr"), _d("5MzIhfHA1tE="))
+_0x123(_d("0crKydY="), _d("VTo+BQ=="), _d("dT11GHQkdCd0JXQmdRl1EHUYdCd0Lg=="))
+_0x123(_d("xsrL1srJwA=="), _d("RykN"), _d("dT91G3UYdCR1G3UedCk="))
+_0x123(_d("1sDR0czLwtY="), _d("Rz88"), _d("dTh1FXQkdCd0JXUbdRx1H3Ud"))
+
+
+
+
+local function _0x16e()
+    local _0x16f = {
+        _d("48nc"), _d("68rGyczV"), _d("49fAwN/A"), _d("49fAwMbEyA=="), _d("5tDW0crI6MrTwA=="), _d("7MvD79DI1Q=="), _d("5snMxs7x9Q=="),
+        _d("4Pb1"), _d("8dfExsDX1g=="), _d("49DJycfXzMLN0Q=="), _d("68rjysI="), _d("5tfK1tbNxMzX"), _d("7fDh"), _d("7MvW1cDG0crX"), _d("5MvRzOTj7g=="), _d("5MzI5szXxsnA"),
+        _d("5NDRyvDWwO3AxMnMy8I="), _d("5NDRyuDU0MzV58DW0Q=="),
     }
-    for _, key in toggles do
-        if State[key] and Setters[key] then
-            Setters[key](false, true)
+    for _0x57, _0x20 in _0x16f do
+        if _0x86[_0x20] and _0x95[_0x20] then
+            _0x95[_0x20](false, true)
         end
     end
-    if State.ESPNames ~= Defaults.ESPNames and Setters.ESPNames then
-        Setters.ESPNames(Defaults.ESPNames, true)
+    if _0x86.ESPNames ~= _0x94.ESPNames and _0x95.ESPNames then
+        _0x95.ESPNames(_0x94.ESPNames, true)
     end
-    local sliders = {
-        "FlySpeed", "WalkSpeed", "JumpPower", "Gravity", "FOV", "TimeOfDay",
-        "ESPDistance", "FreecamSpeed", "CamMaxZoom",
+    local _0x170 = {
+        _d("48nc9tXAwME="), _d("8sTJzvbVwMDB"), _d("79DI1fXK0sDX"), _d("4tfE08zR3A=="), _d("4+rz"), _d("8czIwOrD4cTc"),
+        _d("4Pb14czW0cTLxsA="), _d("49fAwMbEyPbVwMDB"), _d("5sTI6MTd/8rKyA=="),
     }
-    for _, key in sliders do
-        local setter = SliderSetters[key]
-        if setter then
-            setter(Defaults[key], true)
+    for _0x57, _0x20 in _0x170 do
+        local _0x171 = _0x96[_0x20]
+        if _0x171 then
+            _0x171(_0x94[_0x20], true)
         end
     end
-    notify("Все настройки сброшены", "info")
+    _0xba(_d("dTd0JHUQhXUYdRV0JHQndCV1G3UcdR91HYV0JHUUdCV1G3QtdRB1GHQu"), _d("zMvDyg=="))
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: ДВИЖЕНИЕ
-----------------------------------------------------------------------
-do
-    local page = makePage("move")
 
-    local flyCard = makeCard(page, "ПОЛЁТ И КОЛЛИЗИИ")
-    makeToggle(flyCard, "Полёт", "Fly", { desc = "WASD / стик + Space, Ctrl", bind = "Fly" }, function(v)
-        if v then
+
+
+do
+    local _0x11f = _0x11e(_d("yMrTwA=="))
+
+    local _0x172 = _0x129(_0x11f, _d("dTp1O3U+dSR1B4V1PYV1P3U7dT51PnU9dTJ1PXU9"))
+    _0x12e(_0x172, _d("dTp1G3UedDR0Jw=="), _d("48nc"), { desc = _d("8uT24YWKhXQkdCd1HXUfhY6F9tXExsCJhebR18k="), bind = _d("48nc") }, function(_0x56)
+        if _0x56 then
             Fly.start()
         else
             Fly.stop()
         end
-        updateFlyPad()
+        _0xd3()
     end)
-    makeSlider(flyCard, "Скорость полёта", "FlySpeed", 10, 300)
-    makeToggle(flyCard, "Ноклип", "Noclip", { desc = "Проходить сквозь стены", bind = "Noclip" }, function(v)
-        if not v then
+    _0x13c(_0x172, _d("dQR1H3UbdCV1G3QkdCd0KYV1GnUbdR50NHQndRU="), _d("48nc9tXAwME="), 10, 300)
+    _0x12e(_0x172, _d("dTh1G3UfdR51HXUa"), _d("68rGyczV"), { desc = _d("dTp0JXUbdCB1G3URdR10J3QphXQkdR91F3UbdRJ0KYV0JHQndRB1GHQu"), bind = _d("68rGyczV") }, function(_0x56)
+        if not _0x56 then
             Noclip.restore()
         end
     end)
-    makeToggle(flyCard, "Заморозить персонажа", "Freeze", { desc = "Закрепить на месте (Anchored)" }, function()
-        applyAnchor()
+    _0x12e(_0x172, _d("dTJ1FXUZdRt0JXUbdRJ1HXQndCmFdRp1EHQldCR1G3UYdRV1E3UV"), _d("49fAwN/A"), { desc = _d("dTJ1FXUfdCV1EHUadR10J3QphXUYdRWFdRl1EHQkdCd1EIWN5MvGzcrXwMGM") }, function()
+        _0xd4()
     end)
 
-    local charCard = makeCard(page, "ПЕРСОНАЖ")
-    makeToggle(charCard, "Своя скорость и прыжок", "CustomMove", { desc = "Использовать ползунки ниже" }, Misc.setCustomMove)
-    makeSlider(charCard, "Скорость бега", "WalkSpeed", 8, 250)
-    makeSlider(charCard, "Сила прыжка", "JumpPower", 20, 400)
-    local function preset(speed)
+    local _0x173 = _0x129(_0x11f, _d("dTp1MHUFdQR1O3U4dTV1Mw=="))
+    _0x12e(_0x173, _d("dQR1F3UbdCqFdCR1H3UbdCV1G3QkdCd0KYV1HYV1GnQldC51E3UbdR8="), _d("5tDW0crI6MrTwA=="), { desc = _d("dT10JHUadRt1HnQpdRJ1G3UXdRV0J3QphXUadRt1HnUSdCZ1GHUfdR2FdRh1HXUTdRA=") }, _0xc8.setCustomMove)
+    _0x13c(_0x173, _d("dQR1H3UbdCV1G3QkdCd0KYV1FHUQdRZ1FQ=="), _d("8sTJzvbVwMDB"), 8, 250)
+    _0x13c(_0x173, _d("dQR1HXUedRWFdRp0JXQudRN1H3UV"), _d("79DI1fXK0sDX"), 20, 400)
+    local function _0x174(_0x175)
         return function()
-            SliderSetters.WalkSpeed(speed)
-            if not State.CustomMove then
-                Setters.CustomMove(true, true)
+            _0x96.WalkSpeed(_0x175)
+            if not _0x86.CustomMove then
+                _0x95.CustomMove(true, true)
             end
-            notify("Скорость: " .. speed, "info")
+            _0xba(_d("dQR1H3UbdCV1G3QkdCd0KZ+F") .. _0x175, _d("zMvDyg=="))
         end
     end
-    makeButtonRow(charCard, {
-        { "16", preset(16) },
-        { "50", preset(50) },
-        { "100", preset(100) },
-        { "200", preset(200) },
+    _0x152(_0x173, {
+        { _d("lJM="), _0x174(16) },
+        { _d("kJU="), _0x174(50) },
+        { _d("lJWV"), _0x174(100) },
+        { _d("l5WV"), _0x174(200) },
     })
-    makeToggle(charCard, "Бесконечный прыжок", "InfJump", { desc = "Прыгать прямо в воздухе" })
-    makeToggle(charCard, "Click TP", "ClickTP", { desc = "Ctrl + клик по земле" })
-    makeSlider(charCard, "Гравитация", "Gravity", 0, 400, function(v)
-        workspace.Gravity = v
+    _0x12e(_0x173, _d("dTR1EHQkdR91G3UYdRB0InUYdC51HIV1GnQldC51E3UbdR8="), _d("7MvD79DI1Q=="), { desc = _d("dTp0JXQudRZ1FXQndCmFdRp0JXQqdRl1G4V1F4V1F3UbdRJ1EXQmdCB1EA==") })
+    _0x12e(_0x173, _d("5snMxs6F8fU="), _d("5snMxs7x9Q=="), { desc = _d("5tHXyYWOhXUfdR51HXUfhXUadRuFdRJ1EHUZdR51EA==") })
+    _0x13c(_0x173, _d("dTZ0JXUVdRd1HXQndRV0I3UddCo="), _d("4tfE08zR3A=="), 0, 400, function(_0x56)
+        workspace.Gravity = _0x56
     end)
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: ТЕЛЕПОРТ
-----------------------------------------------------------------------
-do
-    local page = makePage("tp")
 
-    local card = makeCard(page, "ТЕЛЕПОРТ")
-    makeButtonRow(card, {
+
+
+do
+    local _0x11f = _0x11e(_d("0dU="))
+
+    local _0x12a = _0x129(_0x11f, _d("dQd1MHU+dTB1OnU7dQV1Bw=="))
+    _0x152(_0x12a, {
         {
-            "НАЗАД",
+            _d("dTh1NXUydTV1MQ=="),
             function()
-                Tele.goBack()
+                _0xc5.goBack()
             end,
         },
         {
-            "НА СПАВН",
+            _d("dTh1NYV1BHU6dTV1N3U4"),
             function()
-                Tele.toSpawn()
+                _0xc5.toSpawn()
             end,
         },
     })
-    makeInput(card, "X, Y, Z  (например 0, 50, 0)", "ТЕЛЕПОРТ", function(text)
-        local v = parseVec(text)
-        if v then
-            Tele.toPos(v)
+    _0x157(_0x12a, _d("/YmF/ImF/4WFjXUYdRV1GnQldR11GXUQdCWFlYmFkJWJhZWM"), _d("dQd1MHU+dTB1OnU7dQV1Bw=="), function(text)
+        local _0x56 = _0x75(text)
+        if _0x56 then
+            _0xc5.toPos(_0x56)
         else
-            notify("Формат: X, Y, Z", "warn")
+            _0xba(_d("dQF1G3QldRl1FXQnn4X9iYX8iYX/"), _d("0sTXyw=="))
         end
     end, { keep = true })
-    makeSelectable(card, "Моя позиция (COPY, затем Ctrl+C)", function()
-        local root = getRoot()
-        return root and fmtVec(root.Position) or "-"
+    _0x160(_0x12a, _d("dTl1G3QqhXUadRt1EnUddCN1HXQqhY3m6vX8iYV1EnUVdCd1EHUZhebR18mO5ow="), function()
+        local _0xd5 = _0x6b()
+        return _0xd5 and _0x73(_0xd5.Position) or _d("iA==")
     end)
 
-    local pointsCard = makeCard(page, "СОХРАНЁННЫЕ ТОЧКИ")
-    makeInput(pointsCard, "Название точки", "СОХРАНИТЬ", function(text)
-        Tele.save((string.match(text, "^%s*(.-)%s*$")))
+    local _0x176 = _0x129(_0x11f, _d("dQR1O3UAdQV1NXU4dSR1OHU4dQ51MIV1B3U7dQJ1P3U9"))
+    _0x157(_0x176, _d("dTh1FXUSdRd1FXUYdR11EIV0J3UbdCJ1H3Ud"), _d("dQR1O3UAdQV1NXU4dT11B3UJ"), function(text)
+        _0xc5.save((string.match(text, _d("+4DWj42LiIyA1o+B"))))
     end)
-    local pointsHolder = new("Frame", {
+    local _0x177 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 0),
-        AutomaticSize = Enum.AutomaticSize.Y,
+        _0xb3 = Enum.AutomaticSize.Y,
         BackgroundTransparency = 1,
-        LayoutOrder = nextOrder(),
-        Parent = pointsCard,
+        _0xc0 = _0x68(),
+        Parent = _0x176,
     }, {
-        new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
+        _0x51(_d("8OzpzNbR6cTcytDR"), { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
     })
 
-    Hooks.rebuildPoints = function()
-        for _, child in pointsHolder:GetChildren() do
-            if child:IsA("GuiObject") then
-                child:Destroy()
+    _0x98.rebuildPoints = function()
+        for _0x57, _0x9 in _0x177:GetChildren() do
+            if _0x9:IsA(_d("4tDM6sfPwMbR")) then
+                _0x9:Destroy()
             end
         end
-        if #Tele.points == 0 then
-            new("TextLabel", {
+        if #_0xc5.points == 0 then
+            _0x51(_d("8cDd0enEx8DJ"), {
                 Size = UDim2.new(1, 0, 0, 32),
                 BackgroundTransparency = 1,
-                Text = "Точек пока нет - сохрани текущую позицию",
-                TextColor3 = C.Sub,
-                Font = Enum.Font.Gotham,
-                TextSize = 12,
-                Parent = pointsHolder,
+                _0x4a = _d("dQd1G3QidRB1H4V1GnUbdR91FYV1GHUQdCeFiIV0JHUbdCB0JXUVdRh1HYV0J3UQdR90JnQsdCZ0K4V1GnUbdRJ1HXQjdR10Kw=="),
+                TextColor3 = _0x46.Sub,
+                _0xb5 = Enum.Font.Gotham,
+                _0xb6 = 12,
+                Parent = _0x177,
             })
             return
         end
-        for i, p in Tele.points do
-            local row = new("Frame", {
+        for _0xff, _0x15 in _0xc5.points do
+            local _0x133 = _0x51(_d("49fEyMA="), {
                 Size = UDim2.new(1, 0, 0, 46),
-                BackgroundColor3 = C.Item,
+                BackgroundColor3 = _0x46.Item,
                 BackgroundTransparency = 0.3,
-                LayoutOrder = i,
-                Parent = pointsHolder,
-            }, { corner(10) })
-            new("TextLabel", {
+                _0xc0 = _0xff,
+                Parent = _0x177,
+            }, { _0x58(10) })
+            _0x51(_d("8cDd0enEx8DJ"), {
                 Position = UDim2.fromOffset(12, 6),
                 Size = UDim2.new(1, -110, 0, 18),
                 BackgroundTransparency = 1,
-                Text = p.name,
-                TextColor3 = C.Text,
-                Font = Enum.Font.GothamBold,
-                TextSize = 13,
-                TextXAlignment = Enum.TextXAlignment.Left,
-                TextTruncate = Enum.TextTruncate.AtEnd,
-                Parent = row,
+                _0x4a = _0x15.name,
+                TextColor3 = _0x46.Text,
+                _0xb5 = Enum.Font.GothamBold,
+                _0xb6 = 13,
+                _0xb7 = Enum.TextXAlignment.Left,
+                _0xc1 = Enum.TextTruncate.AtEnd,
+                Parent = _0x133,
             })
-            new("TextLabel", {
+            _0x51(_d("8cDd0enEx8DJ"), {
                 Position = UDim2.fromOffset(12, 25),
                 Size = UDim2.new(1, -110, 0, 14),
                 BackgroundTransparency = 1,
-                Text = fmtVec(p.cf.Position),
-                TextColor3 = C.Sub,
-                Font = Enum.Font.Gotham,
-                TextSize = 11,
-                TextXAlignment = Enum.TextXAlignment.Left,
-                TextTruncate = Enum.TextTruncate.AtEnd,
-                Parent = row,
+                _0x4a = _0x73(_0x15.cf.Position),
+                TextColor3 = _0x46.Sub,
+                _0xb5 = Enum.Font.Gotham,
+                _0xb6 = 11,
+                _0xb7 = Enum.TextXAlignment.Left,
+                _0xc1 = Enum.TextTruncate.AtEnd,
+                Parent = _0x133,
             })
-            pillButton(row, "TP", 50, 40, "primary", function()
-                if Tele.go(p.cf + Vector3.new(0, 2, 0)) then
-                    notify("Телепорт: " .. p.name, "info")
+            _0x154(_0x133, _d("8fU="), 50, 40, _d("1dfMyMTX3A=="), function()
+                if _0xc5.go(_0x15.cf + Vector3.new(0, 2, 0)) then
+                    _0xba(_d("dQd1EHUedRB1GnUbdCV0J5+F") .. _0x15.name, _d("zMvDyg=="))
                 end
             end)
-            pillButton(row, "×", 8, 34, "ghost", function()
-                table.remove(Tele.points, i)
-                Hooks.rebuildPoints()
+            _0x154(_0x133, _d("ZjI="), 8, 34, _d("ws3K1tE="), function()
+                table.remove(_0xc5.points, _0xff)
+                _0x98.rebuildPoints()
             end)
         end
     end
-    Hooks.rebuildPoints()
+    _0x98.rebuildPoints()
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: ИГРОКИ
-----------------------------------------------------------------------
+
+
+
 do
-    local page = makePage("players")
-    local card, title = makeCard(page, "ИГРОКИ")
-    local playerFilter = ""
-    local PlayerRows = {}
+    local _0x11f = _0x11e(_d("1cnE3MDX1g=="))
+    local _0x12a, _0x39 = _0x129(_0x11f, _d("dT11NnUFdTt1P3U9"))
+    local _0x178 = _d("")
+    local _0x179 = {}
 
-    local search = new("TextBox", {
+    local _0x17a = _0x51(_d("8cDd0efK3Q=="), {
         Size = UDim2.new(1, 0, 0, 34),
-        BackgroundColor3 = C.Item,
+        BackgroundColor3 = _0x46.Item,
         BackgroundTransparency = 0.3,
-        Text = "",
-        PlaceholderText = "Поиск по нику...",
-        PlaceholderColor3 = C.Sub,
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        ClearTextOnFocus = false,
-        LayoutOrder = nextOrder(),
-        Parent = card,
-    }, { corner(9), padding(12, 0) })
+        _0x4a = _d(""),
+        _0x15d = _d("dTp1G3UddCR1H4V1GnUbhXUYdR11H3Qmi4uL"),
+        _0x15e = _0x46.Sub,
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamMedium,
+        _0xb6 = 13,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0x140 = false,
+        _0xc0 = _0x68(),
+        Parent = _0x12a,
+    }, { _0x58(9), _0x5e(12, 0) })
 
-    local holder = new("Frame", {
+    local _0x167 = _0x51(_d("49fEyMA="), {
         Size = UDim2.new(1, 0, 0, 0),
-        AutomaticSize = Enum.AutomaticSize.Y,
+        _0xb3 = Enum.AutomaticSize.Y,
         BackgroundTransparency = 1,
-        LayoutOrder = nextOrder(),
-        Parent = card,
+        _0xc0 = _0x68(),
+        Parent = _0x12a,
     }, {
-        new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
+        _0x51(_d("8OzpzNbR6cTcytDR"), { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
     })
 
-    local controlCard = makeCard(page, "УПРАВЛЕНИЕ С СОГЛАСИЯ")
-    local controlStatus = new("TextLabel", {
+    local _0x17b = _0x129(_0x11f, _d("dQZ1OnUFdTV1N3U+dTB1OHU9dTCFdQSFdQR1O3U2dT51NXUEdT11Cg=="))
+    local _0x17c = _0x51(_d("8cDd0enEx8DJ"), {
         Size = UDim2.new(1, 0, 0, 34),
         BackgroundTransparency = 1,
-        Text = "Выбери игрока и включи наблюдение.",
-        TextColor3 = C.Sub,
-        Font = Enum.Font.Gotham,
-        TextSize = 12,
-        TextWrapped = true,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        Parent = controlCard,
+        _0x4a = _d("dTd0LnUUdRB0JXUdhXUddRZ0JXUbdR91FYV1HYV1F3UfdR50K3QidR2FdRh1FXUUdR50K3URdRB1GHUddRCL"),
+        TextColor3 = _0x46.Sub,
+        _0xb5 = Enum.Font.Gotham,
+        _0xb6 = 12,
+        _0x12d = true,
+        _0xb7 = Enum.TextXAlignment.Left,
+        Parent = _0x17b,
     })
-    local controlButton = new("TextButton", {
+    local _0x17d = _0x51(_d("8cDd0efQ0dHKyw=="), {
         Size = UDim2.new(1, 0, 0, 38),
-        BackgroundColor3 = C.White,
-        Text = "ЗАПРОСИТЬ УПРАВЛЕНИЕ",
-        TextColor3 = C.Text,
-        Font = Enum.Font.GothamBold,
-        TextSize = 12,
-        AutoButtonColor = false,
-        Parent = controlCard,
-    }, { corner(10) })
-    new("UIGradient", { Color = themeSeq(), Parent = controlButton })
-    controlButton.Activated:Connect(function()
-        if not ControlRemote then
-            notify("Серверный модуль не установлен", "warn")
+        BackgroundColor3 = _0x46.White,
+        _0x4a = _d("dTJ1NXU6dQV1O3UEdT11B3UJhXUGdTp1BXU1dTd1PnUwdTh1PXUw"),
+        TextColor3 = _0x46.Text,
+        _0xb5 = Enum.Font.GothamBold,
+        _0xb6 = 12,
+        _0xfa = false,
+        Parent = _0x17b,
+    }, { _0x58(10) })
+    _0x51(_d("8Ozi18TBzMDL0Q=="), { Color = _0xa1(), Parent = _0x17d })
+    _0x17d.Activated:Connect(function()
+        if not _0xa then
+            _0xba(_d("dQR1EHQldRd1EHQldRh0LnUchXUZdRt1EXQmdR50KYV1GHUQhXQmdCR0J3UVdRh1G3UXdR51EHUY"), _d("0sTXyw=="))
             return
         end
-        if RemoteControl.active then
-            ControlRemote:FireServer("Stop")
+        if _0xb.active then
+            _0xa:FireServer(_d("9tHK1Q=="))
             return
         end
-        if not Spec.target then
-            notify("Сначала выбери игрока и нажми «ВИД»", "warn")
+        if not _0xc6.target then
+            _0xba(_d("dQR1GHUVdCJ1FXUedRWFdRd0LnUUdRB0JXUdhXUddRZ0JXUbdR91FYV1HYV1GHUVdRN1GXUdhWcOdTd1PXUxZx4="), _d("0sTXyw=="))
             return
         end
-        ControlRemote:FireServer("Request", Spec.target.UserId)
-        controlStatus.Text = "Запрос отправлен: " .. Spec.target.DisplayName .. ". Ждём согласия."
-        notify("Запрос отправлен игроку", "info")
+        _0xa:FireServer(_d("98DU0MDW0Q=="), _0xc6.target.UserId)
+        _0x17c.Text = _d("dTJ1FXUadCV1G3QkhXUbdCd1GnQldRV1F3UedRB1GJ+F") .. _0xc6.target.DisplayName .. _d("i4V1M3URdDR1GYV0JHUbdRZ1HnUVdCR1HXQqiw==")
+        _0xba(_d("dTJ1FXUadCV1G3QkhXUbdCd1GnQldRV1F3UedRB1GIV1HXUWdCV1G3UfdCY="), _d("zMvDyg=="))
     end)
-    if ControlRemote then
-        ControlRemote.OnClientEvent:Connect(function(action, data)
-            if action == "Granted" then
-                RemoteControl.active = true
-                RemoteControl.target = data and data.name or "игрок"
-                controlButton.Text = "ЗАВЕРШИТЬ УПРАВЛЕНИЕ"
-                controlStatus.Text = "Управление разрешено: " .. RemoteControl.target .. ". WASD / стик — движение."
-                notify("Игрок разрешил управление", "on")
-            elseif action == "Denied" then
-                controlStatus.Text = "Игрок отклонил запрос."
-                notify("Игрок отказал в управлении", "warn")
-            elseif action == "Stopped" then
-                RemoteControl.active = false
-                RemoteControl.target = nil
-                controlButton.Text = "ЗАПРОСИТЬ УПРАВЛЕНИЕ"
-                controlStatus.Text = "Сеанс управления завершён."
-                notify("Управление завершено", "info")
-            elseif action == "Info" then
-                controlStatus.Text = tostring(data or "")
+    if _0xa then
+        _0xa.OnClientEvent:Connect(function(_0x17e, data)
+            if _0x17e == _d("4tfEy9HAwQ==") then
+                _0xb.active = true
+                _0xb.target = data and data.name or _d("dR11FnQldRt1Hw==")
+                _0x17d.Text = _d("dTJ1NXU3dTB1BXUNdT11B3UJhXUGdTp1BXU1dTd1PnUwdTh1PXUw")
+                _0x17c.Text = _d("dQZ1GnQldRV1F3UedRB1GHUddRCFdCV1FXUSdCV1EHQtdRB1GHUbn4U=") .. _0xb.target .. _d("i4Xy5PbhhYqFdCR0J3UddR+FRyUxhXURdRd1HXUTdRB1GHUddRCL")
+                _0xba(_d("dT11FnQldRt1H4V0JXUVdRJ0JXUQdC11HXUehXQmdRp0JXUVdRd1HnUQdRh1HXUQ"), _d("yss="))
+            elseif _0x17e == _d("4cDLzMDB") then
+                _0x17c.Text = _d("dT11FnQldRt1H4V1G3QndR91HnUbdRh1HXUehXUSdRV1GnQldRt0JIs=")
+                _0xba(_d("dT11FnQldRt1H4V1G3QndR91FXUSdRV1HoV1F4V0JnUadCV1FXUXdR51EHUYdR11HQ=="), _d("0sTXyw=="))
+            elseif _0x17e == _d("9tHK1dXAwQ==") then
+                _0xb.active = false
+                _0xb.target = nil
+                _0x17d.Text = _d("dTJ1NXU6dQV1O3UEdT11B3UJhXUGdTp1BXU1dTd1PnUwdTh1PXUw")
+                _0x17c.Text = _d("dQR1EHUVdRh0JIV0JnUadCV1FXUXdR51EHUYdR10KoV1EnUVdRd1EHQldC10NHUYiw==")
+                _0xba(_d("dQZ1GnQldRV1F3UedRB1GHUddRCFdRJ1FXUXdRB0JXQtdRB1GHUb"), _d("zMvDyg=="))
+            elseif _0x17e == _d("7MvDyg==") then
+                _0x17c.Text = _0x11(data or _d(""))
             end
         end)
     end
 
     task.spawn(function()
-        while gui and gui.Parent do
+        while _0x35 and _0x35.Parent do
             task.wait(0.08)
-            if RemoteControl.active and ControlRemote and UserInputService:GetFocusedTextBox() == nil then
-                local mv = getMoveVector()
-                local cf = camera.CFrame
-                local dir = cf.RightVector * mv.X - cf.LookVector * mv.Z
-                dir = Vector3.new(dir.X, 0, dir.Z)
-                if dir.Magnitude > 1 then dir = dir.Unit end
-                ControlRemote:FireServer("Input", dir)
+            if _0xb.active and _0xa and _0x0:GetFocusedTextBox() == nil then
+                local _0xd2 = _0xce()
+                local cf = _0x44.CFrame
+                local _0x65 = cf.RightVector * _0xd2.X - cf.LookVector * _0xd2.Z
+                _0x65 = Vector3.new(_0x65.X, 0, _0x65.Z)
+                if _0x65.Magnitude > 1 then _0x65 = _0x65.Unit end
+                _0xa:FireServer(_d("7MvV0NE="), _0x65)
             end
         end
     end)
 
-    Hooks.rebuildPlayers = function()
-        for _, child in holder:GetChildren() do
-            if child:IsA("GuiObject") then
-                child:Destroy()
+    _0x98.rebuildPlayers = function()
+        for _0x57, _0x9 in _0x167:GetChildren() do
+            if _0x9:IsA(_d("4tDM6sfPwMbR")) then
+                _0x9:Destroy()
             end
         end
-        table.clear(PlayerRows)
+        table.clear(_0x179)
 
-        local list = Players:GetPlayers()
-        table.sort(list, function(a, b)
-            return string.lower(a.DisplayName) < string.lower(b.DisplayName)
+        local _0x85 = Players:GetPlayers()
+        table.sort(_0x85, function(_0x17f, _0x60)
+            return string.lower(_0x17f.DisplayName) < string.lower(_0x60.DisplayName)
         end)
-        title.Text = "ИГРОКИ  ·  " .. math.max(#list - 1, 0)
+        _0x39.Text = _d("dT11NnUFdTt1P3U9hYVnEoWF") .. math.max(#_0x85 - 1, 0)
 
-        local shown = 0
-        for _, plr in list do
-            local haystack = string.lower(plr.DisplayName .. " " .. plr.Name)
-            if plr ~= player and (playerFilter == "" or string.find(haystack, playerFilter, 1, true)) then
-                shown += 1
-                local row = new("Frame", {
+        local _0x180 = 0
+        for _0x57, _0x7d in _0x85 do
+            local _0x181 = string.lower(_0x7d.DisplayName .. _d("hQ==") .. _0x7d.Name)
+            if _0x7d ~= _0x3 and (_0x178 == _d("") or string.find(_0x181, _0x178, 1, true)) then
+                _0x180 += 1
+                local _0x133 = _0x51(_d("49fEyMA="), {
                     Size = UDim2.new(1, 0, 0, 52),
-                    BackgroundColor3 = C.Item,
+                    BackgroundColor3 = _0x46.Item,
                     BackgroundTransparency = 0.3,
-                    LayoutOrder = shown,
-                    Parent = holder,
-                }, { corner(10) })
+                    _0xc0 = _0x180,
+                    Parent = _0x167,
+                }, { _0x58(10) })
 
-                local pic = new("ImageLabel", {
+                local _0x182 = _0x51(_d("7MjEwsDpxMfAyQ=="), {
                     Position = UDim2.fromOffset(8, 8),
                     Size = UDim2.fromOffset(36, 36),
-                    BackgroundColor3 = C.Card,
-                    Image = "",
-                    Parent = row,
-                }, { corner(18) })
-                loadThumb(plr.UserId, pic)
+                    BackgroundColor3 = _0x46.Card,
+                    _0x10b = _d(""),
+                    Parent = _0x133,
+                }, { _0x58(18) })
+                _0x10f(_0x7d.UserId, _0x182)
 
-                new("TextLabel", {
+                _0x51(_d("8cDd0enEx8DJ"), {
                     Position = UDim2.fromOffset(54, 9),
                     Size = UDim2.new(1, -214, 0, 18),
                     BackgroundTransparency = 1,
-                    Text = plr.DisplayName,
-                    TextColor3 = C.Text,
-                    Font = Enum.Font.GothamBold,
-                    TextSize = 13,
-                    TextXAlignment = Enum.TextXAlignment.Left,
-                    TextTruncate = Enum.TextTruncate.AtEnd,
-                    Parent = row,
+                    _0x4a = _0x7d.DisplayName,
+                    TextColor3 = _0x46.Text,
+                    _0xb5 = Enum.Font.GothamBold,
+                    _0xb6 = 13,
+                    _0xb7 = Enum.TextXAlignment.Left,
+                    _0xc1 = Enum.TextTruncate.AtEnd,
+                    Parent = _0x133,
                 })
-                PlayerRows[plr] = new("TextLabel", {
+                _0x179[_0x7d] = _0x51(_d("8cDd0enEx8DJ"), {
                     Position = UDim2.fromOffset(54, 27),
                     Size = UDim2.new(1, -214, 0, 14),
                     BackgroundTransparency = 1,
-                    Text = "@" .. plr.Name,
-                    TextColor3 = C.Sub,
-                    Font = Enum.Font.Gotham,
-                    TextSize = 11,
-                    TextXAlignment = Enum.TextXAlignment.Left,
-                    TextTruncate = Enum.TextTruncate.AtEnd,
-                    Parent = row,
+                    _0x4a = _d("5Q==") .. _0x7d.Name,
+                    TextColor3 = _0x46.Sub,
+                    _0xb5 = Enum.Font.Gotham,
+                    _0xb6 = 11,
+                    _0xb7 = Enum.TextXAlignment.Left,
+                    _0xc1 = Enum.TextTruncate.AtEnd,
+                    Parent = _0x133,
                 })
 
-                local watching = Spec.target == plr
-                pillButton(row, "TP", 118, 36, "ghost", function()
-                    Tele.toPlayer(plr)
+                local _0x183 = _0xc6.target == _0x7d
+                _0x154(_0x133, _d("8fU="), 118, 36, _d("ws3K1tE="), function()
+                    _0xc5.toPlayer(_0x7d)
                 end)
-                pillButton(row, "ИНФО", 60, 52, "ghost", function()
-                    local ok = pcall(function()
-                        GuiService:InspectPlayerFromUserId(plr.UserId)
+                _0x154(_0x133, _d("dT11OHUBdTs="), 60, 52, _d("ws3K1tE="), function()
+                    local _0x41 = pcall(function()
+                        GuiService:InspectPlayerFromUserId(_0x7d.UserId)
                     end)
-                    if not ok then
-                        notify("Осмотр профиля недоступен", "warn")
+                    if not _0x41 then
+                        _0xba(_d("dTt0JHUZdRt0J3QlhXUadCV1G3QhdR11HnQqhXUYdRB1EXUbdCR0J3QmdRp1EHUY"), _d("0sTXyw=="))
                     end
                 end)
-                pillButton(row, watching and "СТОП" or "ВИД", 8, 46, watching and "primary" or "ghost", function()
-                    Spec.toggle(plr)
+                _0x154(_0x133, _0x183 and _d("dQR1B3U7dTo=") or _d("dTd1PXUx"), 8, 46, _0x183 and _d("1dfMyMTX3A==") or _d("ws3K1tE="), function()
+                    _0xc6.toggle(_0x7d)
                 end)
             end
         end
 
-        if shown == 0 then
-            new("TextLabel", {
+        if _0x180 == 0 then
+            _0x51(_d("8cDd0enEx8DJ"), {
                 Size = UDim2.new(1, 0, 0, 40),
                 BackgroundTransparency = 1,
-                Text = #list <= 1 and "Других игроков на сервере нет" or "Никого не найдено",
-                TextColor3 = C.Sub,
-                Font = Enum.Font.Gotham,
-                TextSize = 13,
-                Parent = holder,
+                _0x4a = #_0x85 <= 1 and _d("dTF0JXQmdRZ1HXQghXUddRZ0JXUbdR91G3UXhXUYdRWFdCR1EHQldRd1EHQldRCFdRh1EHQn") or _d("dTh1HXUfdRt1FnUbhXUYdRCFdRh1FXUcdRF1EHUYdRs="),
+                TextColor3 = _0x46.Sub,
+                _0xb5 = Enum.Font.Gotham,
+                _0xb6 = 13,
+                Parent = _0x167,
             })
         end
     end
 
-    -- дистанции до игроков (вызывается раз в секунду, пока вкладка открыта)
-    Hooks.playersRefresh = function()
-        local myRoot = getRoot()
-        for plr, lbl in PlayerRows do
-            if lbl.Parent then
-                local root = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
-                local text = "@" .. plr.Name
-                if root and myRoot then
-                    text ..= "  ·  " .. math.floor((root.Position - myRoot.Position).Magnitude) .. " m"
+    
+    _0x98.playersRefresh = function()
+        local _0xe2 = _0x6b()
+        for _0x7d, _0x83 in _0x179 do
+            if _0x83.Parent then
+                local _0xd5 = _0x7d.Character and _0x7d.Character:FindFirstChild(_d("7dDIxMvKzMH3ysrR9cTX0Q=="))
+                local text = _d("5Q==") .. _0x7d.Name
+                if _0xd5 and _0xe2 then
+                    text ..= _d("hYVnEoWF") .. math.floor((_0xd5.Position - _0xe2.Position).Magnitude) .. _d("hcg=")
                 end
-                lbl.Text = text
+                _0x83.Text = text
             end
         end
     end
 
-    search:GetPropertyChangedSignal("Text"):Connect(function()
-        playerFilter = string.lower(search.Text)
-        Hooks.rebuildPlayers()
+    _0x17a:GetPropertyChangedSignal(_d("8cDd0Q==")):Connect(function()
+        _0x178 = string.lower(_0x17a.Text)
+        _0x98.rebuildPlayers()
     end)
     Players.PlayerAdded:Connect(function()
-        task.delay(0.2, Hooks.rebuildPlayers)
+        task.delay(0.2, _0x98.rebuildPlayers)
     end)
     Players.PlayerRemoving:Connect(function()
-        task.delay(0.2, Hooks.rebuildPlayers)
+        task.delay(0.2, _0x98.rebuildPlayers)
     end)
-    -- при смене темы перерисовываем список (кнопки с градиентом)
-    bindTheme(function()
-        Hooks.rebuildPlayers()
+    
+    _0x9e(function()
+        _0x98.rebuildPlayers()
     end)
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: ВИЗУАЛ
-----------------------------------------------------------------------
-do
-    local page = makePage("visual")
 
-    local espCard = makeCard(page, "ESP")
-    makeToggle(espCard, "ESP игроков", "ESP", { desc = "Подсветка сквозь стены" }, function()
+
+
+do
+    local _0x11f = _0x11e(_d("08zW0MTJ"))
+
+    local _0x184 = _0x129(_0x11f, _d("4Pb1"))
+    _0x12e(_0x184, _d("4Pb1hXUddRZ0JXUbdR91G3UX"), _d("4Pb1"), { desc = _d("dTp1G3URdCR1F3UQdCd1H3UVhXQkdR91F3UbdRJ0KYV0JHQndRB1GHQu") }, function()
         ESP.refresh()
     end)
-    makeToggle(espCard, "Имена и здоровье", "ESPNames", { desc = "Ник, дистанция и HP" }, function(v)
-        for _, data in ESP.data do
-            data.billboard.Enabled = v
+    _0x12e(_0x184, _d("dT11GXUQdRh1FYV1HYV1EnURdRt0JXUbdRd0KXUQ"), _d("4Pb168TIwNY="), { desc = _d("dTh1HXUfiYV1EXUddCR0J3UVdRh0I3UddCqFdR2F7fU=") }, function(_0x56)
+        for _0x57, data in ESP.data do
+            data.billboard.Enabled = _0x56
         end
     end)
-    makeToggle(espCard, "Линии к игрокам", "Tracers", { desc = "Tracers от низа экрана" }, function(v)
-        for _, data in ESP.data do
-            data.line.Visible = v and State.ESP
+    _0x12e(_0x184, _d("dT51HXUYdR11HYV1H4V1HXUWdCV1G3UfdRV1GQ=="), _d("8dfExsDX1g=="), { desc = _d("8dfExsDX1oV1G3QnhXUYdR11EnUVhXQodR90JXUVdRh1FQ==") }, function(_0x56)
+        for _0x57, data in ESP.data do
+            data.line.Visible = _0x56 and _0x86.ESP
         end
     end)
-    makeSlider(espCard, "Дальность ESP", "ESPDistance", 50, 5000)
+    _0x13c(_0x184, _d("dTF1FXUedCl1GHUbdCR0J3QpheD29Q=="), _d("4Pb14czW0cTLxsA="), 50, 5000)
 
-    local camCard = makeCard(page, "КАМЕРА")
-    makeToggle(camCard, "Свободная камера", "Freecam", { desc = "Летай камерой, персонаж стоит", bind = "Freecam" }, function(v)
-        if v then
-            Free.start()
+    local _0x185 = _0x129(_0x11f, _d("dT91NXU5dTB1BXU1"))
+    _0x12e(_0x185, _d("dQR1F3UbdRR1G3URdRh1FXQqhXUfdRV1GXUQdCV1FQ=="), _d("49fAwMbEyA=="), { desc = _d("dT51EHQndRV1HIV1H3UVdRl1EHQldRt1HImFdRp1EHQldCR1G3UYdRV1E4V0JHQndRt1HXQn"), bind = _d("49fAwMbEyA==") }, function(_0x56)
+        if _0x56 then
+            _0xc3.start()
         else
-            Free.stop()
+            _0xc3.stop()
         end
-        updateFlyPad()
+        _0xd3()
     end)
-    makeSlider(camCard, "Скорость камеры", "FreecamSpeed", 5, 300)
-    makeSlider(camCard, "Поле зрения (FOV)", "FOV", 30, 120, function(v)
-        camera.FieldOfView = v
+    _0x13c(_0x185, _d("dQR1H3UbdCV1G3QkdCd0KYV1H3UVdRl1EHQldC4="), _d("49fAwMbEyPbVwMDB"), 5, 300)
+    _0x13c(_0x185, _d("dTp1G3UedRCFdRJ0JXUQdRh1HXQqhY3j6vOM"), _d("4+rz"), 30, 120, function(_0x56)
+        _0x44.FieldOfView = _0x56
     end)
-    makeToggle(camCard, "Прицел", "Crosshair", { desc = "Точка-прицел в центре экрана" }, function(v)
-        crosshair.Visible = v
+    _0x12e(_0x185, _d("dTp0JXUddCN1EHUe"), _d("5tfK1tbNxMzX"), { desc = _d("dQd1G3QidR91FYh1GnQldR10I3UQdR6FdReFdCN1EHUYdCd0JXUQhXQodR90JXUVdRh1FQ==") }, function(_0x56)
+        _0xab.Visible = _0x56
     end)
 
-    local envCard = makeCard(page, "ОКРУЖЕНИЕ")
-    makeToggle(envCard, "Fullbright", "Fullbright", { desc = "Убрать темноту и тени" }, Env.setFullbright)
-    makeToggle(envCard, "Убрать туман", "NoFog", { desc = "Туман и дымку (Atmosphere)" }, Env.setNoFog)
-    makeSlider(envCard, "Время суток", "TimeOfDay", 0, 24, function(v)
-        Lighting.ClockTime = v
+    local _0x186 = _0x129(_0x11f, _d("dTt1P3UFdQZ1M3UwdTh1PXUw"))
+    _0x12e(_0x186, _d("49DJycfXzMLN0Q=="), _d("49DJycfXzMLN0Q=="), { desc = _d("dQZ1FHQldRV0J3QphXQndRB1GXUYdRt0J3QmhXUdhXQndRB1GHUd") }, _0xc4.setFullbright)
+    _0x12e(_0x186, _d("dQZ1FHQldRV0J3QphXQndCZ1GXUVdRg="), _d("68rjysI="), { desc = _d("dQd0JnUZdRV1GIV1HYV1EXQudRl1H3QmhY3k0cjK1tXNwNfAjA==") }, _0xc4.setNoFog)
+    _0x13c(_0x186, _d("dTd0JXUQdRl0KoV0JHQmdCd1G3Uf"), _d("8czIwOrD4cTc"), 0, 24, function(_0x56)
+        Lighting.ClockTime = _0x56
     end, 0.1)
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: ИНТЕРФЕЙС (локальная настройка окружения и эффектов)
-----------------------------------------------------------------------
-do
-    local page = makePage("interface")
-    local interfaceState = { snapshot = nil, atmosphere = nil }
-    local effectNames = { "NovaBloom", "NovaBlur", "NovaColor", "NovaSunRays" }
 
-    local function rememberLighting()
-        if interfaceState.snapshot then return end
-        interfaceState.snapshot = {
+
+
+do
+    local _0x11f = _0x11e(_d("zMvRwNfDxMbA"))
+    local _0x187 = { snapshot = nil, atmosphere = nil }
+    local _0x188 = { _d("68rTxOfJysrI"), _d("68rTxOfJ0Nc="), _d("68rTxObKycrX"), _d("68rTxPbQy/fE3NY=") }
+
+    local function _0x189()
+        if _0x187.snapshot then return end
+        _0x187.snapshot = {
             Brightness = Lighting.Brightness,
             ExposureCompensation = Lighting.ExposureCompensation,
             Ambient = Lighting.Ambient,
@@ -3481,33 +3497,33 @@ do
             FogEnd = Lighting.FogEnd,
             ClockTime = Lighting.ClockTime,
         }
-        local atm = Lighting:FindFirstChildOfClass("Atmosphere")
-        if atm then interfaceState.atmosphere = atm:Clone() end
+        local atm = Lighting:FindFirstChildOfClass(_d("5NHIytbVzcDXwA=="))
+        if atm then _0x187.atmosphere = atm:Clone() end
     end
 
-    local function effect(className, name)
-        local obj = Lighting:FindFirstChild(name)
-        if obj and obj.ClassName == className then return obj end
-        if obj then obj:Destroy() end
-        obj = Instance.new(className)
-        obj.Name = name
-        obj.Parent = Lighting
-        return obj
+    local function _0x18a(_0x18b, name)
+        local _0x1f = Lighting:FindFirstChild(name)
+        if _0x1f and _0x1f.ClassName == _0x18b then return _0x1f end
+        if _0x1f then _0x1f:Destroy() end
+        _0x1f = Instance.new(_0x18b)
+        _0x1f.Name = name
+        _0x1f.Parent = Lighting
+        return _0x1f
     end
 
     local function atmosphere()
-        local atm = Lighting:FindFirstChild("NovaLocalAtmosphere")
-        if atm and atm:IsA("Atmosphere") then return atm end
-        atm = Instance.new("Atmosphere")
-        atm.Name = "NovaLocalAtmosphere"
+        local atm = Lighting:FindFirstChild(_d("68rTxOnKxsTJ5NHIytbVzcDXwA=="))
+        if atm and atm:IsA(_d("5NHIytbVzcDXwA==")) then return atm end
+        atm = Instance.new(_d("5NHIytbVzcDXwA=="))
+        atm.Name = _d("68rTxOnKxsTJ5NHIytbVzcDXwA==")
         atm.Parent = Lighting
         return atm
     end
 
-    local function applyPreset(name)
-        rememberLighting()
+    local function _0x18c(name)
+        _0x189()
         local atm = atmosphere()
-        if name == "DARK" then
+        if name == _d("4eT37g==") then
             Lighting.ClockTime = 0
             Lighting.Brightness = 0.55
             Lighting.ExposureCompensation = -0.65
@@ -3518,7 +3534,7 @@ do
             atm.Color = Color3.fromRGB(65, 75, 125)
             atm.Decay = Color3.fromRGB(15, 20, 45)
             atm.Density, atm.Haze, atm.Glare = 0.32, 1.2, 0
-        elseif name == "NIGHT" then
+        elseif name == _d("6+zi7fE=") then
             Lighting.ClockTime = 1
             Lighting.Brightness = 1
             Lighting.ExposureCompensation = -0.25
@@ -3526,7 +3542,7 @@ do
             Lighting.OutdoorAmbient = Color3.fromRGB(30, 38, 70)
             atm.Color = Color3.fromRGB(115, 135, 190)
             atm.Density, atm.Haze, atm.Glare = 0.18, 0.7, 0
-        elseif name == "CYBER" then
+        elseif name == _d("5vzn4Pc=") then
             Lighting.ClockTime = 0
             Lighting.Brightness = 1.35
             Lighting.ExposureCompensation = 0.05
@@ -3537,7 +3553,7 @@ do
             atm.Color = Color3.fromRGB(130, 65, 180)
             atm.Decay = Color3.fromRGB(20, 95, 145)
             atm.Density, atm.Haze, atm.Glare = 0.28, 1.5, 0.1
-        elseif name == "SPACE" then
+        elseif name == _d("9vXk5uA=") then
             Lighting.ClockTime = 0
             Lighting.Brightness = 0.35
             Lighting.ExposureCompensation = -0.9
@@ -3549,115 +3565,115 @@ do
             atm.Decay = Color3.fromRGB(8, 10, 35)
             atm.Density, atm.Haze, atm.Glare = 0.38, 2, 0
         end
-        local cc = effect("ColorCorrectionEffect", "NovaColor")
-        cc.Enabled = true
-        cc.Saturation = 0.2
-        cc.Contrast = 0.12
-        local bloom = effect("BloomEffect", "NovaBloom")
-        bloom.Enabled = true
-        bloom.Intensity, bloom.Size, bloom.Threshold = 0.25, 24, 1.1
+        local _0x18d = _0x18a(_d("5srJytfmytfXwMbRzMrL4MPDwMbR"), _d("68rTxObKycrX"))
+        _0x18d.Enabled = true
+        _0x18d.Saturation = 0.2
+        _0x18d.Contrast = 0.12
+        local _0x18e = _0x18a(_d("58nKysjgw8PAxtE="), _d("68rTxOfJysrI"))
+        _0x18e.Enabled = true
+        _0x18e.Intensity, _0x18e.Size, _0x18e.Threshold = 0.25, 24, 1.1
     end
 
-    local function restoreInterface()
-        if interfaceState.snapshot then
-            for prop, value in pairs(interfaceState.snapshot) do
-                pcall(function() Lighting[prop] = value end)
+    local function _0x18f()
+        if _0x187.snapshot then
+            for _0xe9, _0x23 in pairs(_0x187.snapshot) do
+                pcall(function() Lighting[_0xe9] = _0x23 end)
             end
-            interfaceState.snapshot = nil
+            _0x187.snapshot = nil
         end
-        local localAtm = Lighting:FindFirstChild("NovaLocalAtmosphere")
-        if localAtm then localAtm:Destroy() end
-        if interfaceState.atmosphere then
-            local old = Lighting:FindFirstChildOfClass("Atmosphere")
-            if old then old:Destroy() end
-            interfaceState.atmosphere.Parent = Lighting
-            interfaceState.atmosphere = nil
+        local _0x190 = Lighting:FindFirstChild(_d("68rTxOnKxsTJ5NHIytbVzcDXwA=="))
+        if _0x190 then _0x190:Destroy() end
+        if _0x187.atmosphere then
+            local _0x34 = Lighting:FindFirstChildOfClass(_d("5NHIytbVzcDXwA=="))
+            if _0x34 then _0x34:Destroy() end
+            _0x187.atmosphere.Parent = Lighting
+            _0x187.atmosphere = nil
         end
-        for _, name in effectNames do
-            local obj = Lighting:FindFirstChild(name)
-            if obj then obj:Destroy() end
+        for _0x57, name in _0x188 do
+            local _0x1f = Lighting:FindFirstChild(name)
+            if _0x1f then _0x1f:Destroy() end
         end
-        SliderSetters.InterfaceBrightness(1.2, true)
-        SliderSetters.InterfaceExposure(-0.2, true)
-        SliderSetters.InterfaceFog(0.25, true)
-        SliderSetters.InterfaceBloom(0.25, true)
-        SliderSetters.InterfaceBlur(0, true)
-        SliderSetters.InterfaceSaturation(0.15, true)
-        SliderSetters.InterfaceContrast(0.1, true)
-        notify("Локальные эффекты сброшены", "info")
+        _0x96.InterfaceBrightness(1.2, true)
+        _0x96.InterfaceExposure(-0.2, true)
+        _0x96.InterfaceFog(0.25, true)
+        _0x96.InterfaceBloom(0.25, true)
+        _0x96.InterfaceBlur(0, true)
+        _0x96.InterfaceSaturation(0.15, true)
+        _0x96.InterfaceContrast(0.1, true)
+        _0xba(_d("dT51G3UfdRV1HnQpdRh0LnUQhXQodCF0IXUQdR90J3QuhXQkdRR0JXUbdC11EHUYdC4="), _d("zMvDyg=="))
     end
 
-    infoText(makeCard(page, "ЛОКАЛЬНЫЕ ПРЕСЕТЫ"), "Эти изменения относятся только к твоему клиенту. Они не меняют серверные настройки и не гарантируют одинаковый вид другим игрокам.")
-    local presetCard = makeCard(page, "СТИЛИ ОКРУЖЕНИЯ")
-    makeButtonRow(presetCard, {
-        { "DARK", function() applyPreset("DARK") end, "primary" },
-        { "NIGHT", function() applyPreset("NIGHT") end, "ghost" },
+    _0x12b(_0x129(_0x11f, _d("dT51O3U/dTV1PnUJdTh1DnUwhXU6dQV1MHUEdTB1B3UO")), _d("dQh0J3UdhXUddRJ1GXUQdRh1EHUYdR10KoV1G3QndRh1G3QkdCp0J3QkdCqFdCd1G3UedCl1H3UbhXUfhXQndRd1G3UQdRl0JoV1H3UedR11EHUYdCd0JouFdTt1GHUdhXUYdRCFdRl1EHUYdCp0K3QnhXQkdRB0JXUXdRB0JXUYdC51EIV1GHUVdCR0J3QldRt1HHUfdR2FdR2FdRh1EIV1FnUVdCV1FXUYdCd1HXQldCZ0K3QnhXUbdRF1HXUYdRV1H3UbdRd0LnUchXUXdR11EYV1EXQldCZ1FnUddRmFdR11FnQldRt1H3UVdRmL"))
+    local _0x191 = _0x129(_0x11f, _d("dQR1B3U9dT51PYV1O3U/dQV1BnUzdTB1OHU9dQo="))
+    _0x152(_0x191, {
+        { _d("4eT37g=="), function() _0x18c(_d("4eT37g==")) end, _d("1dfMyMTX3A==") },
+        { _d("6+zi7fE="), function() _0x18c(_d("6+zi7fE=")) end, _d("ws3K1tE=") },
     })
-    makeButtonRow(presetCard, {
-        { "CYBERPUNK", function() applyPreset("CYBER") end, "ghost" },
-        { "SPACE", function() applyPreset("SPACE") end, "ghost" },
+    _0x152(_0x191, {
+        { _d("5vzn4Pf18Ovu"), function() _0x18c(_d("5vzn4Pc=")) end, _d("ws3K1tE=") },
+        { _d("9vXk5uA="), function() _0x18c(_d("9vXk5uA=")) end, _d("ws3K1tE=") },
     })
-    makeButton(presetCard, "СБРОСИТЬ ЛОКАЛЬНЫЙ ВИД", restoreInterface, "ghost")
+    _0x151(_0x191, _d("dQR1NHUFdTt1BHU9dQd1CYV1PnU7dT91NXU+dQl1OHUOdTyFdTd1PXUx"), _0x18f, _d("ws3K1tE="))
 
-    local lightCard = makeCard(page, "СВЕТ И НЕБО")
-    makeSlider(lightCard, "Яркость окружения", "InterfaceBrightness", 0, 5, function(v)
-        rememberLighting(); Lighting.Brightness = v
+    local _0x192 = _0x129(_0x11f, _d("dQR1N3UwdQeFdT2FdTh1MHU0dTs="))
+    _0x13c(_0x192, _d("dQp0JXUfdRt0JHQndCmFdRt1H3QldCZ1E3UQdRh1HXQq"), _d("7MvRwNfDxMbA59fMws3Ry8DW1g=="), 0, 5, function(_0x56)
+        _0x189(); Lighting.Brightness = _0x56
     end, 0.05)
-    makeSlider(lightCard, "Экспозиция", "InterfaceExposure", -2, 2, function(v)
-        rememberLighting(); Lighting.ExposureCompensation = v
+    _0x13c(_0x192, _d("dQh1H3QkdRp1G3USdR10I3UddCo="), _d("7MvRwNfDxMbA4N3VytbQ18A="), -2, 2, function(_0x56)
+        _0x189(); Lighting.ExposureCompensation = _0x56
     end, 0.05)
-    makeSlider(lightCard, "Плотность атмосферы", "InterfaceFog", 0, 1, function(v)
-        rememberLighting(); atmosphere().Density = v
+    _0x13c(_0x192, _d("dTp1HnUbdCd1GHUbdCR0J3QphXUVdCd1GXUbdCR0IXUQdCV0Lg=="), _d("7MvRwNfDxMbA48rC"), 0, 1, function(_0x56)
+        _0x189(); atmosphere().Density = _0x56
     end, 0.01)
 
-    local fxCard = makeCard(page, "ПОСТОБРАБОТКА")
-    makeSlider(fxCard, "Bloom — свечение", "InterfaceBloom", 0, 3, function(v)
-        local obj = effect("BloomEffect", "NovaBloom")
-        obj.Enabled = v > 0; obj.Intensity = v; obj.Size = 24; obj.Threshold = 1
+    local _0x193 = _0x129(_0x11f, _d("dTp1O3UEdQd1O3U0dQV1NXU0dTt1B3U/dTU="))
+    _0x13c(_0x193, _d("58nKysiFRyUxhXQkdRd1EHQidRB1GHUddRA="), _d("7MvRwNfDxMbA58nKysg="), 0, 3, function(_0x56)
+        local _0x1f = _0x18a(_d("58nKysjgw8PAxtE="), _d("68rTxOfJysrI"))
+        _0x1f.Enabled = _0x56 > 0; _0x1f.Intensity = _0x56; _0x1f.Size = 24; _0x1f.Threshold = 1
     end, 0.05)
-    makeSlider(fxCard, "Blur — размытие", "InterfaceBlur", 0, 56, function(v)
-        local obj = effect("BlurEffect", "NovaBlur")
-        obj.Enabled = v > 0; obj.Size = v
+    _0x13c(_0x193, _d("58nQ14VHJTGFdCV1FXUSdRl0LnQndR11EA=="), _d("7MvRwNfDxMbA58nQ1w=="), 0, 56, function(_0x56)
+        local _0x1f = _0x18a(_d("58nQ1+DDw8DG0Q=="), _d("68rTxOfJ0Nc="))
+        _0x1f.Enabled = _0x56 > 0; _0x1f.Size = _0x56
     end, 1)
-    makeSlider(fxCard, "Насыщенность цвета", "InterfaceSaturation", -1, 1, function(v)
-        local obj = effect("ColorCorrectionEffect", "NovaColor")
-        obj.Enabled = true; obj.Saturation = v
+    _0x13c(_0x193, _d("dTh1FXQkdC50LHUQdRh1GHUbdCR0J3QphXQjdRd1EHQndRU="), _d("7MvRwNfDxMbA9sTR0NfE0czKyw=="), -1, 1, function(_0x56)
+        local _0x1f = _0x18a(_d("5srJytfmytfXwMbRzMrL4MPDwMbR"), _d("68rTxObKycrX"))
+        _0x1f.Enabled = true; _0x1f.Saturation = _0x56
     end, 0.05)
-    makeSlider(fxCard, "Контрастность", "InterfaceContrast", -1, 1, function(v)
-        local obj = effect("ColorCorrectionEffect", "NovaColor")
-        obj.Enabled = true; obj.Contrast = v
+    _0x13c(_0x193, _d("dT91G3UYdCd0JXUVdCR0J3UYdRt0JHQndCk="), _d("7MvRwNfDxMbA5srL0dfE1tE="), -1, 1, function(_0x56)
+        local _0x1f = _0x18a(_d("5srJytfmytfXwMbRzMrL4MPDwMbR"), _d("68rTxObKycrX"))
+        _0x1f.Enabled = true; _0x1f.Contrast = _0x56
     end, 0.05)
-    makeToggle(fxCard, "Лучи солнца", "NovaSunRaysEnabled", { desc = "Локальный SunRaysEffect" }, function(v)
-        local obj = effect("SunRaysEffect", "NovaSunRays")
-        obj.Enabled = v; obj.Intensity = 0.08; obj.Spread = 0.8
+    _0x12e(_0x193, _d("dT50JnQidR2FdCR1G3UedRh0I3UV"), _d("68rTxPbQy/fE3Nbgy8THycDB"), { desc = _d("dT51G3UfdRV1HnQpdRh0LnUchfbQy/fE3Nbgw8PAxtE=") }, function(_0x56)
+        local _0x1f = _0x18a(_d("9tDL98Tc1uDDw8DG0Q=="), _d("68rTxPbQy/fE3NY="))
+        _0x1f.Enabled = _0x56; _0x1f.Intensity = 0.08; _0x1f.Spread = 0.8
     end)
 
-    local noteCard = makeCard(page, "ВАЖНО")
-    infoText(noteCard, "Настройки не подменяют игровые права и не перемещают других игроков. Некоторые эффекты зависят от графики, типа освещения и ограничений клиента. При выходе из игры Roblox восстановит исходное окружение.")
+    local _0x194 = _0x129(_0x11f, _d("dTd1NXUzdTh1Ow=="))
+    _0x12b(_0x194, _d("dTh1FXQkdCd0JXUbdRx1H3UdhXUYdRCFdRp1G3URdRl1EHUYdCp0K3QnhXUddRZ0JXUbdRd0LnUQhXUadCV1FXUXdRWFdR2FdRh1EIV1GnUQdCV1EHUZdRB0LHUVdCt0J4V1EXQldCZ1FnUddCCFdR11FnQldRt1H3UbdReLhXU4dRB1H3UbdCd1G3QldC51EIV0KHQhdCF1EHUfdCd0LoV1EnUVdRd1HXQkdCp0J4V1G3QnhXUWdCV1FXQhdR11H3UdiYV0J3UddRp1FYV1G3QkdRd1EHQsdRB1GHUddCqFdR2FdRt1FnQldRV1GHUddCJ1EHUYdR11HIV1H3UedR11EHUYdCd1FYuFdTp0JXUdhXUXdC50IHUbdRF1EIV1HXUShXUddRZ0JXQuhffKx8nK3YV1F3UbdCR0JHQndRV1GHUbdRd1HXQnhXUddCR0IHUbdRF1GHUbdRCFdRt1H3QldCZ1E3UQdRh1HXUQiw=="))
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: ВЫЖИВАНИЕ (только предметы, уже выданные игрой)
-----------------------------------------------------------------------
-do
-    local page = makePage("combat")
-    local healCard = makeCard(page, "АВТОМАТИЧЕСКОЕ ЛЕЧЕНИЕ")
-    infoText(healCard, "При потере HP панель попробует активировать лечебный Tool, который уже находится в твоём Backpack или персонаже. Если игра лечит только через серверную логику, решение остаётся за сервером.")
 
-    local healingBusy = false
-    local lastHealAttempt = 0
-    local function findHealingTool()
-        local backpack = player:FindFirstChildOfClass("Backpack")
-        local containers = { getChar(), backpack }
-        for _, container in containers do
-            if container then
-                for _, item in container:GetChildren() do
-                    if item:IsA("Tool") then
-                        local n = string.lower(item.Name)
-                        if string.find(n, "heal") or string.find(n, "med") or string.find(n, "bandage")
-                            or string.find(n, "potion") or string.find(n, " апт") or string.find(n, "бинт")
-                            or string.find(n, "леч") then
-                            return item
+
+
+do
+    local _0x11f = _0x11e(_d("xsrIx8TR"))
+    local _0x195 = _0x129(_0x11f, _d("dTV1N3UHdTt1OXU1dQd1PXUCdTB1BHU/dTt1MIV1PnUwdQJ1MHU4dT11MA=="))
+    _0x12b(_0x195, _d("dTp0JXUdhXUadRt0J3UQdCV1EIXt9YV1GnUVdRh1EHUedCmFdRp1G3UadCV1G3UUdCZ1EHQnhXUVdR90J3UddRd1HXQldRt1F3UVdCd0KYV1HnUQdCJ1EHUUdRh0LnUchfHKysmJhXUfdRt0J3UbdCV0LnUchXQmdRN1EIV1GHUVdCB1G3URdR10J3QkdCqFdReFdCd1F3UbdDR1GYXnxMbO1cTGzoV1HXUedR2FdRp1EHQldCR1G3UYdRV1E3UQi4V1MHQkdR51HYV1HXUWdCV1FYV1HnUQdCJ1HXQnhXQndRt1HnQpdR91G4V0InUQdCV1EHUShXQkdRB0JXUXdRB0JXUYdCZ0K4V1HnUbdRZ1HXUfdCaJhXQldRB0LXUQdRh1HXUQhXUbdCR0J3UVdDR0J3QkdCqFdRJ1FYV0JHUQdCV1F3UQdCV1G3UZiw=="))
+
+    local _0x196 = false
+    local _0x197 = 0
+    local function _0x198()
+        local _0x199 = _0x3:FindFirstChildOfClass(_d("58TGztXExs4="))
+        local _0x19a = { _0x69(), _0x199 }
+        for _0x57, _0x19b in _0x19a do
+            if _0x19b then
+                for _0x57, _0x19c in _0x19b:GetChildren() do
+                    if _0x19c:IsA(_d("8crKyQ==")) then
+                        local _0x77 = string.lower(_0x19c.Name)
+                        if string.find(_0x77, _d("zcDEyQ==")) or string.find(_0x77, _d("yMDB")) or string.find(_0x77, _d("x8TLwcTCwA=="))
+                            or string.find(_0x77, _d("1crRzMrL")) or string.find(_0x77, _d("hXUVdRp0Jw==")) or string.find(_0x77, _d("dRR1HXUYdCc="))
+                            or string.find(_0x77, _d("dR51EHQi")) then
+                            return _0x19c
                         end
                     end
                 end
@@ -3666,799 +3682,799 @@ do
         return nil
     end
 
-    local function tryHeal()
-        if not State.AutoUseHealing or healingBusy or os.clock() - lastHealAttempt < 1.2 then return end
-        local hum = getHum()
-        if not hum or hum.Health <= 0 or hum.Health >= hum.MaxHealth then return end
-        local tool = findHealingTool()
-        if not tool then return end
-        lastHealAttempt = os.clock()
-        healingBusy = true
+    local function _0x19d()
+        if not _0x86.AutoUseHealing or _0x196 or os.clock() - _0x197 < 1.2 then return end
+        local _0xcf = _0x6a()
+        if not _0xcf or _0xcf.Health <= 0 or _0xcf.Health >= _0xcf.MaxHealth then return end
+        local _0x19e = _0x198()
+        if not _0x19e then return end
+        _0x197 = os.clock()
+        _0x196 = true
         task.spawn(function()
             pcall(function()
-                local character = getChar()
-                local backpack = player:FindFirstChildOfClass("Backpack")
-                if character and tool.Parent == backpack then
-                    local currentHum = character:FindFirstChildOfClass("Humanoid")
-                    if currentHum then currentHum:EquipTool(tool) end
+                local _0x19f = _0x69()
+                local _0x199 = _0x3:FindFirstChildOfClass(_d("58TGztXExs4="))
+                if _0x19f and _0x19e.Parent == _0x199 then
+                    local _0x1a0 = _0x19f:FindFirstChildOfClass(_d("7dDIxMvKzME="))
+                    if _0x1a0 then _0x1a0:EquipTool(_0x19e) end
                 end
                 task.wait(0.12)
-                if tool.Parent then tool:Activate() end
+                if _0x19e.Parent then _0x19e:Activate() end
             end)
             task.wait(0.45)
-            healingBusy = false
+            _0x196 = false
         end)
     end
 
-    makeToggle(healCard, "Автоиспользование аптечек", "AutoUseHealing", { desc = "Пробует лечиться при получении урона" })
-    makeButton(healCard, "ИСПОЛЬЗОВАТЬ ЛЕЧЕБНЫЙ ПРЕДМЕТ", function()
-        lastHealAttempt = 0
-        tryHeal()
-        notify(findHealingTool() and "Попытка использовать лечебный предмет" or "Лечебный Tool в инвентаре не найден", "info")
-    end, "ghost")
+    _0x12e(_0x195, _d("dTV1F3QndRt1HXQkdRp1G3UedCl1EnUbdRd1FXUYdR11EIV1FXUadCd1EHQidRB1Hw=="), _d("5NDRyvDWwO3AxMnMy8I="), { desc = _d("dTp0JXUbdRR0JnUQdCeFdR51EHQidR10J3QpdCR0KoV1GnQldR2FdRp1G3UedCZ0InUQdRh1HXUdhXQmdCV1G3UYdRU=") })
+    _0x151(_0x195, _d("dT11BHU6dTt1PnUJdTJ1O3U3dTV1B3UJhXU+dTB1AnUwdTR1OHUOdTyFdTp1BXUwdTF1OXUwdQc="), function()
+        _0x197 = 0
+        _0x19d()
+        _0xba(_0x198() and _d("dTp1G3UadC50J3UfdRWFdR10JHUadRt1HnQpdRJ1G3UXdRV0J3QphXUedRB0InUQdRR1GHQudRyFdRp0JXUQdRF1GXUQdCc=") or _d("dT51EHQidRB1FHUYdC51HIXxysrJhXUXhXUddRh1F3UQdRh0J3UVdCV1EIV1GHUQhXUYdRV1HHURdRB1GA=="), _d("zMvDyg=="))
+    end, _d("ws3K1tE="))
 
-    local weaponCard = makeCard(page, "ЛУЧШЕЕ ДОСТУПНОЕ ОРУЖИЕ")
-    infoText(weaponCard, "Автовыбор ищет оружие только среди Tool, уже выданных тебе игрой. Он не может выдать оружие из серверного хранилища или повысить урон на сервере.")
+    local _0x1a1 = _0x129(_0x11f, _d("dT51BnUCdQ11MHUwhXUxdTt1BHUHdQZ1OnU4dTt1MIV1O3UFdQZ1M3U9dTA="))
+    _0x12b(_0x1a1, _d("dTV1F3QndRt1F3QudRR1G3QlhXUddCx1EHQnhXUbdCV0JnUTdR11EIV0J3UbdR50KXUfdRuFdCR0JXUQdRF1HYXxysrJiYV0JnUTdRCFdRd0LnURdRV1GHUYdC50IIV0J3UQdRR1EIV1HXUWdCV1G3Uci4V1O3UYhXUYdRCFdRl1G3UTdRB0J4V1F3QudRF1FXQndCmFdRt0JXQmdRN1HXUQhXUddRKFdCR1EHQldRd1EHQldRh1G3UWdRuFdCB0JXUVdRh1HXUedR10LHUVhXUddR51HYV1GnUbdRd0LnQkdR10J3QphXQmdCV1G3UYhXUYdRWFdCR1EHQldRd1EHQldRCL"))
 
-    local function weaponScore(tool)
-        local score = 0
-        for _, key in { "Damage", "DamagePerShot", "Power", "WeaponLevel", "Level" } do
-            local value = tool:GetAttribute(key)
-            if typeof(value) == "number" then score += value * 100 end
+    local function _0x1a2(_0x19e)
+        local _0x1a3 = 0
+        for _0x57, _0x20 in { _d("4cTIxMLA"), _d("4cTIxMLA9cDX9s3K0Q=="), _d("9crSwNc="), _d("8sDE1crL6cDTwMk="), _d("6cDTwMk=") } do
+            local _0x23 = _0x19e:GetAttribute(_0x20)
+            if typeof(_0x23) == _d("y9DIx8DX") then _0x1a3 += _0x23 * 100 end
         end
-        local n = string.lower(tool.Name)
-        local tiers = { "mythic", "legendary", "ultimate", "god", "divine", "epic", "rare", "common" }
-        for i, tier in tiers do
-            if string.find(n, tier) then score += (#tiers - i + 1) * 1000; break end
+        local _0x77 = string.lower(_0x19e.Name)
+        local _0x1a4 = { _d("yNzRzczG"), _d("ycDCwMvBxNfc"), _d("0MnRzMjE0cA="), _d("wsrB"), _d("wczTzMvA"), _d("wNXMxg=="), _d("18TXwA=="), _d("xsrIyMrL") }
+        for _0xff, _0x1a5 in _0x1a4 do
+            if string.find(_0x77, _0x1a5) then _0x1a3 += (#_0x1a4 - _0xff + 1) * 1000; break end
         end
-        local digits = string.match(n, "%d+")
-        if digits then score += tonumber(digits) or 0 end
-        return score
+        local _0x25 = string.match(_0x77, _d("gMGO"))
+        if _0x25 then _0x1a3 += _0x1d(_0x25) or 0 end
+        return _0x1a3
     end
 
-    local function equipBestWeapon()
-        local backpack = player:FindFirstChildOfClass("Backpack")
-        local character = getChar()
-        local hum = getHum()
-        if not hum then notify("Персонаж ещё не готов", "warn"); return false end
-        local best, bestScore = nil, -math.huge
-        for _, container in { backpack, character } do
-            if container then
-                for _, item in container:GetChildren() do
-                    if item:IsA("Tool") then
-                        local n = string.lower(item.Name)
-                        local looksLikeWeapon = item:GetAttribute("Damage") ~= nil or item:GetAttribute("DamagePerShot") ~= nil
-                            or string.find(n, "sword") or string.find(n, "gun") or string.find(n, "rifle")
-                            or string.find(n, "bow") or string.find(n, "weapon") or string.find(n, "меч")
-                            or string.find(n, "пист") or string.find(n, "руж")
-                        if looksLikeWeapon then
-                            local score = weaponScore(item)
-                            if score > bestScore then best, bestScore = item, score end
+    local function _0x1a6()
+        local _0x199 = _0x3:FindFirstChildOfClass(_d("58TGztXExs4="))
+        local _0x19f = _0x69()
+        local _0xcf = _0x6a()
+        if not _0xcf then _0xba(_d("dTp1EHQldCR1G3UYdRV1E4V1EHQsdDSFdRh1EIV1FnUbdCd1G3UX"), _d("0sTXyw==")); return false end
+        local _0x1a7, _0x1a8 = nil, -math.huge
+        for _0x57, _0x19b in { _0x199, _0x19f } do
+            if _0x19b then
+                for _0x57, _0x19c in _0x19b:GetChildren() do
+                    if _0x19c:IsA(_d("8crKyQ==")) then
+                        local _0x77 = string.lower(_0x19c.Name)
+                        local _0x1a9 = _0x19c:GetAttribute(_d("4cTIxMLA")) ~= nil or _0x19c:GetAttribute(_d("4cTIxMLA9cDX9s3K0Q==")) ~= nil
+                            or string.find(_0x77, _d("1tLK18E=")) or string.find(_0x77, _d("wtDL")) or string.find(_0x77, _d("18zDycA="))
+                            or string.find(_0x77, _d("x8rS")) or string.find(_0x77, _d("0sDE1crL")) or string.find(_0x77, _d("dRl1EHQi"))
+                            or string.find(_0x77, _d("dRp1HXQkdCc=")) or string.find(_0x77, _d("dCV0JnUT"))
+                        if _0x1a9 then
+                            local _0x1a3 = _0x1a2(_0x19c)
+                            if _0x1a3 > _0x1a8 then _0x1a7, _0x1a8 = _0x19c, _0x1a3 end
                         end
                     end
                 end
             end
         end
-        if not best then notify("Оружие в инвентаре не найдено", "warn"); return false end
-        pcall(function() hum:EquipTool(best) end)
-        notify("Экипировано доступное оружие: " .. best.Name, "success")
+        if not _0x1a7 then _0xba(_d("dTt0JXQmdRN1HXUQhXUXhXUddRh1F3UQdRh0J3UVdCV1EIV1GHUQhXUYdRV1HHURdRB1GHUb"), _d("0sTXyw==")); return false end
+        pcall(function() _0xcf:EquipTool(_0x1a7) end)
+        _0xba(_d("dQh1H3UddRp1HXQldRt1F3UVdRh1G4V1EXUbdCR0J3QmdRp1GHUbdRCFdRt0JXQmdRN1HXUQn4U=") .. _0x1a7.Name, _d("1tDGxsDW1g=="))
         return true
     end
 
-    makeToggle(weaponCard, "Автоэкипировать лучшее доступное", "AutoEquipBest", { desc = "При появлении Tool выбирает лучший по атрибутам/названию" })
-    makeButton(weaponCard, "ЭКИПИРОВАТЬ ЛУЧШЕЕ СЕЙЧАС", equipBestWeapon, "primary")
+    _0x12e(_0x1a1, _d("dTV1F3QndRt0KHUfdR11GnUddCV1G3UXdRV0J3QphXUedCZ0InQtdRB1EIV1EXUbdCR0J3QmdRp1GHUbdRA="), _d("5NDRyuDU0MzV58DW0Q=="), { desc = _d("dTp0JXUdhXUadRt0KnUXdR51EHUYdR11HYXxysrJhXUXdC51FHUddCV1FXUQdCeFdR50JnQidC11HXUchXUadRuFdRV0J3QldR11FHQmdCd1FXUZinUYdRV1EnUXdRV1GHUddCs=") })
+    _0x151(_0x1a1, _d("dQh1P3U9dTp1PXUFdTt1N3U1dQd1CYV1PnUGdQJ1DXUwdTCFdQR1MHU8dQJ1NXUE"), _0x1a6, _d("1dfMyMTX3A=="))
 
-    local noteCard = makeCard(page, "ОГРАНИЧЕНИЯ КЛИЕНТА")
-    infoText(noteCard, "Мгновенно восстановить HP или получить самое сильное оружие напрямую из Solara нельзя гарантированно: здоровье, урон и инвентарь обычно контролирует сервер игры. Эти переключатели используют только лечебные предметы и оружие, которые игра уже выдала твоему персонажу.")
+    local _0x194 = _0x129(_0x11f, _d("dTt1NnUFdTV1OHU9dQJ1MHU4dT11CoV1P3U+dT11MHU4dQd1NQ=="))
+    _0x12b(_0x194, _d("dTl1FnUYdRt1F3UQdRh1GHUbhXUXdRt0JHQkdCd1FXUYdRt1F3UddCd0KYXt9YV1HXUedR2FdRp1G3UedCZ0InUddCd0KYV0JHUVdRl1G3UQhXQkdR11HnQpdRh1G3UQhXUbdCV0JnUTdR11EIV1GHUVdRp0JXQqdRl0JnQrhXUddRKF9srJxNfEhXUYdRB1HnQpdRJ0KoV1FnUVdCV1FXUYdCd1HXQldRt1F3UVdRh1GHUbn4V1EnURdRt0JXUbdRd0KXUQiYV0JnQldRt1GIV1HYV1HXUYdRd1EHUYdCd1FXQldCmFdRt1FHQudCJ1GHUbhXUfdRt1GHQndCV1G3UedR10JXQmdRB0J4V0JHUQdCV1F3UQdCWFdR11FnQldC6LhXUIdCd1HYV1GnUQdCV1EHUfdR50K3QidRV0J3UQdR51HYV1HXQkdRp1G3UedCl1EnQmdCt0J4V0J3UbdR50KXUfdRuFdR51EHQidRB1FHUYdC51EIV1GnQldRB1EXUZdRB0J3QuhXUdhXUbdCV0JnUTdR11EImFdR91G3QndRt0JXQudRCFdR11FnQldRWFdCZ1E3UQhXUXdC51EXUVdR51FYV0J3UXdRt1EHUZdCaFdRp1EHQldCR1G3UYdRV1E3Qmiw=="))
 
-    local function bindCombatCharacter(character)
-        local hum = character:WaitForChild("Humanoid", 8)
-        if not hum then return end
-        local previousHealth = hum.Health
-        hum.HealthChanged:Connect(function(newHealth)
-            if newHealth < previousHealth then tryHeal() end
-            previousHealth = newHealth
+    local function _0x1aa(_0x19f)
+        local _0xcf = _0x19f:WaitForChild(_d("7dDIxMvKzME="), 8)
+        if not _0xcf then return end
+        local _0x1ab = _0xcf.Health
+        _0xcf.HealthChanged:Connect(function(_0x1ac)
+            if _0x1ac < _0x1ab then _0x19d() end
+            _0x1ab = _0x1ac
         end)
-        if State.AutoEquipBest then task.delay(0.5, equipBestWeapon) end
+        if _0x86.AutoEquipBest then task.delay(0.5, _0x1a6) end
     end
-    if player.Character then task.spawn(bindCombatCharacter, player.Character) end
-    player.CharacterAdded:Connect(bindCombatCharacter)
+    if _0x3.Character then task.spawn(_0x1aa, _0x3.Character) end
+    _0x3.CharacterAdded:Connect(_0x1aa)
 
-    player:WaitForChild("Backpack").ChildAdded:Connect(function(child)
-        if State.AutoEquipBest and child:IsA("Tool") then task.delay(0.2, equipBestWeapon) end
+    _0x3:WaitForChild(_d("58TGztXExs4=")).ChildAdded:Connect(function(_0x9)
+        if _0x86.AutoEquipBest and _0x9:IsA(_d("8crKyQ==")) then task.delay(0.2, _0x1a6) end
     end)
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: AIM TEST (наблюдение и визуальный радиус, без автоприцеливания)
-----------------------------------------------------------------------
-do
-    local page = makePage("aimtest")
-    local selectCard = makeCard(page, "ВЫБОР ИГРОКА ДЛЯ НАБЛЮДЕНИЯ")
-    infoText(selectCard, "Выбери игрока, чтобы посмотреть его персонажа и информацию. Камера только переключается в режим наблюдения.")
-    local selectedInfo = infoText(selectCard, "Цель: не выбрана")
-    local emptyLabel = infoText(selectCard, "")
-    local listHolder = new("Frame", {
-        Size = UDim2.new(1, 0, 0, 0),
-        AutomaticSize = Enum.AutomaticSize.Y,
-        BackgroundTransparency = 1,
-        LayoutOrder = nextOrder(),
-        Parent = selectCard,
-    }, { new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) })
 
-    local function rebuildAimPlayers()
-        for _, child in listHolder:GetChildren() do
-            if child:IsA("GuiObject") then child:Destroy() end
+
+
+do
+    local _0x11f = _0x11e(_d("xMzI0cDW0Q=="))
+    local _0x1ad = _0x129(_0x11f, _d("dTd1DnU0dTt1BYV1PXU2dQV1O3U/dTWFdTF1PnUKhXU4dTV1NHU+dQt1MXUwdTh1PXUK"))
+    _0x12b(_0x1ad, _d("dTd0LnUUdRB0JXUdhXUddRZ0JXUbdR91FYmFdCJ0J3UbdRR0LoV1GnUbdCR1GXUbdCd0JXUQdCd0KYV1EHUWdRuFdRp1EHQldCR1G3UYdRV1E3UVhXUdhXUddRh0IXUbdCV1GXUVdCN1HXQri4V1P3UVdRl1EHQldRWFdCd1G3UedCl1H3UbhXUadRB0JXUQdR91HnQrdCJ1FXUQdCd0JHQqhXUXhXQldRB1E3UddRmFdRh1FXUUdR50K3URdRB1GHUddCqL"))
+    local _0x1ae = _0x12b(_0x1ad, _d("dQN1EHUedCmfhXUYdRCFdRd0LnUUdCV1FXUYdRU="))
+    local _0x1af = _0x12b(_0x1ad, _d(""))
+    local _0x1b0 = _0x51(_d("49fEyMA="), {
+        Size = UDim2.new(1, 0, 0, 0),
+        _0xb3 = Enum.AutomaticSize.Y,
+        BackgroundTransparency = 1,
+        _0xc0 = _0x68(),
+        Parent = _0x1ad,
+    }, { _0x51(_d("8OzpzNbR6cTcytDR"), { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) })
+
+    local function _0x1b1()
+        for _0x57, _0x9 in _0x1b0:GetChildren() do
+            if _0x9:IsA(_d("4tDM6sfPwMbR")) then _0x9:Destroy() end
         end
-        local list = Players:GetPlayers()
-        table.sort(list, function(a, b)
-            return string.lower(a.DisplayName) < string.lower(b.DisplayName)
+        local _0x85 = Players:GetPlayers()
+        table.sort(_0x85, function(_0x17f, _0x60)
+            return string.lower(_0x17f.DisplayName) < string.lower(_0x60.DisplayName)
         end)
-        local count = 0
-        for _, plr in list do
-            if plr ~= player then
-                count += 1
-                local row = new("Frame", {
+        local _0x1b2 = 0
+        for _0x57, _0x7d in _0x85 do
+            if _0x7d ~= _0x3 then
+                _0x1b2 += 1
+                local _0x133 = _0x51(_d("49fEyMA="), {
                     Size = UDim2.new(1, 0, 0, 42),
-                    BackgroundColor3 = C.Item,
+                    BackgroundColor3 = _0x46.Item,
                     BackgroundTransparency = 0.3,
-                    LayoutOrder = count,
-                    Parent = listHolder,
-                }, { corner(8) })
-                new("TextLabel", {
+                    _0xc0 = _0x1b2,
+                    Parent = _0x1b0,
+                }, { _0x58(8) })
+                _0x51(_d("8cDd0enEx8DJ"), {
                     Position = UDim2.fromOffset(10, 0),
                     Size = UDim2.new(1, -112, 1, 0),
                     BackgroundTransparency = 1,
-                    Text = plr.DisplayName .. "  (@" .. plr.Name .. ")",
-                    TextColor3 = C.Text,
-                    Font = Enum.Font.GothamMedium,
-                    TextSize = 12,
-                    TextXAlignment = Enum.TextXAlignment.Left,
-                    TextTruncate = Enum.TextTruncate.AtEnd,
-                    Parent = row,
+                    _0x4a = _0x7d.DisplayName .. _d("hYWN5Q==") .. _0x7d.Name .. _d("jA=="),
+                    TextColor3 = _0x46.Text,
+                    _0xb5 = Enum.Font.GothamMedium,
+                    _0xb6 = 12,
+                    _0xb7 = Enum.TextXAlignment.Left,
+                    _0xc1 = Enum.TextTruncate.AtEnd,
+                    Parent = _0x133,
                 })
-                pillButton(row, Spec.target == plr and "СТОП" or "СМОТРЕТЬ", 7, 92, Spec.target == plr and "primary" or "ghost", function()
-                    Spec.toggle(plr)
-                    rebuildAimPlayers()
+                _0x154(_0x133, _0xc6.target == _0x7d and _d("dQR1B3U7dTo=") or _d("dQR1OXU7dQd1BXUwdQd1CQ=="), 7, 92, _0xc6.target == _0x7d and _d("1dfMyMTX3A==") or _d("ws3K1tE="), function()
+                    _0xc6.toggle(_0x7d)
+                    _0x1b1()
                 end)
             end
         end
-        emptyLabel.Text = count == 0 and "На сервере пока нет других игроков." or ""
+        _0x1af.Text = _0x1b2 == 0 and _d("dTh1FYV0JHUQdCV1F3UQdCV1EIV1GnUbdR91FYV1GHUQdCeFdRF0JXQmdRZ1HXQghXUddRZ0JXUbdR91G3UXiw==") or _d("")
     end
-    rebuildAimPlayers()
-    Players.PlayerAdded:Connect(function() task.defer(rebuildAimPlayers) end)
-    Players.PlayerRemoving:Connect(function() task.defer(rebuildAimPlayers) end)
+    _0x1b1()
+    Players.PlayerAdded:Connect(function() task.defer(_0x1b1) end)
+    Players.PlayerRemoving:Connect(function() task.defer(_0x1b1) end)
 
-    local radiusCard = makeCard(page, "ВИЗУАЛЬНЫЙ РАДИУС")
-    makeToggle(radiusCard, "Показывать круг вокруг прицела", "AimCircle", { desc = "Только графический индикатор" }, function(v)
-        aimCircle.Visible = v
+    local _0x1b3 = _0x129(_0x11f, _d("dTd1PXUydQZ1NXU+dQl1OHUOdTyFdQV1NXUxdT11BnUE"))
+    _0x12e(_0x1b3, _d("dTp1G3UfdRV1EnQudRd1FXQndCmFdR90JXQmdRaFdRd1G3UfdCV0JnUWhXUadCV1HXQjdRB1HnUV"), _d("5MzI5szXxsnA"), { desc = _d("dQd1G3UedCl1H3UbhXUWdCV1FXQhdR10InUQdCR1H3UddRyFdR11GHURdR11H3UVdCd1G3Ql") }, function(_0x56)
+        _0xb0.Visible = _0x56
     end)
-    makeSlider(radiusCard, "Радиус круга (пиксели)", "AimRadius", 40, 500, function(v)
-        aimCircle.Size = UDim2.fromOffset(v * 2, v * 2)
+    _0x13c(_0x1b3, _d("dQV1FXURdR10JnQkhXUfdCV0JnUWdRWFjXUadR11H3QkdRB1HnUdjA=="), _d("5MzI98TBzNDW"), 40, 500, function(_0x56)
+        _0xb0.Size = UDim2.fromOffset(_0x56 * 2, _0x56 * 2)
     end)
-    infoText(radiusCard, "Круг не отслеживает игроков, не меняет направление камеры и не выполняет автоматическое наведение.")
+    _0x12b(_0x1b3, _d("dT90JXQmdRaFdRh1EIV1G3QndCR1HnUQdRN1HXUXdRV1EHQnhXUddRZ0JXUbdR91G3UXiYV1GHUQhXUZdRB1GHQqdRB0J4V1GHUVdRp0JXUVdRd1HnUQdRh1HXUQhXUfdRV1GXUQdCV0LoV1HYV1GHUQhXUXdC51GnUbdR51GHQqdRB0J4V1FXUXdCd1G3UZdRV0J3UddCJ1EHQkdR91G3UQhXUYdRV1F3UQdRF1EHUYdR11EIs="))
 
     RunService.Heartbeat:Connect(function()
-        local target = Spec.target
+        local target = _0xc6.target
         if target and target.Parent == Players then
-            local char = target.Character
-            local hum = char and char:FindFirstChildOfClass("Humanoid")
-            local root = char and char:FindFirstChild("HumanoidRootPart")
-            local myRoot = getRoot()
-            local dist = (root and myRoot) and math.floor((root.Position - myRoot.Position).Magnitude) or nil
-            selectedInfo.Text = string.format("Цель: %s (@%s)\nЗдоровье: %s\nДистанция: %s", target.DisplayName, target.Name, hum and (math.floor(hum.Health) .. " / " .. math.floor(hum.MaxHealth)) or "нет данных", dist and (dist .. " м") or "нет данных")
+            local _0x72 = target.Character
+            local _0xcf = _0x72 and _0x72:FindFirstChildOfClass(_d("7dDIxMvKzME="))
+            local _0xd5 = _0x72 and _0x72:FindFirstChild(_d("7dDIxMvKzMH3ysrR9cTX0Q=="))
+            local _0xe2 = _0x6b()
+            local dist = (_0xd5 and _0xe2) and math.floor((_0xd5.Position - _0xe2.Position).Magnitude) or nil
+            _0x1ae.Text = string.format(_d("dQN1EHUedCmfhYDWhY3lgNaM+ct1MnURdRt0JXUbdRd0KXUQn4WA1vnLdTF1HXQkdCd1FXUYdCN1HXQqn4WA1g=="), target.DisplayName, target.Name, _0xcf and (math.floor(_0xcf.Health) .. _d("hYqF") .. math.floor(_0xcf.MaxHealth)) or _d("dRh1EHQnhXURdRV1GHUYdC50IA=="), dist and (dist .. _d("hXUZ")) or _d("dRh1EHQnhXURdRV1GHUYdC50IA=="))
         else
-            selectedInfo.Text = "Цель: не выбрана"
+            _0x1ae.Text = _d("dQN1EHUedCmfhXUYdRCFdRd0LnUUdCV1FXUYdRU=")
         end
     end)
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: ИНСТРУМЕНТЫ
-----------------------------------------------------------------------
-do
-    local page = makePage("tools")
 
-    -- Инспектор объектов
-    local inspCard = makeCard(page, "ИНСПЕКТОР ОБЪЕКТОВ")
-    makeToggle(inspCard, "Инспектор", "Inspector", { desc = "Клик по объекту в мире" }, function(v)
-        if not v then
-            Inspect.select(nil)
+
+
+do
+    local _0x11f = _0x11e(_d("0crKydY="))
+
+    
+    local _0x1b4 = _0x129(_0x11f, _d("dT11OHUEdTp1MHU/dQd1O3UFhXU7dTR1D3UwdT91B3U7dTc="))
+    _0x12e(_0x1b4, _d("dT11GHQkdRp1EHUfdCd1G3Ql"), _d("7MvW1cDG0crX"), { desc = _d("dT91HnUddR+FdRp1G4V1G3UUdC91EHUfdCd0JoV1F4V1GXUddCV1EA==") }, function(_0x56)
+        if not _0x56 then
+            _0xc7.select(nil)
         end
     end)
-    local inspInfo = infoText(inspCard, "Включи инспектор и кликни по любому объекту.")
-    local _, refreshPath = makeSelectable(inspCard, "Путь в Explorer (COPY, затем Ctrl+C)", function()
-        local part = Inspect.part
-        return part and part:GetFullName() or ""
+    local _0x1b5 = _0x12b(_0x1b4, _d("dTd1H3UedCt0InUdhXUddRh0JHUadRB1H3QndRt0JYV1HYV1H3UedR11H3UYdR2FdRp1G4V1HnQrdRR1G3UZdCaFdRt1FHQvdRB1H3QndCaL"))
+    local _0x57, _0x1b6 = _0x160(_0x1b4, _d("dTp0JnQndCmFdReF4N3VycrXwNeFjebq9fyJhXUSdRV0J3UQdRmF5tHXyY7mjA=="), function()
+        local part = _0xc7.part
+        return part and part:GetFullName() or _d("")
     end)
-    makeButtonRow(inspCard, {
+    _0x152(_0x1b4, {
         {
-            "ТП К ОБЪЕКТУ",
+            _d("dQd1OoV1P4V1O3U0dQ91MHU/dQd1Bg=="),
             function()
-                Inspect.teleport()
+                _0xc7.teleport()
             end,
         },
         {
-            "СКРЫТЬ",
+            _d("dQR1P3UFdQ51B3UJ"),
             function()
-                Inspect.hide()
+                _0xc7.hide()
             end,
         },
         {
-            "ВЕРНУТЬ",
+            _d("dTd1MHUFdTh1BnUHdQk="),
             function()
-                Inspect.restore()
+                _0xc7.restore()
             end,
         },
     })
-    Hooks.inspectInfo = function(part)
+    _0x98.inspectInfo = function(part)
         if not part then
-            inspInfo.Text = "Включи инспектор и кликни по любому объекту."
-            refreshPath()
+            _0x1b5.Text = _d("dTd1H3UedCt0InUdhXUddRh0JHUadRB1H3QndRt0JYV1HYV1H3UedR11H3UYdR2FdRp1G4V1HnQrdRR1G3UZdCaFdRt1FHQvdRB1H3QndCaL")
+            _0x1b6()
             return
         end
         local lines = {
-            "Имя: " .. part.Name,
-            "Класс: " .. part.ClassName,
+            _d("dT11GXQqn4U=") .. part.Name,
+            _d("dT91HnUVdCR0JJ+F") .. part.ClassName,
         }
-        if part:IsA("BasePart") then
-            table.insert(lines, "Размер: " .. fmtVec(part.Size))
-            table.insert(lines, "Позиция: " .. fmtVec(part.Position))
-            table.insert(lines, "Материал: " .. part.Material.Name)
-            table.insert(lines, "Anchored: " .. tostring(part.Anchored) .. "   CanCollide: " .. tostring(part.CanCollide))
-            table.insert(lines, "Прозрачность: " .. string.format("%.2f", part.Transparency))
+        if part:IsA(_d("58TWwPXE19E=")) then
+            table.insert(lines, _d("dQV1FXUSdRl1EHQln4U=") .. _0x73(part.Size))
+            table.insert(lines, _d("dTp1G3USdR10I3UddCqfhQ==") .. _0x73(part.Position))
+            table.insert(lines, _d("dTl1FXQndRB0JXUddRV1Hp+F") .. part.Material.Name)
+            table.insert(lines, _d("5MvGzcrXwMGfhQ==") .. _0x11(part.Anchored) .. _d("hYWF5sTL5srJyczBwJ+F") .. _0x11(part.CanCollide))
+            table.insert(lines, _d("dTp0JXUbdRJ0JXUVdCJ1GHUbdCR0J3Qpn4U=") .. string.format(_d("gIuXww=="), part.Transparency))
         end
-        inspInfo.Text = table.concat(lines, "\n")
-        refreshPath()
+        _0x1b5.Text = table.concat(lines, _d("+cs="))
+        _0x1b6()
     end
 
-    -- HUD и камера
-    local viewCard = makeCard(page, "ЭКРАН И КАМЕРА")
-    makeToggle(viewCard, "HUD", "HUD", { desc = "Позиция, скорость, FPS, пинг" }, function(v)
-        hud.Visible = v
+    
+    local _0x1b7 = _0x129(_0x11f, _d("dQh1P3UFdTV1OIV1PYV1P3U1dTl1MHUFdTU="))
+    _0x12e(_0x1b7, _d("7fDh"), _d("7fDh"), { desc = _d("dTp1G3USdR10I3UddCqJhXQkdR91G3QldRt0JHQndCmJheP19omFdRp1HXUYdRY=") }, function(_0x56)
+        _0xb2.Visible = _0x56
     end)
-    makeSlider(viewCard, "Макс. отдаление камеры", "CamMaxZoom", 10, 1000, function(v)
-        player.CameraMaxZoomDistance = v
+    _0x13c(_0x1b7, _d("dTl1FXUfdCSLhXUbdCd1EXUVdR51EHUYdR11EIV1H3UVdRl1EHQldC4="), _d("5sTI6MTd/8rKyA=="), 10, 1000, function(_0x56)
+        _0x3.CameraMaxZoomDistance = _0x56
     end)
 
-    -- Сервер
-    local serverCard = makeCard(page, "СЕРВЕР")
-    local vGame = makeInfoRow(serverCard, "Игра")
-    local vPlace = makeInfoRow(serverCard, "PlaceId")
-    local vVer = makeInfoRow(serverCard, "Версия места")
-    local vPlayers = makeInfoRow(serverCard, "Игроков")
-    local vUptime = makeInfoRow(serverCard, "Сервер работает")
-    local vPing = makeInfoRow(serverCard, "Пинг")
-    makeSelectable(serverCard, "JobId (ID сервера)", function()
-        return game.JobId ~= "" and game.JobId or "Studio"
+    
+    local _0x1b8 = _0x129(_0x11f, _d("dQR1MHUFdTd1MHUF"))
+    local _0x1b9 = _0x163(_0x1b8, _d("dT11FnQldRU="))
+    local _0x1ba = _0x163(_0x1b8, _d("9cnExsDswQ=="))
+    local _0x1bb = _0x163(_0x1b8, _d("dTd1EHQldCR1HXQqhXUZdRB0JHQndRU="))
+    local _0x1bc = _0x163(_0x1b8, _d("dT11FnQldRt1H3UbdRc="))
+    local _0x1bd = _0x163(_0x1b8, _d("dQR1EHQldRd1EHQlhXQldRV1FHUbdCd1FXUQdCc="))
+    local _0x1be = _0x163(_0x1b8, _d("dTp1HXUYdRY="))
+    _0x160(_0x1b8, _d("78rH7MGFjezhhXQkdRB0JXUXdRB0JXUVjA=="), function()
+        return game.JobId ~= _d("") and game.JobId or _d("9tHQwczK")
     end)
-    makeButtonRow(serverCard, {
-        { "ПЕРЕЗАЙТИ", Misc.rejoin },
-        { "НОВЫЙ СЕРВЕР", Misc.newServer, "danger" },
+    _0x152(_0x1b8, {
+        { _d("dTp1MHUFdTB1MnU1dTx1B3U9"), _0xc8.rejoin },
+        { _d("dTh1O3U3dQ51PIV1BHUwdQV1N3UwdQU="), _0xc8.newServer, _d("wcTLwsDX") },
     })
 
-    vPlace.Text = tostring(game.PlaceId)
+    _0x1ba.Text = _0x11(game.PlaceId)
     task.spawn(function()
-        local ok, info = pcall(function()
+        local _0x41, _0x1bf = pcall(function()
             return MarketplaceService:GetProductInfo(game.PlaceId)
         end)
-        vGame.Text = (ok and info and info.Name) or "Studio / не опубликовано"
+        _0x1b9.Text = (_0x41 and _0x1bf and _0x1bf.Name) or _d("9tHQwczKhYqFdRh1EIV1G3UadCZ1FHUedR11H3UbdRd1FXUYdRs=")
     end)
 
-    Hooks.serverRefresh = function()
-        vVer.Text = tostring(game.PlaceVersion)
-        vPlayers.Text = #Players:GetPlayers() .. " / " .. Players.MaxPlayers
-        vUptime.Text = formatTime(workspace.DistributedGameTime)
-        vPing.Text = Perf.ping .. " ms"
+    _0x98.serverRefresh = function()
+        _0x1bb.Text = _0x11(game.PlaceVersion)
+        _0x1bc.Text = #Players:GetPlayers() .. _d("hYqF") .. Players.MaxPlayers
+        _0x1bd.Text = _0x74(workspace.DistributedGameTime)
+        _0x1be.Text = _0xa7.ping .. _d("hcjW")
     end
-    Hooks.serverRefresh()
+    _0x98.serverRefresh()
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: КОНСОЛЬ
-----------------------------------------------------------------------
-do
-    local page = makePage("console")
-    Console.page = page
 
-    local card = makeCard(page, "КОМАНДЫ")
-    infoText(card, "Введи команду и нажми Enter. Список всех команд: help")
-    makeInput(card, "например: speed 50", "ВЫПОЛНИТЬ", function(text)
-        if Console.run then
-            Console.run(text)
+
+
+do
+    local _0x11f = _0x11e(_d("xsrL1srJwA=="))
+    _0xc2.page = _0x11f
+
+    local _0x12a = _0x129(_0x11f, _d("dT91O3U5dTV1OHUxdQ4="))
+    _0x12b(_0x12a, _d("dTd1F3UQdRF1HYV1H3UbdRl1FXUYdRF0JoV1HYV1GHUVdRN1GXUdheDL0cDXi4V1BHUadR10JHUbdR+FdRd0JHUQdCCFdR91G3UZdRV1GHURn4XNwMnV"))
+    _0x157(_0x12a, _d("dRh1FXUadCV1HXUZdRB0JZ+F1tXAwMGFkJU="), _d("dTd1DnU6dTt1PnU4dT11B3UJ"), function(text)
+        if _0xc2.run then
+            _0xc2.run(text)
         end
     end, { refocus = true })
 
-    local logCard = makeCard(page, "ВЫВОД")
-    Console.label = new("TextLabel", {
+    local _0x1c0 = _0x129(_0x11f, _d("dTd1DnU3dTt1MQ=="))
+    _0xc2.label = _0x51(_d("8cDd0enEx8DJ"), {
         Size = UDim2.new(1, 0, 0, 0),
-        AutomaticSize = Enum.AutomaticSize.Y,
+        _0xb3 = Enum.AutomaticSize.Y,
         BackgroundTransparency = 1,
-        Text = "",
-        RichText = true,
-        TextWrapped = true,
-        TextColor3 = C.Sub,
-        Font = Enum.Font.Code,
-        TextSize = 12,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextYAlignment = Enum.TextYAlignment.Top,
-        LayoutOrder = nextOrder(),
-        Parent = logCard,
+        _0x4a = _d(""),
+        _0x1c1 = true,
+        _0x12d = true,
+        TextColor3 = _0x46.Sub,
+        _0xb5 = Enum.Font.Code,
+        _0xb6 = 12,
+        _0xb7 = Enum.TextXAlignment.Left,
+        _0xb8 = Enum.TextYAlignment.Top,
+        _0xc0 = _0x68(),
+        Parent = _0x1c0,
     })
 end
 
-----------------------------------------------------------------------
--- СТРАНИЦА: НАСТРОЙКИ
-----------------------------------------------------------------------
-do
-    local page = makePage("settings")
 
-    local lookCard = makeCard(page, "ОФОРМЛЕНИЕ")
-    makeThemePicker(lookCard)
-    makeSlider(lookCard, "Масштаб интерфейса", "UIScale", 0.7, 1.4, function(v)
-        userScale.Scale = v
-        if Hooks.applyLayout then
-            Hooks.applyLayout()
+
+
+do
+    local _0x11f = _0x11e(_d("1sDR0czLwtY="))
+
+    local _0x1c2 = _0x129(_0x11f, _d("dTt1AXU7dQV1OXU+dTB1OHU9dTA="))
+    _0x166(_0x1c2)
+    _0x13c(_0x1c2, _d("dTl1FXQkdC10J3UVdRSFdR11GHQndRB0JXQhdRB1HHQkdRU="), _d("8Oz2xsTJwA=="), 0.7, 1.4, function(_0x56)
+        _0xf0.Scale = _0x56
+        if _0x98.applyLayout then
+            _0x98.applyLayout()
         end
     end, 0.05)
 
-    local keysCard = makeCard(page, "ГОРЯЧИЕ КЛАВИШИ (нажми на строку)")
-    makeKeybind(keysCard, "Открыть / закрыть меню", "Menu")
-    makeKeybind(keysCard, "Полёт", "Fly")
-    makeKeybind(keysCard, "Ноклип", "Noclip")
-    makeKeybind(keysCard, "Свободная камера", "Freecam")
-    infoText(
-        keysCard,
-        "Space / E - вверх, Ctrl / Q - вниз, Shift - ускорение камеры\nCtrl + клик - телепорт (Click TP)\nЗначение ползунка можно вписать руками"
+    local _0x1c3 = _0x129(_0x11f, _d("dTZ1O3UFdQp1AnU9dTCFdT91PnU1dTd1PXUNdT2FjXUYdRV1E3UZdR2FdRh1FYV0JHQndCV1G3UfdCaM"))
+    _0x164(_0x1c3, _d("dTt0J3UfdCV0LnQndCmFioV1EnUVdR90JXQudCd0KYV1GXUQdRh0Kw=="), _d("6MDL0A=="))
+    _0x164(_0x1c3, _d("dTp1G3UedDR0Jw=="), _d("48nc"))
+    _0x164(_0x1c3, _d("dTh1G3UfdR51HXUa"), _d("68rGyczV"))
+    _0x164(_0x1c3, _d("dQR1F3UbdRR1G3URdRh1FXQqhXUfdRV1GXUQdCV1FQ=="), _d("49fAwMbEyA=="))
+    _0x12b(
+        _0x1c3,
+        _d("9tXExsCFioXghYiFdRd1F3UQdCV0IImF5tHXyYWKhfSFiIV1F3UYdR11EomF9s3Mw9GFiIV0JnQkdR91G3QldRB1GHUddRCFdR91FXUZdRB0JXQu+cvm0dfJhY6FdR91HnUddR+FiIV0J3UQdR51EHUadRt0JXQnhY3myczGzoXx9Yz5y3UydRh1FXQidRB1GHUddRCFdRp1G3UedRJ0JnUYdR91FYV1GXUbdRN1GHUbhXUXdRp1HXQkdRV0J3QphXQldCZ1H3UVdRl1HQ==")
     )
 
-    local utilCard = makeCard(page, "УТИЛИТЫ")
-    makeToggle(utilCard, "Анти-АФК", "AntiAFK", { desc = "Не даёт кикнуть за бездействие" })
-    makeButtonRow(utilCard, {
+    local _0x1c4 = _0x129(_0x11f, _d("dQZ1B3U9dT51PXUHdQ4="))
+    _0x12e(_0x1c4, _d("dTV1GHQndR2IdTV1AXU/"), _d("5MvRzOTj7g=="), { desc = _d("dTh1EIV1EXUVdDR0J4V1H3UddR91GHQmdCd0KYV1EnUVhXUUdRB1EnURdRB1HHQkdCd1F3UddRA=") })
+    _0x152(_0x1c4, {
         {
-            "СТОП НАБЛЮДЕНИЕ",
+            _d("dQR1B3U7dTqFdTh1NXU0dT51C3UxdTB1OHU9dTA="),
             function()
-                Spec.stop()
-                notify("Камера возвращена", "info")
+                _0xc6.stop()
+                _0xba(_d("dT91FXUZdRB0JXUVhXUXdRt1EnUXdCV1FXQsdRB1GHUV"), _d("zMvDyg=="))
             end,
         },
         {
-            "ВОЗРОДИТЬ",
+            _d("dTd1O3UydQV1O3UxdT11B3UJ"),
             function()
-                Misc.respawn()
+                _0xc8.respawn()
             end,
         },
     })
-    makeButton(utilCard, "СКРЫТЬ ВСЁ UI NOVA", function()
-        hideAllNovaUI()
-    end, "ghost")
-    infoText(utilCard, "Чтобы вернуть интерфейс NOVA, нажми RightShift (или назначенную клавишу меню).")
-    makeButton(utilCard, "СБРОСИТЬ ВСЕ НАСТРОЙКИ", resetAll, "primary")
+    _0x151(_0x1c4, _d("dQR1P3UFdQ51B3UJhXU3dQR1JIXw7IXr6vPk"), function()
+        _0x119()
+    end, _d("ws3K1tE="))
+    _0x12b(_0x1c4, _d("dQJ0J3UbdRR0LoV1F3UQdCV1GHQmdCd0KYV1HXUYdCd1EHQldCF1EHUcdCSF6+rz5ImFdRh1FXUTdRl1HYX3zMLN0fbNzMPRhY11HXUedR2FdRh1FXUSdRh1FXQidRB1GHUYdCZ0K4V1H3UedRV1F3UddC10JoV1GXUQdRh0K4yL"))
+    _0x151(_0x1c4, _d("dQR1NHUFdTt1BHU9dQd1CYV1N3UEdTCFdTh1NXUEdQd1BXU7dTx1P3U9"), _0x16e, _d("1dfMyMTX3A=="))
 
-    local aboutCard = makeCard(page, "О ПАНЕЛИ")
-    infoText(
-        aboutCard,
-        "Admin Panel " .. CONFIG.Version .. "\nВсе функции работают на клиенте и видны только тебе. Для действий над другими игроками (кик, бан, выдача предметов) нужен серверный скрипт с проверкой прав."
+    local _0x1c5 = _0x129(_0x11f, _d("dTuFdTp1NXU4dTB1PnU9"))
+    _0x12b(
+        _0x1c5,
+        _d("5MHIzMuF9cTLwMmF") .. _0xc.Version .. _d("+ct1N3QkdRCFdCF0JnUYdR90I3UddR2FdCV1FXUUdRt0J3UVdCt0J4V1GHUVhXUfdR51HXUQdRh0J3UQhXUdhXUXdR11EXUYdC6FdCd1G3UedCl1H3UbhXQndRB1FHUQi4V1MXUedCqFdRF1EHUcdCR0J3UXdR11HIV1GHUVdRGFdRF0JXQmdRZ1HXUZdR2FdR11FnQldRt1H3UVdRl1HYWNdR91HXUfiYV1FHUVdRiJhXUXdC51EXUVdCJ1FYV1GnQldRB1EXUZdRB0J3UbdReMhXUYdCZ1E3UQdRiFdCR1EHQldRd1EHQldRh0LnUchXQkdR90JXUddRp0J4V0JIV1GnQldRt1F3UQdCV1H3UbdRyFdRp0JXUVdReL")
     )
 end
 
-----------------------------------------------------------------------
--- КОНСОЛЬ: КОМАНДЫ
-----------------------------------------------------------------------
-local Commands = {}
-local CommandList = {}
 
-local function cmd(names, usage, desc, fn)
-    table.insert(CommandList, { usage = usage, desc = desc })
-    for _, n in names do
-        Commands[n] = fn
+
+
+local _0x1c6 = {}
+local _0x1c7 = {}
+
+local function _0x1c8(_0x1c9, usage, desc, _0x9f)
+    table.insert(_0x1c7, { usage = usage, desc = desc })
+    for _0x57, _0x77 in _0x1c9 do
+        _0x1c6[_0x77] = _0x9f
     end
 end
 
-local function runCommand(line)
-    line = string.match(line or "", "^%s*(.-)%s*$")
-    if line == "" then
+local function _0x1ca(line)
+    line = string.match(line or _d(""), _d("+4DWj42LiIyA1o+B"))
+    if line == _d("") then
         return
     end
-    logLine("> " .. escapeRich(line), "info")
-    local args = {}
-    for word in string.gmatch(line, "%S+") do
-        table.insert(args, word)
+    _0xa2(_d("m4U=") .. _0x78(line), _d("zMvDyg=="))
+    local _0x1cb = {}
+    for _0x1cc in string.gmatch(line, _d("gPaO")) do
+        table.insert(_0x1cb, _0x1cc)
     end
-    local name = string.lower(table.remove(args, 1))
-    local fn = Commands[name]
-    if not fn then
-        logLine("Неизвестная команда: " .. escapeRich(name) .. ". Напиши help", "err")
+    local name = string.lower(table.remove(_0x1cb, 1))
+    local _0x9f = _0x1c6[name]
+    if not _0x9f then
+        _0xa2(_d("dTh1EHUddRJ1F3UQdCR0J3UYdRV0KoV1H3UbdRl1FXUYdRF1FZ+F") .. _0x78(name) .. _d("i4V1OHUVdRp1HXQtdR2FzcDJ1Q=="), _d("wNfX"))
         return
     end
-    local ok, err = pcall(fn, args)
-    if not ok then
-        logLine("Ошибка: " .. escapeRich(err), "err")
+    local _0x41, _0x1cd = pcall(_0x9f, _0x1cb)
+    if not _0x41 then
+        _0xa2(_d("dTt0LXUddRR1H3UVn4U=") .. _0x78(_0x1cd), _d("wNfX"))
     end
 end
-Console.run = runCommand
+_0xc2.run = _0x1ca
 
-local function toggleState(key, args, title)
-    local want = args[1] and string.lower(args[1])
-    local v
-    if want == "on" or want == "1" then
-        v = true
-    elseif want == "off" or want == "0" then
-        v = false
+local function _0x1ce(_0x20, _0x1cb, _0x39)
+    local _0x1cf = _0x1cb[1] and string.lower(_0x1cb[1])
+    local _0x56
+    if _0x1cf == _d("yss=") or _0x1cf == _d("lA==") then
+        _0x56 = true
+    elseif _0x1cf == _d("ysPD") or _0x1cf == _d("lQ==") then
+        _0x56 = false
     else
-        v = not State[key]
+        _0x56 = not _0x86[_0x20]
     end
-    Setters[key](v)
-    logLine(title .. (v and ": ВКЛ" or ": ВЫКЛ"), v and "ok" or "info")
+    _0x95[_0x20](_0x56)
+    _0xa2(_0x39 .. (_0x56 and _d("n4V1N3U/dT4=") or _d("n4V1N3UOdT91Pg==")), _0x56 and _d("ys4=") or _d("zMvDyg=="))
 end
 
-local toggleDefs = {
-    { "noclip", "Noclip", "Ноклип" },
-    { "freecam", "Freecam", "Свободная камера" },
-    { "esp", "ESP", "ESP" },
-    { "tracers", "Tracers", "Линии к игрокам" },
-    { "fb", "Fullbright", "Fullbright" },
-    { "nofog", "NoFog", "Без тумана" },
-    { "freeze", "Freeze", "Заморозка" },
-    { "infjump", "InfJump", "Бесконечный прыжок" },
-    { "clicktp", "ClickTP", "Click TP" },
-    { "hud", "HUD", "HUD" },
-    { "crosshair", "Crosshair", "Прицел" },
-    { "inspect", "Inspector", "Инспектор" },
-    { "afk", "AntiAFK", "Анти-АФК" },
+local _0x1d0 = {
+    { _d("y8rGyczV"), _d("68rGyczV"), _d("dTh1G3UfdR51HXUa") },
+    { _d("w9fAwMbEyA=="), _d("49fAwMbEyA=="), _d("dQR1F3UbdRR1G3URdRh1FXQqhXUfdRV1GXUQdCV1FQ==") },
+    { _d("wNbV"), _d("4Pb1"), _d("4Pb1") },
+    { _d("0dfExsDX1g=="), _d("8dfExsDX1g=="), _d("dT51HXUYdR11HYV1H4V1HXUWdCV1G3UfdRV1GQ==") },
+    { _d("w8c="), _d("49DJycfXzMLN0Q=="), _d("49DJycfXzMLN0Q==") },
+    { _d("y8rDysI="), _d("68rjysI="), _d("dTR1EHUShXQndCZ1GXUVdRh1FQ==") },
+    { _d("w9fAwN/A"), _d("49fAwN/A"), _d("dTJ1FXUZdRt0JXUbdRJ1H3UV") },
+    { _d("zMvDz9DI1Q=="), _d("7MvD79DI1Q=="), _d("dTR1EHQkdR91G3UYdRB0InUYdC51HIV1GnQldC51E3UbdR8=") },
+    { _d("xsnMxs7R1Q=="), _d("5snMxs7x9Q=="), _d("5snMxs6F8fU=") },
+    { _d("zdDB"), _d("7fDh"), _d("7fDh") },
+    { _d("xtfK1tbNxMzX"), _d("5tfK1tbNxMzX"), _d("dTp0JXUddCN1EHUe") },
+    { _d("zMvW1cDG0Q=="), _d("7MvW1cDG0crX"), _d("dT11GHQkdRp1EHUfdCd1G3Ql") },
+    { _d("xMPO"), _d("5MvRzOTj7g=="), _d("dTV1GHQndR2IdTV1AXU/") },
 }
-for _, t in toggleDefs do
-    cmd({ t[1] }, t[1] .. " [on/off]", "переключить: " .. t[3], function(args)
-        toggleState(t[2], args, t[3])
+for _0x57, _0x14 in _0x1d0 do
+    _0x1c8({ _0x14[1] }, _0x14[1] .. _d("hf7Ky4rKw8P4"), _d("dRp1EHQldRB1H3UedCt0InUddCd0KZ+F") .. _0x14[3], function(_0x1cb)
+        _0x1ce(_0x14[2], _0x1cb, _0x14[3])
     end)
 end
 
-cmd({ "help", "?" }, "help", "список команд", function()
-    for _, c in CommandList do
-        logLine(escapeRich(c.usage) .. "  -  " .. escapeRich(c.desc), "info")
+_0x1c8({ _d("zcDJ1Q=="), _d("mg==") }, _d("zcDJ1Q=="), _d("dCR1GnUddCR1G3UfhXUfdRt1GXUVdRh1EQ=="), function()
+    for _0x57, _0x16 in _0x1c7 do
+        _0xa2(_0x78(_0x16.usage) .. _d("hYWIhYU=") .. _0x78(_0x16.desc), _d("zMvDyg=="))
     end
 end)
 
-cmd({ "clear", "cls" }, "clear", "очистить вывод", function()
-    Console.lines = {}
-    if Console.label then
-        Console.label.Text = ""
+_0x1c8({ _d("xsnAxNc="), _d("xsnW") }, _d("xsnAxNc="), _d("dRt0InUddCR0J3UddCd0KYV1F3QudRd1G3UR"), function()
+    _0xc2.lines = {}
+    if _0xc2.label then
+        _0xc2.label.Text = _d("")
     end
 end)
 
-cmd({ "fly" }, "fly [скорость]", "полёт вкл/выкл или задать скорость", function(args)
-    local n = tonumber(args[1])
-    if n then
-        SliderSetters.FlySpeed(n)
-        if not State.Fly then
-            Setters.Fly(true)
+_0x1c8({ _d("w8nc") }, _d("w8nchf50JHUfdRt0JXUbdCR0J3Qp+A=="), _d("dRp1G3UedDR0J4V1F3UfdR6KdRd0LnUfdR6FdR11HnUdhXUSdRV1EXUVdCd0KYV0JHUfdRt0JXUbdCR0J3Qp"), function(_0x1cb)
+    local _0x77 = _0x1d(_0x1cb[1])
+    if _0x77 then
+        _0x96.FlySpeed(_0x77)
+        if not _0x86.Fly then
+            _0x95.Fly(true)
         end
-        logLine("Полёт: скорость " .. State.FlySpeed, "ok")
+        _0xa2(_d("dTp1G3UedDR0J5+FdCR1H3UbdCV1G3QkdCd0KYU=") .. _0x86.FlySpeed, _d("ys4="))
     else
-        toggleState("Fly", args, "Полёт")
+        _0x1ce(_d("48nc"), _0x1cb, _d("dTp1G3UedDR0Jw=="))
     end
 end)
 
-local function numCmd(names, key, usage, desc, pre)
-    cmd(names, usage, desc, function(args)
-        local n = tonumber(args[1])
-        if not n then
-            logLine("Нужно число. Пример: " .. escapeRich(usage), "err")
+local function _0x1d1(_0x1c9, _0x20, usage, desc, _0x1d2)
+    _0x1c8(_0x1c9, usage, desc, function(_0x1cb)
+        local _0x77 = _0x1d(_0x1cb[1])
+        if not _0x77 then
+            _0xa2(_d("dTh0JnUTdRh1G4V0InUddCR1HnUbi4V1OnQldR11GXUQdCWfhQ==") .. _0x78(usage), _d("wNfX"))
             return
         end
-        if pre then
-            pre()
+        if _0x1d2 then
+            _0x1d2()
         end
-        SliderSetters[key](n)
-        logLine(key .. " = " .. tostring(State[key]), "ok")
+        _0x96[_0x20](_0x77)
+        _0xa2(_0x20 .. _d("hZiF") .. _0x11(_0x86[_0x20]), _d("ys4="))
     end)
 end
 
-local function enableCustomMove()
-    if not State.CustomMove then
-        Setters.CustomMove(true, true)
+local function _0x1d3()
+    if not _0x86.CustomMove then
+        _0x95.CustomMove(true, true)
     end
 end
-numCmd({ "speed", "ws" }, "WalkSpeed", "speed <число>", "скорость бега", enableCustomMove)
-numCmd({ "jump", "jp" }, "JumpPower", "jump <число>", "сила прыжка", enableCustomMove)
-numCmd({ "grav", "gravity" }, "Gravity", "grav <число>", "гравитация")
-numCmd({ "fov" }, "FOV", "fov <число>", "поле зрения")
-numCmd({ "time" }, "TimeOfDay", "time <0-24>", "время суток")
-numCmd({ "flyspeed", "fs" }, "FlySpeed", "flyspeed <число>", "скорость полёта")
-numCmd({ "camspeed" }, "FreecamSpeed", "camspeed <число>", "скорость свободной камеры")
-numCmd({ "zoom" }, "CamMaxZoom", "zoom <число>", "макс. отдаление камеры")
+_0x1d1({ _d("1tXAwME="), _d("0tY=") }, _d("8sTJzvbVwMDB"), _d("1tXAwMGFmXQidR10JHUedRub"), _d("dCR1H3UbdCV1G3QkdCd0KYV1FHUQdRZ1FQ=="), _0x1d3)
+_0x1d1({ _d("z9DI1Q=="), _d("z9U=") }, _d("79DI1fXK0sDX"), _d("z9DI1YWZdCJ1HXQkdR51G5s="), _d("dCR1HXUedRWFdRp0JXQudRN1H3UV"), _0x1d3)
+_0x1d1({ _d("wtfE0w=="), _d("wtfE08zR3A==") }, _d("4tfE08zR3A=="), _d("wtfE04WZdCJ1HXQkdR51G5s="), _d("dRZ0JXUVdRd1HXQndRV0I3UddCo="))
+_0x1d1({ _d("w8rT") }, _d("4+rz"), _d("w8rThZl0InUddCR1HnUbmw=="), _d("dRp1G3UedRCFdRJ0JXUQdRh1HXQq"))
+_0x1d1({ _d("0czIwA==") }, _d("8czIwOrD4cTc"), _d("0czIwIWZlYiXkZs="), _d("dRd0JXUQdRl0KoV0JHQmdCd1G3Uf"))
+_0x1d1({ _d("w8nc1tXAwME="), _d("w9Y=") }, _d("48nc9tXAwME="), _d("w8nc1tXAwMGFmXQidR10JHUedRub"), _d("dCR1H3UbdCV1G3QkdCd0KYV1GnUbdR50NHQndRU="))
+_0x1d1({ _d("xsTI1tXAwME=") }, _d("49fAwMbEyPbVwMDB"), _d("xsTI1tXAwMGFmXQidR10JHUedRub"), _d("dCR1H3UbdCV1G3QkdCd0KYV0JHUXdRt1FHUbdRF1GHUbdRyFdR91FXUZdRB0JXQu"))
+_0x1d1({ _d("38rKyA==") }, _d("5sTI6MTd/8rKyA=="), _d("38rKyIWZdCJ1HXQkdR51G5s="), _d("dRl1FXUfdCSLhXUbdCd1EXUVdR51EHUYdR11EIV1H3UVdRl1EHQldC4="))
 
-cmd({ "tp", "to" }, "tp <игрок>", "телепорт к игроку (можно часть ника)", function(args)
-    local plr = findPlayer(args[1])
-    if not plr then
-        logLine("Игрок не найден", "err")
+_0x1c8({ _d("0dU="), _d("0co=") }, _d("0dWFmXUddRZ0JXUbdR+b"), _d("dCd1EHUedRB1GnUbdCV0J4V1H4V1HXUWdCV1G3UfdCaFjXUZdRt1E3UYdRuFdCJ1FXQkdCd0KYV1GHUddR91FYw="), function(_0x1cb)
+    local _0x7d = _0x7a(_0x1cb[1])
+    if not _0x7d then
+        _0xa2(_d("dT11FnQldRt1H4V1GHUQhXUYdRV1HHURdRB1GA=="), _d("wNfX"))
         return
     end
-    if Tele.toPlayer(plr) then
-        logLine("Телепорт к " .. escapeRich(plr.DisplayName), "ok")
+    if _0xc5.toPlayer(_0x7d) then
+        _0xa2(_d("dQd1EHUedRB1GnUbdCV0J4V1H4U=") .. _0x78(_0x7d.DisplayName), _d("ys4="))
     else
-        logLine("У игрока нет персонажа", "err")
+        _0xa2(_d("dQaFdR11FnQldRt1H3UVhXUYdRB0J4V1GnUQdCV0JHUbdRh1FXUTdRU="), _d("wNfX"))
     end
 end)
 
-cmd({ "goto" }, "goto x y z", "телепорт по координатам", function(args)
-    local v = parseVec(table.concat(args, " "))
-    if not v then
-        logLine("Формат: goto 0 50 0", "err")
+_0x1c8({ _d("wsrRyg==") }, _d("wsrRyoXdhdyF3w=="), _d("dCd1EHUedRB1GnUbdCV0J4V1GnUbhXUfdRt1G3QldRF1HXUYdRV0J3UVdRk="), function(_0x1cb)
+    local _0x56 = _0x75(table.concat(_0x1cb, _d("hQ==")))
+    if not _0x56 then
+        _0xa2(_d("dQF1G3QldRl1FXQnn4XCytHKhZWFkJWFlQ=="), _d("wNfX"))
         return
     end
-    Tele.toPos(v)
-    logLine("Телепорт: " .. fmtVec(v), "ok")
+    _0xc5.toPos(_0x56)
+    _0xa2(_d("dQd1EHUedRB1GnUbdCV0J5+F") .. _0x73(_0x56), _d("ys4="))
 end)
 
-cmd({ "back" }, "back", "вернуться на прошлую позицию", function()
-    if Tele.goBack() then
-        logLine("Готово", "ok")
+_0x1c8({ _d("x8TGzg==") }, _d("x8TGzg=="), _d("dRd1EHQldRh0JnQndCl0JHQqhXUYdRWFdRp0JXUbdC11HnQmdCuFdRp1G3USdR10I3UddCs="), function()
+    if _0xc5.goBack() then
+        _0xa2(_d("dTZ1G3QndRt1F3Ub"), _d("ys4="))
     else
-        logLine("Нет сохранённой позиции", "err")
+        _0xa2(_d("dTh1EHQnhXQkdRt0IHQldRV1GHQ0dRh1GHUbdRyFdRp1G3USdR10I3UddR0="), _d("wNfX"))
     end
 end)
 
-cmd({ "spawn" }, "spawn", "телепорт на спавн", function()
-    if Tele.toSpawn() then
-        logLine("Готово", "ok")
+_0x1c8({ _d("1tXE0ss=") }, _d("1tXE0ss="), _d("dCd1EHUedRB1GnUbdCV0J4V1GHUVhXQkdRp1FXUXdRg="), function()
+    if _0xc5.toSpawn() then
+        _0xa2(_d("dTZ1G3QndRt1F3Ub"), _d("ys4="))
     else
-        logLine("SpawnLocation не найден", "err")
+        _0xa2(_d("9tXE0svpysbE0czKy4V1GHUQhXUYdRV1HHURdRB1GA=="), _d("wNfX"))
     end
 end)
 
-cmd({ "pos" }, "pos", "показать свою позицию", function()
-    local root = getRoot()
-    if root then
-        logLine("Позиция: " .. fmtVec(root.Position), "ok")
+_0x1c8({ _d("1crW") }, _d("1crW"), _d("dRp1G3UfdRV1EnUVdCd0KYV0JHUXdRt0K4V1GnUbdRJ1HXQjdR10Kw=="), function()
+    local _0xd5 = _0x6b()
+    if _0xd5 then
+        _0xa2(_d("dTp1G3USdR10I3UddCqfhQ==") .. _0x73(_0xd5.Position), _d("ys4="))
     else
-        logLine("Нет персонажа", "err")
+        _0xa2(_d("dTh1EHQnhXUadRB0JXQkdRt1GHUVdRN1FQ=="), _d("wNfX"))
     end
 end)
 
-cmd({ "save", "setpoint" }, "save <название>", "сохранить текущую позицию", function(args)
-    local ok, name = Tele.save(table.concat(args, " "))
-    if ok then
-        logLine("Точка сохранена: " .. escapeRich(name), "ok")
+_0x1c8({ _d("1sTTwA=="), _d("1sDR1crMy9E=") }, _d("1sTTwIWZdRh1FXUSdRd1FXUYdR11EJs="), _d("dCR1G3QgdCV1FXUYdR10J3QphXQndRB1H3QmdCx0JnQrhXUadRt1EnUddCN1HXQr"), function(_0x1cb)
+    local _0x41, name = _0xc5.save(table.concat(_0x1cb, _d("hQ==")))
+    if _0x41 then
+        _0xa2(_d("dQd1G3QidR91FYV0JHUbdCB0JXUVdRh1EHUYdRWfhQ==") .. _0x78(name), _d("ys4="))
     else
-        logLine("Не удалось сохранить точку", "err")
+        _0xa2(_d("dTh1EIV0JnURdRV1HnUbdCR0KYV0JHUbdCB0JXUVdRh1HXQndCmFdCd1G3QidR90Jg=="), _d("wNfX"))
     end
 end)
 
-cmd({ "wp", "point" }, "wp <название>", "телепорт к сохранённой точке", function(args)
-    local p = Tele.find(table.concat(args, " "))
-    if not p then
-        logLine("Точка не найдена. Список: points", "err")
+_0x1c8({ _d("0tU="), _d("1crMy9E=") }, _d("0tWFmXUYdRV1EnUXdRV1GHUddRCb"), _d("dCd1EHUedRB1GnUbdCV0J4V1H4V0JHUbdCB0JXUVdRh0NHUYdRh1G3UchXQndRt0InUfdRA="), function(_0x1cb)
+    local _0x15 = _0xc5.find(table.concat(_0x1cb, _d("hQ==")))
+    if not _0x15 then
+        _0xa2(_d("dQd1G3QidR91FYV1GHUQhXUYdRV1HHURdRB1GHUVi4V1BHUadR10JHUbdR+fhdXKzMvR1g=="), _d("wNfX"))
         return
     end
-    Tele.go(p.cf + Vector3.new(0, 2, 0))
-    logLine("Телепорт: " .. escapeRich(p.name), "ok")
+    _0xc5.go(_0x15.cf + Vector3.new(0, 2, 0))
+    _0xa2(_d("dQd1EHUedRB1GnUbdCV0J5+F") .. _0x78(_0x15.name), _d("ys4="))
 end)
 
-cmd({ "points", "wps" }, "points", "список сохранённых точек", function()
-    if #Tele.points == 0 then
-        logLine("Точек нет", "info")
+_0x1c8({ _d("1crMy9HW"), _d("0tXW") }, _d("1crMy9HW"), _d("dCR1GnUddCR1G3UfhXQkdRt0IHQldRV1GHQ0dRh1GHQudCCFdCd1G3QidRB1Hw=="), function()
+    if #_0xc5.points == 0 then
+        _0xa2(_d("dQd1G3QidRB1H4V1GHUQdCc="), _d("zMvDyg=="))
         return
     end
-    for i, p in Tele.points do
-        logLine(i .. ". " .. escapeRich(p.name) .. "  (" .. fmtVec(p.cf.Position) .. ")", "info")
+    for _0xff, _0x15 in _0xc5.points do
+        _0xa2(_0xff .. _d("i4U=") .. _0x78(_0x15.name) .. _d("hYWN") .. _0x73(_0x15.cf.Position) .. _d("jA=="), _d("zMvDyg=="))
     end
 end)
 
-cmd({ "view", "spectate" }, "view <игрок>", "наблюдать за игроком", function(args)
-    local plr = findPlayer(args[1])
-    if not plr then
-        logLine("Игрок не найден", "err")
+_0x1c8({ _d("08zA0g=="), _d("1tXAxtHE0cA=") }, _d("08zA0oWZdR11FnQldRt1H5s="), _d("dRh1FXUUdR50K3URdRV0J3QphXUSdRWFdR11FnQldRt1H3UbdRk="), function(_0x1cb)
+    local _0x7d = _0x7a(_0x1cb[1])
+    if not _0x7d then
+        _0xa2(_d("dT11FnQldRt1H4V1GHUQhXUYdRV1HHURdRB1GA=="), _d("wNfX"))
         return
     end
-    if Spec.target ~= plr then
-        Spec.toggle(plr)
+    if _0xc6.target ~= _0x7d then
+        _0xc6.toggle(_0x7d)
     end
-    logLine("Наблюдаю за " .. escapeRich(plr.DisplayName), "ok")
+    _0xa2(_d("dTh1FXUUdR50K3URdRV0K4V1EnUVhQ==") .. _0x78(_0x7d.DisplayName), _d("ys4="))
 end)
 
-cmd({ "unview" }, "unview", "вернуть свою камеру", function()
-    Spec.stop()
-    logLine("Камера возвращена", "ok")
+_0x1c8({ _d("0MvTzMDS") }, _d("0MvTzMDS"), _d("dRd1EHQldRh0JnQndCmFdCR1F3UbdCuFdR91FXUZdRB0JXQm"), function()
+    _0xc6.stop()
+    _0xa2(_d("dT91FXUZdRB0JXUVhXUXdRt1EnUXdCV1FXQsdRB1GHUV"), _d("ys4="))
 end)
 
-cmd({ "players", "list" }, "players", "список игроков на сервере", function()
-    for _, plr in Players:GetPlayers() do
-        logLine(escapeRich(plr.DisplayName) .. "  (@" .. escapeRich(plr.Name) .. ")  id " .. plr.UserId, "info")
+_0x1c8({ _d("1cnE3MDX1g=="), _d("yczW0Q==") }, _d("1cnE3MDX1g=="), _d("dCR1GnUddCR1G3UfhXUddRZ0JXUbdR91G3UXhXUYdRWFdCR1EHQldRd1EHQldRA="), function()
+    for _0x57, _0x7d in Players:GetPlayers() do
+        _0xa2(_0x78(_0x7d.DisplayName) .. _d("hYWN5Q==") .. _0x78(_0x7d.Name) .. _d("jIWFzMGF") .. _0x7d.UserId, _d("zMvDyg=="))
     end
 end)
 
-cmd({ "respawn", "re" }, "respawn", "возродить персонажа", function()
-    Misc.respawn()
-    logLine("Готово", "ok")
+_0x1c8({ _d("18DW1cTSyw=="), _d("18A=") }, _d("18DW1cTSyw=="), _d("dRd1G3USdCV1G3URdR10J3QphXUadRB0JXQkdRt1GHUVdRN1FQ=="), function()
+    _0xc8.respawn()
+    _0xa2(_d("dTZ1G3QndRt1F3Ub"), _d("ys4="))
 end)
 
-cmd({ "rejoin", "rj" }, "rejoin", "перезайти на этот сервер", function()
-    Misc.rejoin()
+_0x1c8({ _d("18DPyszL"), _d("188=") }, _d("18DPyszL"), _d("dRp1EHQldRB1EnUVdRx0J3UdhXUYdRWFdCh0J3UbdCeFdCR1EHQldRd1EHQl"), function()
+    _0xc8.rejoin()
 end)
 
-cmd({ "reset" }, "reset", "сбросить все настройки панели", function()
-    resetAll()
-    logLine("Настройки сброшены", "ok")
+_0x1c8({ _d("18DWwNE=") }, _d("18DWwNE="), _d("dCR1FHQldRt0JHUddCd0KYV1F3QkdRCFdRh1FXQkdCd0JXUbdRx1H3UdhXUadRV1GHUQdR51HQ=="), function()
+    _0x16e()
+    _0xa2(_d("dTh1FXQkdCd0JXUbdRx1H3UdhXQkdRR0JXUbdC11EHUYdC4="), _d("ys4="))
 end)
 
-----------------------------------------------------------------------
--- АДАПТИВНОСТЬ (телефон / ПК)
-----------------------------------------------------------------------
-local function applyLayout()
-    local vp = viewportSize()
-    local s = State.UIScale
-    local w = math.clamp(vp.X / s - 24, 300, 600)
-    local h = math.clamp(vp.Y / s - 90, 250, 440)
-    local compact = w < 480
-    local sideW = compact and 58 or 156
 
-    window.Size = UDim2.fromOffset(w, h)
-    sidebar.Size = UDim2.new(0, sideW, 1, -TOP_H)
-    content.Position = UDim2.fromOffset(sideW, TOP_H)
-    content.Size = UDim2.new(1, -sideW, 1, -TOP_H)
-    statsPill.Visible = not compact
 
-    for _, parts in tabParts do
-        parts.text.Visible = not compact
-        parts.icon.Position = compact and UDim2.fromScale(0.5, 0.5) or UDim2.new(0, 22, 0.5, 0)
+
+local function _0x1d4()
+    local _0xe5 = _0xa4()
+    local _0x79 = _0x86.UIScale
+    local _0x1d5 = math.clamp(_0xe5.X / _0x79 - 24, 300, 600)
+    local _0x1d6 = math.clamp(_0xe5.Y / _0x79 - 90, 250, 440)
+    local _0x1d7 = _0x1d5 < 480
+    local _0x1d8 = _0x1d7 and 58 or 156
+
+    _0xef.Size = UDim2.fromOffset(_0x1d5, _0x1d6)
+    _0x103.Size = UDim2.new(0, _0x1d8, 1, -_0xee)
+    _0x113.Position = UDim2.fromOffset(_0x1d8, _0xee)
+    _0x113.Size = UDim2.new(1, -_0x1d8, 1, -_0xee)
+    _0xfb.Visible = not _0x1d7
+
+    for _0x57, _0xad in _0x11c do
+        _0xad.text.Visible = not _0x1d7
+        _0xad.icon.Position = _0x1d7 and UDim2.fromScale(0.5, 0.5) or UDim2.new(0, 22, 0.5, 0)
     end
-    userName.Visible = not compact
-    userSub.Visible = not compact
-    avatar.Position = compact and UDim2.fromOffset(5, 7) or UDim2.fromOffset(7, 7)
+    _0x10c.Visible = not _0x1d7
+    _0x10d.Visible = not _0x1d7
+    _0x10a.Position = _0x1d7 and UDim2.fromOffset(5, 7) or UDim2.fromOffset(7, 7)
 end
-Hooks.applyLayout = applyLayout
-applyLayout()
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
+_0x98.applyLayout = _0x1d4
+_0x1d4()
+_0x35:GetPropertyChangedSignal(_d("5MfWysnQ0cD2zN/A")):Connect(_0x1d4)
 
-selectTab("move")
+_0x120(_d("yMrTwA=="))
 
-----------------------------------------------------------------------
--- ВВОД: горячие клавиши, клики по миру, перетаскивание
-----------------------------------------------------------------------
-UserInputService.InputBegan:Connect(function(input, processed)
-    -- ожидаем новую клавишу для привязки
-    if Keybinding.waiting and input.UserInputType == Enum.UserInputType.Keyboard then
-        local w = Keybinding.waiting
-        Keybinding.waiting = nil
-        if input.KeyCode ~= Enum.KeyCode.Escape and input.KeyCode ~= Enum.KeyCode.Unknown then
-            CONFIG.Keys[w.name] = input.KeyCode
-            notify("Клавиша назначена: " .. keyLabel(input.KeyCode), "on")
+
+
+
+_0x0.InputBegan:Connect(function(_0x3b, _0x1d9)
+    
+    if _0x9a.waiting and _0x3b.UserInputType == Enum.UserInputType.Keyboard then
+        local _0x1d5 = _0x9a.waiting
+        _0x9a.waiting = nil
+        if _0x3b.KeyCode ~= Enum.KeyCode.Escape and _0x3b.KeyCode ~= Enum.KeyCode.Unknown then
+            _0xc.Keys[_0x1d5.name] = _0x3b.KeyCode
+            _0xba(_d("dT91HnUVdRd1HXQtdRWFdRh1FXUSdRh1FXQidRB1GHUVn4U=") .. _0x7f(_0x3b.KeyCode), _d("yss="))
         end
-        refreshChips()
-        refreshSubtitle()
+        _0x84()
+        _0xf8()
         return
     end
 
-    if processed then
+    if _0x1d9 then
         return
     end
 
-    if input.UserInputType == Enum.UserInputType.Keyboard then
-        local kc = input.KeyCode
-        if kc == CONFIG.Keys.Menu then
-            if allUiHidden then
-                showAllNovaUI()
+    if _0x3b.UserInputType == Enum.UserInputType.Keyboard then
+        local _0x1da = _0x3b.KeyCode
+        if _0x1da == _0xc.Keys.Menu then
+            if _0x116 then
+                _0x11a()
             else
-                setMenu(not menuOpen)
+                _0x117(not _0x115)
             end
-        elseif kc == CONFIG.Keys.Fly then
-            Setters.Fly(not State.Fly)
-        elseif kc == CONFIG.Keys.Noclip then
-            Setters.Noclip(not State.Noclip)
-        elseif kc == CONFIG.Keys.Freecam then
-            Setters.Freecam(not State.Freecam)
+        elseif _0x1da == _0xc.Keys.Fly then
+            _0x95.Fly(not _0x86.Fly)
+        elseif _0x1da == _0xc.Keys.Noclip then
+            _0x95.Noclip(not _0x86.Noclip)
+        elseif _0x1da == _0xc.Keys.Freecam then
+            _0x95.Freecam(not _0x86.Freecam)
         end
         return
     end
 
-    if input.UserInputType == Enum.UserInputType.MouseButton2 then
-        if State.Freecam then
-            Free.looking = true
-            UserInputService.MouseBehavior = Enum.MouseBehavior.LockCurrentPosition
+    if _0x3b.UserInputType == Enum.UserInputType.MouseButton2 then
+        if _0x86.Freecam then
+            _0xc3.looking = true
+            _0x0.MouseBehavior = Enum.MouseBehavior.LockCurrentPosition
         end
         return
     end
 
-    if isPress(input) then
+    if _0x6c(_0x3b) then
         if
-            State.ClickTP
-            and input.UserInputType == Enum.UserInputType.MouseButton1
-            and UserInputService:IsKeyDown(Enum.KeyCode.LeftControl)
+            _0x86.ClickTP
+            and _0x3b.UserInputType == Enum.UserInputType.MouseButton1
+            and _0x0:IsKeyDown(Enum.KeyCode.LeftControl)
         then
-            local res = castRay(pointerRay(input))
-            if res then
-                Tele.go(CFrame.new(res.Position + Vector3.new(0, 3, 0)))
+            local _0x1db = _0x6f(_0x6e(_0x3b))
+            if _0x1db then
+                _0xc5.go(CFrame.new(_0x1db.Position + Vector3.new(0, 3, 0)))
             end
-        elseif State.Inspector then
-            local res = castRay(pointerRay(input))
-            if res and res.Instance then
-                Inspect.select(res.Instance)
+        elseif _0x86.Inspector then
+            local _0x1db = _0x6f(_0x6e(_0x3b))
+            if _0x1db and _0x1db.Instance then
+                _0xc7.select(_0x1db.Instance)
             end
         end
     end
 end)
 
-UserInputService.InputChanged:Connect(function(input)
-    if Drag.move and isMove(input) then
-        Drag.move(input)
+_0x0.InputChanged:Connect(function(_0x3b)
+    if _0x99.move and _0x6d(_0x3b) then
+        _0x99.move(_0x3b)
     end
-    if State.Freecam and Free.looking and input.UserInputType == Enum.UserInputType.MouseMovement then
-        Free.yaw -= input.Delta.X * 0.004
-        Free.pitch = math.clamp(Free.pitch - input.Delta.Y * 0.004, -1.5, 1.5)
+    if _0x86.Freecam and _0xc3.looking and _0x3b.UserInputType == Enum.UserInputType.MouseMovement then
+        _0xc3.yaw -= _0x3b.Delta.X * 0.004
+        _0xc3.pitch = math.clamp(_0xc3.pitch - _0x3b.Delta.Y * 0.004, -1.5, 1.5)
     end
 end)
 
-UserInputService.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton2 and Free.looking then
-        Free.looking = false
-        UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+_0x0.InputEnded:Connect(function(_0x3b)
+    if _0x3b.UserInputType == Enum.UserInputType.MouseButton2 and _0xc3.looking then
+        _0xc3.looking = false
+        _0x0.MouseBehavior = Enum.MouseBehavior.Default
     end
-    if Drag.move and isPress(input) then
-        local finish = Drag.finish
-        Drag.move, Drag.finish = nil, nil
-        if finish then
-            finish()
+    if _0x99.move and _0x6c(_0x3b) then
+        local _0x1dc = _0x99.finish
+        _0x99.move, _0x99.finish = nil, nil
+        if _0x1dc then
+            _0x1dc()
         end
     end
 end)
 
--- свободная камера на телефоне: тянем пальцем по экрану
-UserInputService.TouchMoved:Connect(function(touch, processed)
-    if State.Freecam and not processed and not Drag.move then
-        Free.yaw -= touch.Delta.X * 0.006
-        Free.pitch = math.clamp(Free.pitch - touch.Delta.Y * 0.006, -1.5, 1.5)
+
+_0x0.TouchMoved:Connect(function(_0x1dd, _0x1d9)
+    if _0x86.Freecam and not _0x1d9 and not _0x99.move then
+        _0xc3.yaw -= _0x1dd.Delta.X * 0.006
+        _0xc3.pitch = math.clamp(_0xc3.pitch - _0x1dd.Delta.Y * 0.006, -1.5, 1.5)
     end
 end)
 
-----------------------------------------------------------------------
--- ПЕРИОДИЧЕСКОЕ ОБНОВЛЕНИЕ (HUD, шапка, списки)
-----------------------------------------------------------------------
+
+
+
 task.spawn(function()
-    local n = 0
-    while gui.Parent do
+    local _0x77 = 0
+    while _0x35.Parent do
         task.wait(0.25)
-        n += 1
+        _0x77 += 1
 
-        if State.HUD then
-            local root = getRoot()
-            local pos = root and root.Position or Vector3.zero
-            local speed = root and root.AssemblyLinearVelocity.Magnitude or 0
-            local mem = 0
+        if _0x86.HUD then
+            local _0xd5 = _0x6b()
+            local pos = _0xd5 and _0xd5.Position or Vector3.zero
+            local _0x175 = _0xd5 and _0xd5.AssemblyLinearVelocity.Magnitude or 0
+            local _0x1de = 0
             pcall(function()
-                mem = StatsService:GetTotalMemoryUsageMb()
+                _0x1de = _0x2:GetTotalMemoryUsageMb()
             end)
-            hudLabel.Text = string.format(
-                "XYZ  %.0f, %.0f, %.0f\nСкорость  %.1f\nFPS  %d    Пинг  %d ms\nИгроки  %d / %d\nПамять  %d MB",
+            _0xb4.Text = string.format(
+                _d("/fz/hYWAi5XDiYWAi5XDiYWAi5XD+ct1BHUfdRt0JXUbdCR0J3QphYWAi5TD+cvj9faFhYDBhYWFhXU6dR11GHUWhYWAwYXI1vnLdT11FnQldRt1H3UdhYWAwYWKhYDB+ct1OnUVdRl0KnQndCmFhYDBhejn"),
                 pos.X,
                 pos.Y,
                 pos.Z,
-                speed,
-                Perf.fps,
-                Perf.ping,
+                _0x175,
+                _0xa7.fps,
+                _0xa7.ping,
                 #Players:GetPlayers(),
                 Players.MaxPlayers,
-                math.floor(mem)
+                math.floor(_0x1de)
             )
         end
 
-        if window.Visible then
-            statsLabel.Text = string.format("%d FPS  ·  %d ms", Perf.fps, Perf.ping)
-            if n % 4 == 0 then
-                if currentTab == "players" and Hooks.playersRefresh then
-                    Hooks.playersRefresh()
-                elseif currentTab == "tools" and Hooks.serverRefresh then
-                    Hooks.serverRefresh()
+        if _0xef.Visible then
+            _0xfc.Text = string.format(_d("gMGF4/X2hYVnEoWFgMGFyNY="), _0xa7.fps, _0xa7.ping)
+            if _0x77 % 4 == 0 then
+                if _0x11d == _d("1cnE3MDX1g==") and _0x98.playersRefresh then
+                    _0x98.playersRefresh()
+                elseif _0x11d == _d("0crKydY=") and _0x98.serverRefresh then
+                    _0x98.serverRefresh()
                 end
             end
         end
     end
 end)
 
-----------------------------------------------------------------------
--- СТАРТ
-----------------------------------------------------------------------
-logLine("Admin Panel " .. CONFIG.Version .. " готова. Напиши help, чтобы увидеть команды.", "info")
-notify("Admin Panel загружен  ·  " .. keyLabel(CONFIG.Keys.Menu), "info")
+
+
+
+_0xa2(_d("5MHIzMuF9cTLwMmF") .. _0xc.Version .. _d("hXUWdRt0J3UbdRd1FYuFdTh1FXUadR10LXUdhc3AydWJhXQidCd1G3UUdC6FdCZ1F3UddRF1EHQndCmFdR91G3UZdRV1GHURdC6L"), _d("zMvDyg=="))
+_0xba(_d("5MHIzMuF9cTLwMmFdRJ1FXUWdCV0JnUTdRB1GIWFZxKFhQ==") .. _0x7f(_0xc.Keys.Menu), _d("zMvDyg=="))
 
 ]==])()
