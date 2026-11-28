@@ -297,7 +297,10 @@ local function checkKeyOnServer(key)
             },
         })
     end)
-    if not ok or not result then
+    if not ok then
+        return false, "Не удалось связаться с сервером ключей: " .. tostring(result)
+    end
+    if not result then
         return false, "Не удалось связаться с сервером ключей"
     end
     if result.StatusCode ~= 200 then
