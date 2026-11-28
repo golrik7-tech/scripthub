@@ -295,9 +295,12 @@ local function checkKeyOnServer(key)
     if not ok then
         return false, "Не удалось связаться с сервером ключей: " .. tostring(body)
     end
-    local okDecode, data = pcall(JSON.decode, body)
+    -- В разных эквалаторах game:HttpPost может вернуть либо строку тела,
+    -- либо таблицу {Body=..., StatusCode=...}. Поддержим оба варианта.
+    local text = type(body) == "table" and body.Body or body
+    local okDecode, data = pcall(JSON.decode, text)
     if not okDecode or type(data) ~= "table" then
-        return false, "Некорректный ответ сервера ключей"
+        return false, "Некорректный ответ сервера ключей (тип: " .. type(body) .. ")"
     end
     return data.valid == true, tostring(data.reason or "Неверный ключ")
 end
