@@ -1,0 +1,14 @@
+
+{
+  "name": "nova-license-server",
+  "version": "1.0.0",
+  "description": "Nova license server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
